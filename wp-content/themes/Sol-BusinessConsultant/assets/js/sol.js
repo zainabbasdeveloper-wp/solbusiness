@@ -739,3 +739,27 @@
 	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); }
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
+
+/* Phone numbers and emails inside running text stay on one line (.sol-1l). */
+(function () {
+  var main = document.body;
+  var re = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b0\d{3} \d{3} \d{3}\b/;
+  var walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      return re.test(n.nodeValue) && !n.parentElement.closest('script,style,textarea,select,option,noscript,.sol-1l,[contenteditable]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var list = [];
+  while (walk.nextNode()) list.push(walk.currentNode);
+  list.forEach(function (n) {
+    var m, rest = n;
+    while (rest && (m = re.exec(rest.nodeValue))) {
+      var hit = rest.splitText(m.index);
+      rest = hit.splitText(m[0].length);
+      var s = document.createElement('sol-1l'); // not a span: "... span" rules would restyle it
+      s.className = 'sol-1l';
+      hit.parentNode.replaceChild(s, hit);
+      s.appendChild(hit);
+    }
+  });
+})();

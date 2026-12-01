@@ -10,7 +10,7 @@ get_header();
 	<?php echo sol_ho_img( 'home-consultants-team', '', 'hoa-hero__bg', true ); // phpcs:ignore ?>
 	<div class="ho-wrap hoa-hero__grid">
 		<div class="hoa-hero__copy">
-			<span class="hoa-pill"><span class="hoa-pill__dot"></span>Australian business consultants</span>
+			<span class="hoa-pill"><span class="hoa-pill__dot"></span>Business consultants</span>
 			<h1 class="hoa-hero__title"><?php echo esc_html( $d['headline'][0] ); ?> <span>Moves You Forward.</span></h1>
 			<p class="hoa-hero__text"><?php echo esc_html( $d['intro'] ); ?></p>
 			<div class="hoa-hero__btns">
@@ -45,7 +45,7 @@ get_header();
 <!-- 2. Platforms -->
 <section class="hoa-platforms" aria-label="Systems we work with">
 	<div class="ho-wrap">
-		<p class="hoa-platforms__label">Familiar with the systems Australian providers use every day</p>
+		<p class="hoa-platforms__label">Familiar with the systems providers use every day</p>
 	</div>
 	<div class="ho-marquee">
 		<ul class="ho-marquee__track">

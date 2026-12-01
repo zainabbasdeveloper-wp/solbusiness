@@ -37,6 +37,11 @@ function sol_opt( $name, $default = '' ) {
 		$cache[ $name ] = function_exists( 'get_field' ) ? get_field( $name, 'option' ) : null;
 	}
 	$v = $cache[ $name ];
+	if ( 'phone' === $name && $v && function_exists( 'sol_local_phone' ) ) {
+		$v = '+61 460 003 494' === $v ? '0414 395 319' : sol_local_phone( $v );
+	} elseif ( 'phone_link' === $name && function_exists( 'sol_tel' ) ) {
+		$v = sol_tel( sol_opt( 'phone' ) ); // always dials the number that is shown
+	}
 	return ( null === $v || '' === $v || false === $v || array() === $v ) ? $default : $v;
 }
 
@@ -305,7 +310,7 @@ function sol_soft_email( $text ) {
 		return esc_html( $text );
 	}
 	list( $user, $domain ) = explode( '@', $text, 2 );
-	return esc_html( antispambot( $user ) ) . '@<wbr>' . esc_html( antispambot( $domain ) );
+	return esc_html( antispambot( $user ) ) . '@' . esc_html( antispambot( $domain ) );
 }
 
 /**

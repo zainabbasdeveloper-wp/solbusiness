@@ -2,7 +2,7 @@
 /**
  * Help desk (v2.26.0).
  *
- * 1. Support line: 0414 395 319, shown in the header top bar, the mobile menu and the footer.
+ * 1. Support line: 0460 003 494, shown in the header top bar, the mobile menu, the footer and the contact page.
  *    Change it with the `sol_support_phone` option (or the filter of the same name).
  * 2. Help Desk for the support team: solbusinessconsultant.com.au/help-desk/ opens the Live Chat inbox
  *    (after signing in). A "Support Agent" role can use the help desk and nothing else in WordPress admin.
@@ -21,10 +21,10 @@ defined( 'ABSPATH' ) || exit;
 /* ------------------------------------------------------------------ */
 
 function sol_support_phone() {
-	return (string) apply_filters( 'sol_support_phone', get_option( 'sol_support_phone', '0414 395 319' ) );
+	return (string) apply_filters( 'sol_support_phone', get_option( 'sol_support_phone', '0460 003 494' ) );
 }
 
-/** tel: link for an Australian number ("0414 395 319" → "+61414395319"). */
+/** tel: link for an Australian number ("0460 003 494" → "+61460003494"). */
 function sol_tel( $number ) {
 	$n = preg_replace( '/[^0-9+]/', '', (string) $number );
 	return preg_match( '/^0\d{9}$/', $n ) ? '+61' . substr( $n, 1 ) : $n;
@@ -60,6 +60,14 @@ add_filter( 'sol_live_agent_cap', function () {
 function sol_help_desk_url() {
 	return admin_url( 'admin.php?page=' . SOL_LIVE_PAGE );
 }
+
+// WooCommerce sends users who can't edit posts from wp-admin to My Account; the help desk team needs wp-admin.
+foreach ( array( 'woocommerce_prevent_admin_access', 'woocommerce_disable_admin_bar' ) as $sol_hook ) {
+	add_filter( $sol_hook, function ( $block ) {
+		return current_user_can( SOL_HELPDESK_CAP ) ? false : $block;
+	} );
+}
+unset( $sol_hook );
 
 // solbusinessconsultant.com.au/help-desk/ → sign in → the inbox.
 add_action( 'template_redirect', function () {
@@ -194,7 +202,9 @@ function sol_live_email_replies( $chat_id, $force = array() ) {
 		'messages' => wp_list_pluck( $msgs, 'text' ),
 		'agent'    => end( $msgs )['name'],
 	), array( 'Reply-To: ' . $team ) );
-	update_post_meta( $chat_id, '_sc_emailed', $last );
+	if ( $ok ) {
+		update_post_meta( $chat_id, '_sc_emailed', $last );
+	}
 	sol_live_add( $chat_id, 'note', $ok ? sprintf( '%s emailed to %s.', 1 === count( $msgs ) ? 'Reply' : count( $msgs ) . ' replies', $email ) : 'The email to ' . $email . ' could not be sent.' );
 	return $ok;
 }

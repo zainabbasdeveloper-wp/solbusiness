@@ -27,7 +27,13 @@ $btns   = sol_rows( sol_get( $s, 'buttons', array() ) );
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</h1>
-			<?php if ( sol_get( $s, 'text' ) ) : ?><div class="sol-sh__text"><?php echo sol_text( $s['text'] ); // phpcs:ignore ?></div><?php endif; ?>
+			<?php
+			// Two or more lines of text: the first is the tagline.
+			$text = preg_split( '/\R+/', trim( (string) sol_get( $s, 'text' ) ), 2 );
+			$tag  = 2 === count( $text ) ? array_shift( $text ) : '';
+			?>
+			<?php if ( $tag ) : ?><p class="sol-sh__tag"><?php echo esc_html( wp_strip_all_tags( $tag ) ); ?></p><?php endif; ?>
+			<?php if ( $text[0] ) : ?><div class="sol-sh__text"><?php echo sol_text( $text[0] ); // phpcs:ignore ?></div><?php endif; ?>
 			<?php if ( $btns ) : ?>
 				<div class="sol-sh__btns">
 					<?php foreach ( $btns as $i => $b ) : ?>

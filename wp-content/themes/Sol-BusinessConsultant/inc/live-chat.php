@@ -245,7 +245,7 @@ function sol_live_r_status( WP_REST_Request $req ) {
 
 function sol_live_r_start( WP_REST_Request $req ) {
 	if ( ! sol_live_enabled() ) {
-		return sol_live_error( 'Live chat is not available right now. Please call us on ' . sol_opt( 'phone', '+61 460 003 494' ) . '.', 503 );
+		return sol_live_error( 'Live chat is not available right now. Please call us on ' . sol_opt( 'phone', '0414 395 319' ) . '.', 503 );
 	}
 	if ( ! sol_live_same_origin( $req ) ) {
 		return sol_live_error( 'Not allowed.', 403 );
@@ -264,7 +264,7 @@ function sol_live_r_start( WP_REST_Request $req ) {
 		return sol_live_error( 'Please enter a valid phone number, or leave it empty.', 400 );
 	}
 	if ( ! sol_live_limit( 'start' . sol_visitor_ip(), 4, HOUR_IN_SECONDS ) || ! sol_live_limit( 'start_site' . gmdate( 'Ymd' ), 300, DAY_IN_SECONDS ) ) {
-		return sol_live_error( 'Too many chat requests. Please try again later or call us on ' . sol_opt( 'phone', '+61 460 003 494' ) . '.', 429 );
+		return sol_live_error( 'Too many chat requests. Please try again later or call us on ' . sol_opt( 'phone', '0414 395 319' ) . '.', 429 );
 	}
 
 	$offline = ! sol_live_agents_online();
@@ -275,7 +275,7 @@ function sol_live_r_start( WP_REST_Request $req ) {
 		'post_title'  => $name,
 	) );
 	if ( ! $id || is_wp_error( $id ) ) {
-		return sol_live_error( 'Sorry, we could not start the chat. Please call us on ' . sol_opt( 'phone', '+61 460 003 494' ) . '.', 500 );
+		return sol_live_error( 'Sorry, we could not start the chat. Please call us on ' . sol_opt( 'phone', '0414 395 319' ) . '.', 500 );
 	}
 	$page = sol_live_page_url( $req->get_param( 'page' ) );
 	update_post_meta( $id, '_sc_token', hash( 'sha256', $token ) );

@@ -186,7 +186,7 @@ function sol_business_schema() {
 		'legalName'   => apply_filters( 'sol_legal_name', 'SOL Business Consultant Pty Ltd' ),
 		'url'         => home_url( '/' ),
 		'description' => wp_strip_all_tags( sol_company_description() ),
-		'telephone'   => sol_opt( 'phone' ),
+		'telephone'   => sol_tel( sol_opt( 'phone' ) ),
 		'email'       => sol_opt( 'email' ),
 		'image'       => SOL_URI . 'assets/images/share/default.jpg',
 		'priceRange'  => '$$',
@@ -207,7 +207,7 @@ function sol_business_schema() {
 		'contactPoint' => array(
 			'@type'             => 'ContactPoint',
 			'contactType'       => 'customer service',
-			'telephone'         => sol_opt( 'phone' ),
+			'telephone'         => sol_tel( sol_opt( 'phone' ) ),
 			'email'             => sol_opt( 'email' ),
 			'areaServed'        => 'AU',
 			'availableLanguage' => 'English',

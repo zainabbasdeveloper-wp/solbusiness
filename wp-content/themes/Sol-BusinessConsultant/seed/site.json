@@ -108,8 +108,8 @@
    "url": "/readiness-quiz/",
    "target": ""
   },
-  "phone": "+61 460 003 494",
-  "phone_link": "+61460003494",
+  "phone": "0414 395 319",
+  "phone_link": "+61414395319",
   "email": "info@solbusinessconsultant.com.au",
   "whatsapp_url": "https://wa.me/61460003494?text=Hi%20SOL%20Business%20Consultant%2C%20I%27d%20like%20to%20book%20a%20consultation.",
   "address": "Glenroy VIC 3046, Australia",
@@ -2218,7 +2218,7 @@
       "columns": "3",
       "items": [
        {
-        "item": "Australian business support"
+        "item": "Independent business support"
        },
        {
         "item": "Independent business consultancy"
@@ -2489,8 +2489,8 @@
         },
         {
          "link": {
-          "title": "+61 460 003 494",
-          "url": "tel:+61460003494",
+          "title": "0414 395 319",
+          "url": "tel:+61414395319",
           "target": ""
          },
          "style": "outline"
@@ -2788,9 +2788,9 @@
      {
       "acf_fc_layout": "hero",
       "style": "showcase",
-      "eyebrow": "Australian NDIS & business consultants",
+      "eyebrow": "NDIS & business consultants",
       "heading": "STRUCTURE.\nCOMPLIANCE.\n[SCALE.]",
-      "text": "Australian NDIS and business consultants who give you the systems, documents and hands-on support to go from setup to audit-ready operations.",
+      "text": "You bring the vision. We build the backbone.\nNDIS and business consultants who give you the systems, documents and hands-on support to go from setup to audit-ready operations.",
       "buttons": [
        {
         "link": {
@@ -2812,7 +2812,7 @@
       "badges": [
        {
         "icon": "map-pin",
-        "label": "Australian-owned"
+        "label": "Locally owned"
        },
        {
         "icon": "file-check",
@@ -2868,7 +2868,7 @@
       "animate": true,
       "pills": [
        {
-        "item": "ABN-registered Australian business"
+        "item": "ABN-registered business"
        },
        {
         "item": "Specialist NDIS guidance"
@@ -2888,7 +2888,7 @@
       "background": "chalk",
       "align": "left",
       "heading": "Business, NDIS and Digital Services for Every Stage of Growth",
-      "intro": "NDIS registration, compliance, bookkeeping, marketing and remote teams, all delivered by one Australian team and tracked in your own client portal.",
+      "intro": "NDIS registration, compliance, bookkeeping, marketing and remote teams, all delivered by one team and tracked in your own client portal.",
       "source": "services",
       "columns": "3",
       "card_style": "numbered",
@@ -3448,8 +3448,8 @@
       "eyebrow": "Service Standards",
       "background": "white",
       "align": "center",
-      "heading": "Built for Australian NDIS Providers and Growing Businesses",
-      "intro": "Explore the practical service standards that guide how we work with Australian providers and businesses.",
+      "heading": "Built for NDIS Providers and Growing Businesses",
+      "intro": "Explore the practical service standards that guide how we work with providers and businesses.",
       "source": "manual",
       "columns": "4",
       "card_style": "bordered",
@@ -3540,9 +3540,9 @@
      {
       "acf_fc_layout": "hero",
       "style": "editorial",
-      "eyebrow": "Australian business consultants",
+      "eyebrow": "Business consultants",
       "heading": "Business Support That\nMoves You [Forward.]",
-      "text": "Practical business consulting, NDIS support and digital solutions designed to help Australian businesses and providers operate, grow and succeed.",
+      "text": "Practical business consulting, NDIS support and digital solutions designed to help businesses and providers operate, grow and succeed.",
       "buttons": [
        {
         "link": {
@@ -3564,7 +3564,7 @@
       "badges": [
        {
         "icon": "map-pin",
-        "label": "Australian-owned"
+        "label": "Locally owned"
        },
        {
         "icon": "file-check",
@@ -3619,7 +3619,7 @@
         "item": "Growing organisations"
        },
        {
-        "item": "Australian service providers"
+        "item": "Service providers"
        }
       ],
       "buttons": []
@@ -4194,7 +4194,7 @@
        }
       ],
       "image": "",
-      "note": "Or call +61 460 003 494"
+      "note": "Or call 0414 395 319"
      }
     ]
    }
@@ -4253,7 +4253,13 @@
        {
         "icon": "phone",
         "label": "Phone",
-        "value": "+61 460 003 494",
+        "value": "0414 395 319",
+        "url": "tel:+61414395319"
+       },
+       {
+        "icon": "headset",
+        "label": "Support",
+        "value": "0460 003 494",
         "url": "tel:+61460003494"
        },
        {
@@ -4355,7 +4361,7 @@
    "template": "page-templates/sol-builder.php",
    "yoast": {
     "title": "NDIS, Compliance & Small Business Blog | SOL",
-    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running a small business."
    },
    "fields": {
     "page_sections": [
@@ -4450,7 +4456,7 @@
        {
         "icon": "file-text",
         "tag": "NDIS Registration",
-        "subtitle": "Typical support for a new Australian NDIS provider",
+        "subtitle": "Typical support for a new NDIS provider",
         "title": "Preparing a New Provider for NDIS Registration",
         "text": "A new provider needs to understand registration groups, gather business evidence, prepare policies and apply through official NDIS channels.",
         "list": [
@@ -4829,7 +4835,7 @@
    "template": "page-templates/sol-builder.php",
    "yoast": {
     "title": "Digital Marketing Packages Australia | SOL",
-    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+    "description": "Compare transparent digital marketing packages for businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
    },
    "fields": {
     "page_sections": [
@@ -5354,7 +5360,7 @@
        {
         "link": {
          "title": "Call SOL",
-         "url": "tel:+61460003494",
+         "url": "tel:+61414395319",
          "target": ""
         },
         "style": "primary"
@@ -5393,7 +5399,7 @@
       "style": "dark",
       "eyebrow": "Online LMS Training",
       "heading": "NDIS Support Coordinator\n[Training Courses]",
-      "text": "Three structured levels that take you from foundation knowledge to advanced practice. Self-paced, fully online and built for Australian NDIS professionals.",
+      "text": "Three structured levels that take you from foundation knowledge to advanced practice. Self-paced, fully online and built for NDIS professionals.",
       "buttons": [
        {
         "link": {
@@ -5532,7 +5538,7 @@
        }
       ],
       "image": "",
-      "note": "Call +61 460 003 494"
+      "note": "Call 0414 395 319"
      }
     ]
    }
@@ -7210,7 +7216,7 @@
         }
        }
       ],
-      "note": "Free consultation with no obligation. +61 460 003 494 · info@solbusinessconsultant.com.au"
+      "note": "Free consultation with no obligation. 0414 395 319 · info@solbusinessconsultant.com.au"
      }
     ]
    }
@@ -7309,7 +7315,7 @@
         "title": "Data Storage",
         "list": [
          {
-          "item": "Client data is stored on Australian-based servers (where possible) for compliance."
+          "item": "Client data is stored on servers based in Australia (where possible) for compliance."
          },
          {
           "item": "Data is backed up daily to secure offsite locations."
@@ -7460,7 +7466,7 @@
       "eyebrow": "Legal Framework",
       "background": "white",
       "align": "center",
-      "heading": "The Australian Laws We Follow",
+      "heading": "The Laws We Follow",
       "intro": "We comply with all relevant Australian privacy and data protection laws.",
       "source": "manual",
       "columns": "2",
@@ -8296,7 +8302,7 @@
         "meta": [
          {
           "label": "Contact",
-          "value": "+61 460 003 494"
+          "value": "0460 003 494"
          },
          {
           "label": "Hours",
@@ -8512,7 +8518,7 @@
        },
        {
         "question": "What if I do not hear back within the promised time?",
-        "answer": "Contact us directly at +61 460 003 494 or email info@solbusinessconsultant.com.au with URGENT in the subject line. We take response commitments seriously."
+        "answer": "Contact us directly at 0460 003 494 or email info@solbusinessconsultant.com.au with URGENT in the subject line. We take response commitments seriously."
        }
       ],
       "schema": false,
@@ -8924,7 +8930,7 @@
        },
        {
         "title": "How to Request a Refund",
-        "content": "<p>📧 <a href=\"mailto:info@solbusinessconsultant.com.au\">info@solbusinessconsultant.com.au</a><br>📞 <a href=\"tel:+61460003494\">+61 460 003 494</a><br>📍 Glenroy VIC 3046, Australia<br>ABN: 20 662 022 522</p><p>Response time: 2 business days. This policy does not limit your rights under Australian Consumer Law.</p>"
+        "content": "<p>📧 <a href=\"mailto:info@solbusinessconsultant.com.au\">info@solbusinessconsultant.com.au</a><br>📞 <a href=\"tel:+61414395319\">0414 395 319</a><br>📍 Glenroy VIC 3046, Australia<br>ABN: 20 662 022 522</p><p>Response time: 2 business days. This policy does not limit your rights under Australian Consumer Law.</p>"
        }
       ]
      }
@@ -9021,7 +9027,7 @@
        },
        {
         "title": "15. Contact Us",
-        "content": "<p>For questions about these Terms & Conditions:</p><p>📧 Email: info@solbusinessconsultant.com.au</p><p>📞 Phone: +61 460 003 494</p><p>🌐 Website: www.solbusinessconsultant.com.au</p><p>📍 Address: Glenroy VIC 3046, Australia</p><p>ABN: 20 662 022 522</p>"
+        "content": "<p>For questions about these Terms & Conditions:</p><p>📧 Email: info@solbusinessconsultant.com.au</p><p>📞 Phone: 0414 395 319</p><p>🌐 Website: www.solbusinessconsultant.com.au</p><p>📍 Address: Glenroy VIC 3046, Australia</p><p>ABN: 20 662 022 522</p>"
        }
       ]
      }
@@ -9198,7 +9204,7 @@
        },
        {
         "title": "Feedback & Contact",
-        "content": "<p>If you experience any barriers accessing our content, or if you require information in an alternative format, please contact us:</p><strong>Email:</strong> <a href=\"mailto:info@solbusinessconsultant.com.au\">info@solbusinessconsultant.com.au</a><br><strong>Phone:</strong> <a href=\"tel:+61460003494\">+61 460 003 494</a><br><strong>Post:</strong> SOL Business Consultant, Glenroy VIC 3046<p>We aim to respond to accessibility feedback within 5 business days.</p>"
+        "content": "<p>If you experience any barriers accessing our content, or if you require information in an alternative format, please contact us:</p><strong>Email:</strong> <a href=\"mailto:info@solbusinessconsultant.com.au\">info@solbusinessconsultant.com.au</a><br><strong>Phone:</strong> <a href=\"tel:+61414395319\">0414 395 319</a><br><strong>Post:</strong> SOL Business Consultant, Glenroy VIC 3046<p>We aim to respond to accessibility feedback within 5 business days.</p>"
        },
        {
         "title": "Formal Complaints",
@@ -9493,7 +9499,7 @@
       "item": "NDIS policies, procedures and evidence"
      },
      {
-      "item": "Specialists in Australian NDIS providers"
+      "item": "Specialists in NDIS providers"
      }
     ],
     "hero_image": "img:photos/ndis-registration-support-worker.webp",
@@ -10844,7 +10850,7 @@
     "show_details": true,
     "details_who": [
      {
-      "item": "Founders setting up a new Australian company or business name."
+      "item": "Founders setting up a new company or business name."
      },
      {
       "item": "Existing businesses that need help with ASIC or ABN applications."
@@ -11182,7 +11188,7 @@
     "why_intro": "Every service is scoped before paid work begins, with practical deliverables and a clear next step for your business.",
     "why": [
      {
-      "item": "Practical knowledge of Australian payroll record-keeping."
+      "item": "Practical knowledge of payroll record-keeping."
      },
      {
       "item": "Clear checklists that reduce avoidable payroll errors."
@@ -11296,7 +11302,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "Website Design for NDIS Providers & Businesses | SOL",
-    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for small businesses and NDIS providers, from first brief to launch and ongoing care."
    },
    "fields": {
     "card_icon": "globe",
@@ -11307,7 +11313,7 @@
     "service_type": "website_development",
     "eyebrow": "Website Development",
     "hero_heading": "Websites Built to\nWin [Customers]",
-    "hero_intro": "Custom website design and app development for Australian businesses that need a fast, modern and responsive online presence that turns visitors into enquiries.",
+    "hero_intro": "Custom website design and app development for businesses that need a fast, modern and responsive online presence that turns visitors into enquiries.",
     "hero_image": "img:photos/website-development-wireframes.webp",
     "hero_buttons": [
      {
@@ -12199,7 +12205,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
-    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for businesses."
    },
    "fields": {
     "card_icon": "megaphone",
@@ -12209,8 +12215,8 @@
     "show_enquiry": false,
     "service_type": "digital_marketing",
     "eyebrow": "Marketing Services",
-    "hero_heading": "Digital Marketing That Grows [Australian Businesses]",
-    "hero_intro": "SEO, paid ads, social media, email marketing and reporting, built around a clear scope, Australian audiences and measurable results.",
+    "hero_heading": "Digital Marketing That Grows [Your Business]",
+    "hero_intro": "SEO, paid ads, social media, email marketing and reporting, built around a clear scope, the right audience and measurable results.",
     "hero_image": "img:photos/social-media-marketing.webp",
     "hero_buttons": [
      {
@@ -12319,7 +12325,7 @@
         "item": "No lock-in plans"
        },
        {
-        "item": "Australian contact"
+        "item": "Local contact"
        },
        {
         "item": "Monthly reporting"
@@ -12497,7 +12503,7 @@
        {
         "icon": "search",
         "title": "Search Engine Optimisation",
-        "text": "Technical audits, keyword planning, on-page optimisation and content built for how Australians search."
+        "text": "Technical audits, keyword planning, on-page optimisation and content built for how your customers search."
        },
        {
         "icon": "share-2",
@@ -12600,7 +12606,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "NDIS Software & Business Automation | SOL",
-    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for providers."
    },
    "fields": {
     "card_icon": "code-xml",
@@ -12806,7 +12812,7 @@
        },
        {
         "icon": "server",
-        "title": "Australian-Hosted Data",
+        "title": "Data Hosted in Australia",
         "text": "Client and participant data stays in Australia. We use locally hosted infrastructure to meet data sovereignty requirements."
        }
       ],
@@ -12857,7 +12863,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "Admin & Back-Office Support Services Australia | SOL",
-    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for businesses."
    },
    "fields": {
     "card_icon": "clipboard-list",
@@ -12939,7 +12945,7 @@
     "show_details": true,
     "details_who": [
      {
-      "item": "Australian businesses that want reliable support with clear next steps."
+      "item": "Businesses that want reliable support with clear next steps."
      },
      {
       "item": "New or growing businesses that need documentation, setup, digital systems or operational help."
@@ -13087,7 +13093,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "Offshore Staffing & Outsourcing Australia | SOL",
-    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for businesses."
    },
    "fields": {
     "card_icon": "users",
@@ -13148,7 +13154,7 @@
      }
     ],
     "why_heading": "Why Hire Through SOL?",
-    "why_intro": "Australian businesses choose SOL for offshore staffing because we offer:",
+    "why_intro": "Businesses choose SOL for offshore staffing because we offer:",
     "why": [
      {
       "item": "Access to skilled global talent at affordable rates"
@@ -13166,7 +13172,7 @@
     "show_details": true,
     "details_who": [
      {
-      "item": "Australian businesses that want reliable support with clear next steps."
+      "item": "Businesses that want reliable support with clear next steps."
      },
      {
       "item": "New or growing businesses that need documentation, setup, digital systems or operational help."
@@ -13314,7 +13320,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
-    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for organisations building accurate AI models."
    },
    "fields": {
     "card_icon": "brain-circuit",
@@ -13396,7 +13402,7 @@
     "show_details": true,
     "details_who": [
      {
-      "item": "Australian businesses that want reliable support with clear next steps."
+      "item": "Businesses that want reliable support with clear next steps."
      },
      {
       "item": "New or growing businesses that need documentation, setup, digital systems or operational help."
@@ -13554,7 +13560,7 @@
     "show_enquiry": true,
     "service_type": "accountancy",
     "eyebrow": "Business Finance Guidance",
-    "hero_heading": "Business Finance Guidance\nfor [Australian Businesses]",
+    "hero_heading": "Business Finance Guidance\nfor [Growing Businesses]",
     "hero_intro": "We are consultants, not accountants. We help you understand your financial obligations, set up the right systems and connect with the right registered professionals.",
     "hero_image": "img:photos/accountancy-finance-review.webp",
     "hero_buttons": [
@@ -14381,7 +14387,7 @@
    "post_type": "post",
    "path": "bookkeeping-mistakes-small-business",
    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make",
-   "excerpt": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business.",
+   "excerpt": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your small business.",
    "content": "<!-- wp:paragraph -->\n<p>Many small businesses fall behind because receipts, bank feeds, payroll records and GST coding are only dealt with when the BAS is due. By then, missing documents and miscoded transactions are harder and more expensive to fix.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Reconciling every month, using clear account categories and saving source documents as you go makes tax time far less stressful, and means management decisions are based on real, up-to-date numbers.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>A steady bookkeeping routine in Xero or QuickBooks also helps you spot late-paying customers, cash flow pressure and missing records before they turn into costly problems.</p>\n<!-- /wp:paragraph -->",
    "date": "2025-04-01 09:00:00",
    "category": "Accounting",
@@ -14390,7 +14396,7 @@
    "sticky": false,
    "yoast": {
     "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
-    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your small business."
    },
    "fields": {
     "post_author_label": "SOL Business Team",
@@ -14522,7 +14528,7 @@
    "post_type": "post",
    "path": "client-portal-use-cases-service-businesses",
    "title": "Client Portal Use Cases for Service Businesses",
-   "excerpt": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses.",
+   "excerpt": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for service businesses.",
    "content": "<!-- wp:paragraph -->\n<p>A professional client portal is much more than a login screen. It is a delivery workspace where clients see their paid services, submit information, upload documents, raise requests and track progress.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>For businesses that offer both services and training, the portal should keep service work separate from student learning. That separation avoids confusion between business clients, NDIS registration clients and training learners.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The most valuable use cases cut repetitive email follow-up while giving your team a clear record of client activity.</p>\n<!-- /wp:paragraph -->",
    "date": "2026-02-01 09:00:00",
    "category": "Use Cases",
@@ -14531,7 +14537,7 @@
    "sticky": false,
    "yoast": {
     "title": "Client Portal Use Cases for Service Businesses | SOL",
-    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for service businesses."
    },
    "fields": {
     "post_author_label": "SOL Business Team",
@@ -14570,7 +14576,7 @@
   {
    "post_type": "post",
    "path": "bas-lodgement-australian-businesses",
-   "title": "Understanding BAS Lodgement for Australian Businesses",
+   "title": "Understanding BAS Lodgement for Small Businesses",
    "excerpt": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties.",
    "content": "<!-- wp:paragraph -->\n<p>Accurate BAS lodgement depends on correct GST, PAYG withholding and business records across the whole reporting period.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Keeping invoices, receipts, payroll records, bank reconciliations and GST coding organised throughout the quarter reduces errors, late lodgement and the risk of ATO penalties.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Reviewing your numbers regularly also helps you understand what you will owe before cash flow gets tight.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><strong>Please note: SOL is a business consultancy, not a registered tax or BAS agent, accountant, financial adviser or credit provider. Tax, BAS and payroll lodgements are handled by a registered tax or BAS agent. Loans are arranged only by a licensed finance broker. Each partner is responsible for their own advice and fees. If SOL receives a referral fee, we’ll tell you before you proceed.</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Your BAS must be lodged by you or a registered BAS or tax agent.</p>\n<!-- /wp:paragraph -->",
    "date": "2024-12-01 09:00:00",
@@ -14579,7 +14585,7 @@
    "featured_alt": "Business owner preparing a BAS lodgement with a calculator",
    "sticky": false,
    "yoast": {
-    "title": "BAS Lodgement Explained for Australian Businesses",
+    "title": "BAS Lodgement Explained for Small Businesses",
     "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
    },
    "fields": {
@@ -14633,62 +14639,62 @@
   "sol_block:about-sol": "f10e3b8129d514e1",
   "sol_block:compliance": "1dabb230f12cd0d4",
   "sol_block:ndis-roadmap": "55d2c5ce009a828a",
-  "sol_block:service-trust": "70ece52810735cd2",
+  "sol_block:service-trust": "156790b806b788f2",
   "sol_block:service-journey": "db42bbf2a50fe9e3",
   "sol_block:general-faq": "60559749527dd765",
-  "sol_block:training-faq": "ecdc32b3dfb6e826",
+  "sol_block:training-faq": "d97b010da5554286",
   "sol_block:contact": "3841f3f7c0d55a0b",
   "sol_block:service-comparison": "29378a8db22034b8",
-  "page:home": "b92efe5c307fbb25",
-  "page:home-new": "3b6f46b13cbb6bcd",
+  "page:home": "ff3dd5f6534fae81",
+  "page:home-new": "957b941f5f52a7e2",
   "page:about": "572d2249b867b71a",
-  "page:contact": "f65fd873425acef2",
+  "page:contact": "6b43dd1e6341a634",
   "page:faq": "fdbbfdf1f8f6f0cb",
   "page:pricing": "e3c2c7f8b9148ec6",
   "page:blog": "496b26bae9032947",
-  "page:case-studies": "58c2c8b8cc0076ef",
+  "page:case-studies": "463dfe407d8e64eb",
   "page:use-cases": "05964b2488471f14",
-  "page:marketing-packages": "0553a9b1e3c6e42c",
-  "page:training-2": "46f977524ac0eb93",
+  "page:marketing-packages": "861ec6f4d95b9d70",
+  "page:training-2": "b0e8b851f896cbcb",
   "page:ndis-packages": "faf58b21ac1e4f6a",
   "page:get-started": "983fec375a6cb221",
   "page:book-consultation": "d551cb3d24150644",
   "page:readiness-quiz": "98ce4f06e06ed46e",
-  "page:ndis-readiness-calculator": "31eb1fc9f961cb3e",
-  "page:data-privacy-and-security": "2a2d12a92e31f8cb",
+  "page:ndis-readiness-calculator": "ed0a79bd0231bbf6",
+  "page:data-privacy-and-security": "4cc4bc49852349b1",
   "page:service-inclusions": "a11f429e35035bfa",
-  "page:support-and-availability": "102c3e4f5335c1d9",
+  "page:support-and-availability": "bc294907269bcec1",
   "page:after-payment": "c3c084e088e5b662",
   "page:privacy-policy": "8b635ec76ce7bcb2",
-  "page:refunds-cancellation-policy": "a6a6ba8428bae4dd",
-  "page:terms-conditions": "31bb466dcc470f92",
-  "page:accessibility": "871e09d07242ced2",
+  "page:refunds-cancellation-policy": "d29b76d22bbdc49d",
+  "page:terms-conditions": "ebf2272da0cf89b1",
+  "page:accessibility": "7d58bc0488f57373",
   "page:complaints-feedback": "ac70fc3da012b748",
   "page:services": "ca2bd81e6938bbf8",
   "page:easy-compliance": "452b048b5629029e",
-  "page:services/ndis-registration": "6da140bd5278b095",
+  "page:services/ndis-registration": "8d926535d4456cad",
   "page:services/ndis-support-coordination-training": "0652064fbbca590f",
-  "page:services/company-business-registration": "a8e9066d59b05e26",
+  "page:services/company-business-registration": "b9396f517c4d6ef1",
   "page:services/bookkeeping-support": "ca56213f6cfb099d",
-  "page:services/payroll-services": "18eb35610e9f0c74",
-  "page:services/website-development": "e0f1aa0caa683ace",
+  "page:services/payroll-services": "cd1367b9d243a5ca",
+  "page:services/website-development": "0b23b3d900be8326",
   "page:services/finance-broker-referrals": "b0eac9debde3fdfa",
   "page:services/accountancy-partnerships": "c410749ae936f330",
   "page:services/search-engine-optimization": "2ce973f9646ccb15",
   "page:services/google-adwords": "10c0868dfbe50fcc",
-  "page:services/social-media-marketing": "72cd5ea72ec57446",
-  "page:services/software-automation": "8b083ff45807685b",
-  "page:services/admin-back-office-support": "25ab7fed9833ddf9",
-  "page:services/offshore-outsourcing-staff-solutions": "97760eb09ceccd9b",
-  "page:ai-machine-learning": "1a7622bd99d30526",
-  "page:services/accountancy": "01a4df68018b47bb",
+  "page:services/social-media-marketing": "eba3666deafc25ee",
+  "page:services/software-automation": "684278cf9145df93",
+  "page:services/admin-back-office-support": "6b6c4c2547c11c73",
+  "page:services/offshore-outsourcing-staff-solutions": "72fd95ce4eb058f6",
+  "page:ai-machine-learning": "a0fcfc67013ba74f",
+  "page:services/accountancy": "2367cb0c75f7fd25",
   "post:ndis-provider-registration-australia": "54ff0e0be4956b6a",
   "post:bookkeeping-mistakes-small-business": "b0df4e268ca6c534",
   "post:what-is-support-coordination": "195b30419f433912",
   "post:website-development-ndis-providers": "6c3f3fb7a16aedae",
   "post:automation-transform-ndis-business": "0f4560e98ac801d5",
   "post:client-portal-use-cases-service-businesses": "50b9fe58b1703767",
-  "post:bas-lodgement-australian-businesses": "a0c3492275ec9951",
+  "post:bas-lodgement-australian-businesses": "026235e9738b97f3",
   "product:SOL-NDIS-START-DEPOSIT": "d3e1be843968b416",
   "product:SOL-NDIS-START-FULL": "4c882e11430ff3ed",
   "product:SOL-NDIS-CERTIFIED-DEPOSIT": "30862c21225d4f3a",
@@ -14714,8 +14720,8 @@
   "option:company_description": "a11158b05c31fc19",
   "option:topbar_text": "70c079ee54beca69",
   "option:topbar_link": "3e4a0cbb67e8a66d",
-  "option:phone": "464c3d8af93fec5d",
-  "option:phone_link": "5146eeaaa030b8c5",
+  "option:phone": "e7d64b4c80a2bad8",
+  "option:phone_link": "2b753e176b55caa2",
   "option:email": "ad8b98e0295b228f",
   "option:whatsapp_url": "c5a518787a292b63",
   "option:address": "f8fa04dc18846ff9",
@@ -14754,6 +14760,169 @@
   "option:chat_instructions": "dd29ecf524b030a6"
  },
  "history": {
+  "sol_block:service-trust": [
+   "70ece52810735cd2",
+   "42b5087ca2e8c75a",
+   "0d5334ee42b53946"
+  ],
+  "sol_block:training-faq": [
+   "ecdc32b3dfb6e826",
+   "8d9886d4924c0de0",
+   "ed6ea5866639c433",
+   "97cab551a5635596"
+  ],
+  "page:home": [
+   "b92efe5c307fbb25",
+   "71ae086a596ef883",
+   "5d0b2f783a7641d6",
+   "582c982387ebbd80",
+   "2238b34ac329e855",
+   "a06d273feb4c546e",
+   "1ca688081199e90a",
+   "11c8fdbf0fe45b61",
+   "eea177346d8ff45b",
+   "806e6bbf05a6bb85",
+   "1199fbf5a0344c12"
+  ],
+  "page:home-new": [
+   "3b6f46b13cbb6bcd",
+   "244910b67a13ac66",
+   "1876663c2c32a128"
+  ],
+  "page:contact": [
+   "f65fd873425acef2",
+   "b6cdbcb728e71e9a"
+  ],
+  "page:case-studies": [
+   "58c2c8b8cc0076ef",
+   "29715d711c49907f",
+   "a067e019c3e2e95c"
+  ],
+  "page:marketing-packages": [
+   "0553a9b1e3c6e42c",
+   "86265f192e291fc5",
+   "bd8c4af89e8ba89e",
+   "151df300aaa2410b"
+  ],
+  "page:training-2": [
+   "46f977524ac0eb93",
+   "d78ecc9c62918402",
+   "0bf364b916c87b1a",
+   "1fdcffa233aff1eb",
+   "149b510c5702322a",
+   "d9b571a3be95060d"
+  ],
+  "page:ndis-readiness-calculator": [
+   "31eb1fc9f961cb3e",
+   "f415f7a470e1c91d",
+   "0b991750b16011c1"
+  ],
+  "page:data-privacy-and-security": [
+   "2a2d12a92e31f8cb",
+   "6811e120491f1537",
+   "38b7d28be213219a"
+  ],
+  "page:support-and-availability": [
+   "102c3e4f5335c1d9",
+   "5c5f5f334e7ad296",
+   "2df00884ad9cf5ba"
+  ],
+  "page:refunds-cancellation-policy": [
+   "a6a6ba8428bae4dd",
+   "721f1664ade3d37b",
+   "fe74ff57760c6f2c"
+  ],
+  "page:terms-conditions": [
+   "31bb466dcc470f92",
+   "7335038a79c6a56f"
+  ],
+  "page:accessibility": [
+   "871e09d07242ced2",
+   "568eb24b729371b3",
+   "102946aa2a4aead2"
+  ],
+  "page:services/ndis-registration": [
+   "6da140bd5278b095",
+   "f36b7b1424b77cbd",
+   "0ab867569a0605f7",
+   "8b064106e9d97e6b",
+   "346bf0262b2aa130",
+   "f583c414262fdadd",
+   "ec6ab13fde3d07e8"
+  ],
+  "page:services/company-business-registration": [
+   "a8e9066d59b05e26",
+   "8582bd7d0e135bba",
+   "d7f130ac56a94c90",
+   "e53b911fa40ddb22",
+   "73b380054bef3553",
+   "9a27c22564e357d9"
+  ],
+  "page:services/payroll-services": [
+   "18eb35610e9f0c74",
+   "2edbeaafc01539d5",
+   "ee899e1430ca6af3",
+   "3ea6d227353d278e",
+   "b8399440e49c59cd"
+  ],
+  "page:services/website-development": [
+   "e0f1aa0caa683ace",
+   "ca12cb2ede21a89c",
+   "f4a1b505e8783265",
+   "77a1d3f35649ed47"
+  ],
+  "page:services/social-media-marketing": [
+   "72cd5ea72ec57446",
+   "ee175630761d9c04",
+   "8cd9fcff2a7820ca",
+   "46fea9398fe92793"
+  ],
+  "page:services/software-automation": [
+   "8b083ff45807685b",
+   "3cb34e46ec046d2e",
+   "a0da67a4ea95196f",
+   "0f7182470e6ac511",
+   "1b24431ed9844130"
+  ],
+  "page:services/admin-back-office-support": [
+   "25ab7fed9833ddf9",
+   "7c6c09c8ce6845dd",
+   "1c3b8342e4a2d795",
+   "b34185024aedae44"
+  ],
+  "page:services/offshore-outsourcing-staff-solutions": [
+   "97760eb09ceccd9b",
+   "b4c8d91d99614d00",
+   "616aee131b8a13e5",
+   "c133f0cda759b4e8"
+  ],
+  "page:ai-machine-learning": [
+   "1a7622bd99d30526",
+   "c40018bc38d7f15e",
+   "6c357e2f574e54f3",
+   "2082dc041d199b85"
+  ],
+  "page:services/accountancy": [
+   "01a4df68018b47bb",
+   "11e1a474e213d964",
+   "1775eea30c417b76",
+   "0aed1998719ad58e",
+   "06c94d2d17b4aff6",
+   "ce186287eaee576a"
+  ],
+  "post:bas-lodgement-australian-businesses": [
+   "a0c3492275ec9951",
+   "710c86792d4d4d67",
+   "a568e9fce4ad1a37",
+   "19f9b682a003b692",
+   "bdc6eb52fbd1b3f4"
+  ],
+  "option:phone": [
+   "464c3d8af93fec5d"
+  ],
+  "option:phone_link": [
+   "5146eeaaa030b8c5"
+  ],
   "option:nav_items": [
    "884337fb7d7e99f4",
    "80629a1d91bb9a60"
@@ -14779,11 +14948,6 @@
    "fb20ff919b519ba8",
    "91bf3a1ba5720c67"
   ],
-  "sol_block:training-faq": [
-   "8d9886d4924c0de0",
-   "ed6ea5866639c433",
-   "97cab551a5635596"
-  ],
   "sol_block:service-comparison": [
    "a8bc97567e04f3df",
    "93ae8fca5c000b7b",
@@ -14802,65 +14966,12 @@
    "3e94a065fa776ee8",
    "af27bfa33f719c15"
   ],
-  "page:training-2": [
-   "d78ecc9c62918402",
-   "0bf364b916c87b1a",
-   "1fdcffa233aff1eb",
-   "149b510c5702322a",
-   "d9b571a3be95060d"
-  ],
   "page:service-inclusions": [
    "c97454db013f1a35",
    "fa749d4d1d0b03df",
    "c7cf969c67a2eaed",
    "e3eae3a3e84c91a6",
    "82c7777202be63ad"
-  ],
-  "page:refunds-cancellation-policy": [
-   "721f1664ade3d37b",
-   "fe74ff57760c6f2c"
-  ],
-  "sol_block:service-trust": [
-   "42b5087ca2e8c75a",
-   "0d5334ee42b53946"
-  ],
-  "page:home": [
-   "71ae086a596ef883",
-   "5d0b2f783a7641d6",
-   "582c982387ebbd80",
-   "2238b34ac329e855",
-   "a06d273feb4c546e",
-   "1ca688081199e90a",
-   "11c8fdbf0fe45b61",
-   "eea177346d8ff45b",
-   "806e6bbf05a6bb85",
-   "1199fbf5a0344c12"
-  ],
-  "page:home-new": [
-   "244910b67a13ac66",
-   "1876663c2c32a128"
-  ],
-  "page:data-privacy-and-security": [
-   "6811e120491f1537",
-   "38b7d28be213219a"
-  ],
-  "page:terms-conditions": [
-   "7335038a79c6a56f"
-  ],
-  "page:services/ndis-registration": [
-   "f36b7b1424b77cbd",
-   "0ab867569a0605f7",
-   "8b064106e9d97e6b",
-   "346bf0262b2aa130",
-   "f583c414262fdadd",
-   "ec6ab13fde3d07e8"
-  ],
-  "page:services/company-business-registration": [
-   "8582bd7d0e135bba",
-   "d7f130ac56a94c90",
-   "e53b911fa40ddb22",
-   "73b380054bef3553",
-   "9a27c22564e357d9"
   ],
   "page:services/bookkeeping-bas-lodgement": [
    "c8d0477231b3e11a",
@@ -14869,12 +14980,6 @@
    "2ead2c4cc3cd42a3",
    "7ee3d9b20f92534a",
    "3cb647091465e925"
-  ],
-  "page:services/payroll-services": [
-   "2edbeaafc01539d5",
-   "ee899e1430ca6af3",
-   "3ea6d227353d278e",
-   "b8399440e49c59cd"
   ],
   "page:services/business-personal-loan-support": [
    "b65e22cdc61fd1e6",
@@ -14888,19 +14993,6 @@
    "533632b0e7d8e057",
    "e455a40303005b4a",
    "defa7c91ccb6da05"
-  ],
-  "page:services/accountancy": [
-   "11e1a474e213d964",
-   "1775eea30c417b76",
-   "0aed1998719ad58e",
-   "06c94d2d17b4aff6",
-   "ce186287eaee576a"
-  ],
-  "post:bas-lodgement-australian-businesses": [
-   "710c86792d4d4d67",
-   "a568e9fce4ad1a37",
-   "19f9b682a003b692",
-   "bdc6eb52fbd1b3f4"
   ],
   "product:SOL-FIN-MONTHLY": [
    "08752690c3028766",
@@ -14925,10 +15017,6 @@
    "6a336234d9cdb0bd",
    "905f8f74802742f0"
   ],
-  "page:support-and-availability": [
-   "5c5f5f334e7ad296",
-   "2df00884ad9cf5ba"
-  ],
   "option:business_hours": [
    "094a2010dc561f57"
   ],
@@ -14940,10 +15028,6 @@
   "page:about": [
    "de892520adefe479",
    "448255dc13f307c0"
-  ],
-  "page:case-studies": [
-   "29715d711c49907f",
-   "a067e019c3e2e95c"
   ],
   "post:bookkeeping-mistakes-small-business": [
    "10f8fc70ee44c6b7",
@@ -14965,27 +15049,13 @@
    "df260bb9a3f79bb8",
    "5dc4454f9f8750d5"
   ],
-  "page:marketing-packages": [
-   "86265f192e291fc5",
-   "bd8c4af89e8ba89e",
-   "151df300aaa2410b"
-  ],
   "page:readiness-quiz": [
    "c6ade2ce093930c7",
    "dbdf916f8f0c0b9b"
   ],
-  "page:ndis-readiness-calculator": [
-   "f415f7a470e1c91d",
-   "0b991750b16011c1"
-  ],
   "page:services": [
    "fb2412fae390eeb0",
    "e52be39fa396a44c"
-  ],
-  "page:services/website-development": [
-   "ca12cb2ede21a89c",
-   "f4a1b505e8783265",
-   "77a1d3f35649ed47"
   ],
   "page:services/search-engine-optimization": [
    "68100e08af90b9d0",
@@ -14997,32 +15067,6 @@
    "a4c0281838a2da01",
    "cd78cc491b684c28",
    "61f18e087557702f"
-  ],
-  "page:services/social-media-marketing": [
-   "ee175630761d9c04",
-   "8cd9fcff2a7820ca",
-   "46fea9398fe92793"
-  ],
-  "page:services/software-automation": [
-   "3cb34e46ec046d2e",
-   "a0da67a4ea95196f",
-   "0f7182470e6ac511",
-   "1b24431ed9844130"
-  ],
-  "page:services/admin-back-office-support": [
-   "7c6c09c8ce6845dd",
-   "1c3b8342e4a2d795",
-   "b34185024aedae44"
-  ],
-  "page:services/offshore-outsourcing-staff-solutions": [
-   "b4c8d91d99614d00",
-   "616aee131b8a13e5",
-   "c133f0cda759b4e8"
-  ],
-  "page:ai-machine-learning": [
-   "c40018bc38d7f15e",
-   "6c357e2f574e54f3",
-   "2082dc041d199b85"
   ],
   "course:3255": [
    "34f91b35de92a235",
@@ -15086,9 +15130,6 @@
   "sol_block:contact": [
    "d36d19b08a1b5038"
   ],
-  "page:contact": [
-   "b6cdbcb728e71e9a"
-  ],
   "page:faq": [
    "1ba3d008872084b1"
   ],
@@ -15114,10 +15155,6 @@
   "page:after-payment": [
    "c400d6d86e037216",
    "1363f7fe8bd9d66a"
-  ],
-  "page:accessibility": [
-   "568eb24b729371b3",
-   "102946aa2a4aead2"
   ],
   "page:complaints-feedback": [
    "7b5fc58245d7b5e3"
@@ -15169,6 +15206,1036 @@
   ]
  },
  "yoast_history": {
+  "page:blog": [
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "NDIS, Compliance & Small Business Blog | SOL",
+    "description": "Expert guides on NDIS provider registration, compliance workflows, automation, client portals, websites, marketing and running an Australian small business."
+   },
+   {
+    "title": "Blog | SOL Business Consultant",
+    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
+   },
+   {
+    "title": "Blog | SOL Business Consultant",
+    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
+   },
+   {
+    "title": "Blog | SOL Business Consultant",
+    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
+   },
+   {
+    "title": "Blog | SOL Business Consultant",
+    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
+   },
+   {
+    "title": "Blog | SOL Business Consultant",
+    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
+   }
+  ],
+  "page:marketing-packages": [
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Digital Marketing Packages Australia | SOL",
+    "description": "Compare transparent digital marketing packages for Australian businesses: social media, SEO content, Google Ads, email campaigns and add-ons."
+   },
+   {
+    "title": "Marketing Packages | SOL Business Consultant",
+    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
+   },
+   {
+    "title": "Marketing Packages | SOL Business Consultant",
+    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
+   },
+   {
+    "title": "Marketing Packages | SOL Business Consultant",
+    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
+   },
+   {
+    "title": "Marketing Packages | SOL Business Consultant",
+    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
+   },
+   {
+    "title": "Marketing Packages | SOL Business Consultant",
+    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
+   }
+  ],
+  "page:services/website-development": [
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Design for NDIS Providers & Businesses | SOL",
+    "description": "Custom, mobile-friendly, SEO-ready websites and apps for Australian small businesses and NDIS providers, from first brief to launch and ongoing care."
+   },
+   {
+    "title": "Website Development for NDIS Providers & Businesses | SOL",
+    "description": "Custom website and app development for Australian businesses and NDIS providers."
+   },
+   {
+    "title": "Website Development for NDIS Providers & Businesses | SOL",
+    "description": "Custom website and app development for Australian businesses and NDIS providers."
+   },
+   {
+    "title": "Website Development for NDIS Providers & Businesses | SOL",
+    "description": "Custom website and app development for Australian businesses and NDIS providers."
+   },
+   {
+    "title": "Website Development for NDIS Providers & Businesses | SOL",
+    "description": "Custom website and app development for Australian businesses and NDIS providers."
+   },
+   {
+    "title": "Website Development for NDIS Providers & Businesses | SOL",
+    "description": "Custom website and app development for Australian businesses and NDIS providers."
+   }
+  ],
+  "page:services/social-media-marketing": [
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Agency Australia | SEO, Ads & Social",
+    "description": "Grow online with SEO, Google and Meta ads, social media management, email marketing and clear monthly reporting for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Services Australia | SOL Business Consultant",
+    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Services Australia | SOL Business Consultant",
+    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Services Australia | SOL Business Consultant",
+    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Services Australia | SOL Business Consultant",
+    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
+   },
+   {
+    "title": "Digital Marketing Services Australia | SOL Business Consultant",
+    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
+   }
+  ],
+  "page:services/software-automation": [
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "NDIS Software & Business Automation | SOL",
+    "description": "Cut NDIS admin with document automation, client intake systems, compliance dashboards and Easy Compliance setup, built securely for Australian providers."
+   },
+   {
+    "title": "Software & NDIS Automation Services | SOL Business Consultant",
+    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
+   },
+   {
+    "title": "Software & NDIS Automation Services | SOL Business Consultant",
+    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
+   },
+   {
+    "title": "Software & NDIS Automation Services | SOL Business Consultant",
+    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
+   },
+   {
+    "title": "Software & NDIS Automation Services | SOL Business Consultant",
+    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
+   },
+   {
+    "title": "Software & NDIS Automation Services | SOL Business Consultant",
+    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
+   }
+  ],
+  "page:services/admin-back-office-support": [
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services Australia | SOL",
+    "description": "Outsource your admin to SOL: data entry, CRM management, calendar and appointment scheduling, client emails and back-office support for Australian businesses."
+   },
+   {
+    "title": "Admin & Back-Office Support Services | Australia",
+    "description": "Professional administrative support including data entry, CRM management, scheduling and client communications for Australian businesses"
+   }
+  ],
+  "page:services/offshore-outsourcing-staff-solutions": [
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Staffing & Outsourcing Australia | SOL",
+    "description": "Build a cost-effective remote team with SOL: offshore staff recruitment, onboarding, HR, payroll and day-to-day management for Australian businesses."
+   },
+   {
+    "title": "Offshore Outsourcing & Staff Solutions | Australia",
+    "description": "Cost-effective remote teams, offshore staff, work-from-home solutions and managed staffing for Australian businesses"
+   }
+  ],
+  "page:ai-machine-learning": [
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI Data Annotation & Machine Learning Services Australia | SOL",
+    "description": "Video labelling, image and data annotation, AI quality assurance and machine learning workflow support for Australian organisations building accurate AI models."
+   },
+   {
+    "title": "AI & Machine Learning Solutions Australia | Automation",
+    "description": "AI implementation, machine learning solutions and business automation for Australian organisations seeking operational efficiency"
+   }
+  ],
+  "post:bookkeeping-mistakes-small-business": [
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "5 Costly Bookkeeping Mistakes Small Businesses Make",
+    "description": "Avoid the bookkeeping mistakes that lead to BAS stress, ATO penalties, compliance problems and cash flow shortfalls in your Australian small business."
+   },
+   {
+    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
+    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
+   },
+   {
+    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
+    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
+   },
+   {
+    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
+    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
+   },
+   {
+    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
+    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
+   },
+   {
+    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
+    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
+   }
+  ],
+  "post:client-portal-use-cases-service-businesses": [
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL",
+    "description": "How a client portal streamlines paid services, document collection, support tickets, approvals and delivery updates for Australian service businesses."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
+    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
+    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
+    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
+    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
+   },
+   {
+    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
+    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
+   }
+  ],
+  "post:bas-lodgement-australian-businesses": [
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "BAS Lodgement Explained for Australian Businesses",
+    "description": "What every business owner needs to know about Business Activity Statements: lodgement deadlines, GST and PAYG obligations, and how to avoid ATO penalties."
+   },
+   {
+    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
+    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
+   },
+   {
+    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
+    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
+   },
+   {
+    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
+    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
+   },
+   {
+    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
+    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
+   },
+   {
+    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
+    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
+   }
+  ],
   "page:services/company-business-registration": [
    {
     "title": "Company & Business Registration Australia | SOL",
@@ -15885,28 +16952,6 @@
     "description": "Compare SOL training, NDIS registration, marketing, and consulting packages. Custom services are quoted after the project scope is confirmed."
    }
   ],
-  "page:blog": [
-   {
-    "title": "Blog | SOL Business Consultant",
-    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
-   },
-   {
-    "title": "Blog | SOL Business Consultant",
-    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
-   },
-   {
-    "title": "Blog | SOL Business Consultant",
-    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
-   },
-   {
-    "title": "Blog | SOL Business Consultant",
-    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
-   },
-   {
-    "title": "Blog | SOL Business Consultant",
-    "description": "Practical SOL guides for NDIS registration, client portals, automation, compliance workflows, websites, marketing, and Australian business operations."
-   }
-  ],
   "page:case-studies": [
    {
     "title": "Engagement Examples | SOL Business Consultant",
@@ -15949,28 +16994,6 @@
    {
     "title": "Use Cases | SOL Business Consultant",
     "description": "Professional use cases for SOL client portal, automation, NDIS registration, document workflows, CRM, tickets, and service delivery."
-   }
-  ],
-  "page:marketing-packages": [
-   {
-    "title": "Marketing Packages | SOL Business Consultant",
-    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
-   },
-   {
-    "title": "Marketing Packages | SOL Business Consultant",
-    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
-   },
-   {
-    "title": "Marketing Packages | SOL Business Consultant",
-    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
-   },
-   {
-    "title": "Marketing Packages | SOL Business Consultant",
-    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
-   },
-   {
-    "title": "Marketing Packages | SOL Business Consultant",
-    "description": "Transparent digital marketing packages, a full service list and optional add-ons for Australian businesses."
    }
   ],
   "page:training-2": [
@@ -16369,28 +17392,6 @@
     "description": "12-module NDIS Support Coordinator training with 1,500+ quiz questions for individuals, teams and RTOs."
    }
   ],
-  "page:services/website-development": [
-   {
-    "title": "Website Development for NDIS Providers & Businesses | SOL",
-    "description": "Custom website and app development for Australian businesses and NDIS providers."
-   },
-   {
-    "title": "Website Development for NDIS Providers & Businesses | SOL",
-    "description": "Custom website and app development for Australian businesses and NDIS providers."
-   },
-   {
-    "title": "Website Development for NDIS Providers & Businesses | SOL",
-    "description": "Custom website and app development for Australian businesses and NDIS providers."
-   },
-   {
-    "title": "Website Development for NDIS Providers & Businesses | SOL",
-    "description": "Custom website and app development for Australian businesses and NDIS providers."
-   },
-   {
-    "title": "Website Development for NDIS Providers & Businesses | SOL",
-    "description": "Custom website and app development for Australian businesses and NDIS providers."
-   }
-  ],
   "page:services/search-engine-optimization": [
    {
     "title": "Search Engine Optimization | SOL Business Consultant",
@@ -16435,68 +17436,6 @@
     "description": "Reach the right audience quickly with paid advertising strategy, setup, monitoring, creative support, landing page optimisation, and campaign improvement."
    }
   ],
-  "page:services/social-media-marketing": [
-   {
-    "title": "Digital Marketing Services Australia | SOL Business Consultant",
-    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
-   },
-   {
-    "title": "Digital Marketing Services Australia | SOL Business Consultant",
-    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
-   },
-   {
-    "title": "Digital Marketing Services Australia | SOL Business Consultant",
-    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
-   },
-   {
-    "title": "Digital Marketing Services Australia | SOL Business Consultant",
-    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
-   },
-   {
-    "title": "Digital Marketing Services Australia | SOL Business Consultant",
-    "description": "SEO, paid ads, social media, email and reporting support for Australian businesses."
-   }
-  ],
-  "page:services/software-automation": [
-   {
-    "title": "Software & NDIS Automation Services | SOL Business Consultant",
-    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
-   },
-   {
-    "title": "Software & NDIS Automation Services | SOL Business Consultant",
-    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
-   },
-   {
-    "title": "Software & NDIS Automation Services | SOL Business Consultant",
-    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
-   },
-   {
-    "title": "Software & NDIS Automation Services | SOL Business Consultant",
-    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
-   },
-   {
-    "title": "Software & NDIS Automation Services | SOL Business Consultant",
-    "description": "NDIS document automation, client intake systems, compliance dashboards and Easy Compliance setup."
-   }
-  ],
-  "page:services/admin-back-office-support": [
-   {
-    "title": "Admin & Back-Office Support Services | Australia",
-    "description": "Professional administrative support including data entry, CRM management, scheduling and client communications for Australian businesses"
-   }
-  ],
-  "page:services/offshore-outsourcing-staff-solutions": [
-   {
-    "title": "Offshore Outsourcing & Staff Solutions | Australia",
-    "description": "Cost-effective remote teams, offshore staff, work-from-home solutions and managed staffing for Australian businesses"
-   }
-  ],
-  "page:ai-machine-learning": [
-   {
-    "title": "AI & Machine Learning Solutions Australia | Automation",
-    "description": "AI implementation, machine learning solutions and business automation for Australian organisations seeking operational efficiency"
-   }
-  ],
   "post:ndis-provider-registration-australia": [
    {
     "title": "How to Register as an NDIS Provider in Australia | SOL Business Consultant",
@@ -16517,28 +17456,6 @@
    {
     "title": "How to Register as an NDIS Provider in Australia | SOL Business Consultant",
     "description": "A step-by-step guide to navigating the NDIS registration process, from application to audit and certification."
-   }
-  ],
-  "post:bookkeeping-mistakes-small-business": [
-   {
-    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
-    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
-   },
-   {
-    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
-    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
-   },
-   {
-    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
-    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
-   },
-   {
-    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
-    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
-   },
-   {
-    "title": "Top 5 Bookkeeping Mistakes Small Businesses Make | SOL Business Consultant",
-    "description": "Avoid common bookkeeping pitfalls that can lead to costly tax issues, compliance failures, and cash flow problems."
    }
   ],
   "post:what-is-support-coordination": [
@@ -16606,51 +17523,7 @@
     "title": "NDIS Business Automation: Practical Workflows That Reduce Admin Pressure | SOL Business Consultant",
     "description": "See how document collection, compliance reminders, client intake, support tickets, and project tracking can work together in a practical provider operating system."
    }
-  ],
-  "post:client-portal-use-cases-service-businesses": [
-   {
-    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
-    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
-   },
-   {
-    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
-    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
-   },
-   {
-    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
-    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
-   },
-   {
-    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
-    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
-   },
-   {
-    "title": "Client Portal Use Cases for Service Businesses | SOL Business Consultant",
-    "description": "A practical guide to using a client portal for paid services, document collection, support tickets, approvals, and service delivery updates."
-   }
-  ],
-  "post:bas-lodgement-australian-businesses": [
-   {
-    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
-    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
-   },
-   {
-    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
-    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
-   },
-   {
-    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
-    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
-   },
-   {
-    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
-    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
-   },
-   {
-    "title": "Understanding BAS Lodgement for Australian Businesses | SOL Business Consultant",
-    "description": "Everything business owners need to know about Business Activity Statements - deadlines, obligations, and how to avoid penalties."
-   }
   ]
  },
- "build": "2139907ae40ee4f2"
+ "build": "650a662786c7123a"
 }

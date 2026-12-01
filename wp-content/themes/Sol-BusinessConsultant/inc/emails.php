@@ -47,7 +47,7 @@ function sol_email_logo_url() {
 
 function sol_email_contact() {
 	return array(
-		'phone' => (string) sol_opt( 'phone', '+61 460 003 494' ),
+		'phone' => (string) sol_opt( 'phone', '0414 395 319' ),
 		'email' => (string) sol_opt( 'email', 'info@solbusinessconsultant.com.au' ),
 	);
 }
@@ -197,7 +197,7 @@ function sol_email_render( $msg ) {
 
 	$foot  = '<p style="margin:0 0 6px;color:' . $c['ink'] . ';font-size:13px;font-weight:700;">' . esc_html( $co ) . '</p>';
 	$foot .= '<p style="margin:0 0 10px;color:' . $c['slate'] . ';font-size:12px;line-height:1.6;">'
-		. ( $contact['phone'] ? '<a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $contact['phone'] ) ) . '" style="color:' . $c['slate'] . ';text-decoration:none;">' . esc_html( $contact['phone'] ) . '</a> &nbsp;·&nbsp; ' : '' )
+		. ( $contact['phone'] ? '<a href="tel:' . esc_attr( sol_tel( $contact['phone'] ) ) . '" style="color:' . $c['slate'] . ';text-decoration:none;">' . esc_html( $contact['phone'] ) . '</a> &nbsp;·&nbsp; ' : '' )
 		. ( is_email( $contact['email'] ) ? '<a href="mailto:' . esc_attr( $contact['email'] ) . '" style="color:' . $c['slate'] . ';text-decoration:none;">' . esc_html( $contact['email'] ) . '</a> &nbsp;·&nbsp; ' : '' )
 		. '<a href="' . esc_url( $home ) . '" style="color:' . $c['harvest'] . ';text-decoration:none;">' . esc_html( preg_replace( '#^https?://(www\.)?|/$#', '', $home ) ) . '</a></p>';
 	if ( $msg['unsubscribe'] ) {

@@ -74,7 +74,7 @@ add_action( 'save_post_page', function () {
 /** The assistant's instructions, built from the site's own pages and contact details. */
 function sol_chat_system_prompt() {
 	$name    = sol_opt( 'chat_name', 'SOL Assistant' );
-	$phone   = sol_opt( 'phone', '+61 460 003 494' );
+	$phone   = sol_opt( 'phone', '0414 395 319' );
 	$email   = sol_opt( 'email', 'info@solbusinessconsultant.com.au' );
 	$hours   = sol_opt( 'business_hours', 'Monday-Friday: 8:30 AM - 5:30 PM AEST' );
 	$address = sol_opt( 'address', 'Glenroy VIC 3046, Australia' );
@@ -198,7 +198,7 @@ function sol_chat_error( $message, $status ) {
 }
 
 function sol_chat_reply( WP_REST_Request $req ) {
-	$phone = sol_opt( 'phone', '+61 460 003 494' );
+	$phone = sol_opt( 'phone', '0414 395 319' );
 	if ( ! sol_chat_enabled() ) {
 		return sol_chat_error( 'The chat assistant is not available right now. Please call us on ' . $phone . '.', 503 );
 	}
@@ -327,7 +327,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'name'      => sol_opt( 'chat_name', 'SOL Assistant' ),
 		'greeting'  => sol_opt( 'chat_greeting', "Hi, I'm online and ready to help. What can I help you with today?" ),
 		'questions' => array_slice( $questions, 0, 6 ),
-		'error'     => "Sorry, I couldn't respond just now. Please try again, or call us on " . sol_opt( 'phone', '+61 460 003 494' ) . '.',
+		'error'     => "Sorry, I couldn't respond just now. Please try again, or call us on " . sol_opt( 'phone', '0414 395 319' ) . '.',
 		'live'      => function_exists( 'sol_live_enabled' ) && sol_live_enabled(),
 		'liveApi'   => esc_url_raw( rest_url( 'sol/v1/live/' ) ),
 		'bookApi'   => esc_url_raw( rest_url( 'sol/v1/chat/book' ) ),
@@ -352,7 +352,7 @@ add_action( 'wp_footer', function () {
 		return;
 	}
 	$name     = sol_opt( 'chat_name', 'SOL Assistant' );
-	$phone    = sol_opt( 'phone', '+61 460 003 494' );
+	$phone    = sol_opt( 'phone', '0414 395 319' );
 	$phone_l  = preg_replace( '/[^0-9+]/', '', sol_opt( 'phone_link', $phone ) );
 	$pay      = sol_url( sol_opt( 'payment_page_url', '/sol-service-payment-form/' ) );
 	$book     = sol_chat_page( 'book-consultation' );

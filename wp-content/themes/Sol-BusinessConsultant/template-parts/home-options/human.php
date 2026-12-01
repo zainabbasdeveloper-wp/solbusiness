@@ -28,7 +28,7 @@ get_header();
 			<div class="hod-photo hod-photo--main"><?php echo sol_ho_img( 'ndis-registration-support-worker', 'Support worker assisting an NDIS participant with an exercise session', '', true ); // phpcs:ignore ?></div>
 			<div class="hod-photo hod-photo--small"><?php echo sol_ho_img( 'about-consultant-conversation', 'SOL consultant in a friendly conversation with a client' ); // phpcs:ignore ?></div>
 			<div class="hod-note hod-note--a"><span><?php echo sol_icon( 'calendar-heart' ); // phpcs:ignore ?></span><div><strong>Free 30-minute call</strong><small>No pressure, no jargon</small></div></div>
-			<div class="hod-note hod-note--b"><span><?php echo sol_icon( 'map-pin' ); // phpcs:ignore ?></span><div><strong>Australian-owned</strong><small>Glenroy, Victoria</small></div></div>
+			<div class="hod-note hod-note--b"><span><?php echo sol_icon( 'map-pin' ); // phpcs:ignore ?></span><div><strong>Locally owned</strong><small>Glenroy, Victoria</small></div></div>
 		</div>
 	</div>
 </section>

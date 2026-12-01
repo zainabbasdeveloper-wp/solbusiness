@@ -154,7 +154,7 @@ function sol_ho_data() {
 	$life       = sol_ho_find( $compliance, array( 'acf_fc_layout' => 'steps' ) );
 	$road       = sol_ho_find( $roadmap, array( 'acf_fc_layout' => 'steps' ) );
 
-	$phone = sol_opt( 'phone', '+61 460 003 494' );
+	$phone = sol_opt( 'phone', '0414 395 319' );
 	$d     = array(
 		'phone'     => $phone,
 		'tel'       => 'tel:' . preg_replace( '/[^0-9+]/', '', sol_opt( 'phone_link', $phone ) ),
@@ -162,10 +162,10 @@ function sol_ho_data() {
 		'address'   => sol_opt( 'address', 'Glenroy VIC 3046, Australia' ),
 		'whatsapp'  => 'https://wa.me/61460003494',
 		'headline'  => array( 'Business Support That', 'Moves You Forward.' ),
-		'intro'     => 'Practical business consulting, NDIS support and digital solutions designed to help Australian businesses and providers operate, grow and succeed.',
-		'badges'    => array( array( 'map-pin', 'Australian-owned' ), array( 'shield-check', 'NDIS-aligned processes' ), array( 'badge-check', 'Easy Compliance support' ) ),
+		'intro'     => 'Practical business consulting, NDIS support and digital solutions designed to help businesses and providers operate, grow and succeed.',
+		'badges'    => array( array( 'map-pin', 'Locally owned' ), array( 'shield-check', 'NDIS-aligned processes' ), array( 'badge-check', 'Easy Compliance support' ) ),
 		'stats'     => array( array( '12', '+', 'Business services' ), array( '2', '', 'Dedicated portals' ), array( '24', 'h', 'Response target' ), array( '1', '', 'Team for everything' ) ),
-		'audiences' => array( array( 'heart-handshake', 'NDIS providers' ), array( 'store', 'Small businesses' ), array( 'rocket', 'Start-ups' ), array( 'trending-up', 'Growing organisations' ), array( 'building-2', 'Australian service providers' ) ),
+		'audiences' => array( array( 'heart-handshake', 'NDIS providers' ), array( 'store', 'Small businesses' ), array( 'rocket', 'Start-ups' ), array( 'trending-up', 'Growing organisations' ), array( 'building-2', 'service providers' ) ),
 		'areas'     => array(
 			array(
 				'key' => 'business', 'icon' => 'briefcase-business', 'title' => 'Business Consulting & Support', 'short' => 'Business',

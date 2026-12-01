@@ -141,6 +141,10 @@ function sol_contact_details( $dark = false ) {
 	if ( $phone ) {
 		$html .= '<li>' . sol_icon( 'phone' ) . '<div><span>Phone</span><a href="tel:' . esc_attr( $tel ) . '">' . esc_html( $phone ) . '</a></div></li>';
 	}
+	$support = function_exists( 'sol_support_phone' ) ? sol_support_phone() : '';
+	if ( $support ) {
+		$html .= '<li>' . sol_icon( 'headset' ) . '<div><span>Support</span><a href="tel:' . esc_attr( sol_tel( $support ) ) . '">' . esc_html( $support ) . '</a></div></li>';
+	}
 	if ( $addr ) {
 		$html .= '<li>' . sol_icon( 'map-pin' ) . '<div><span>Location</span><p>' . esc_html( $addr ) . '</p></div></li>';
 	}

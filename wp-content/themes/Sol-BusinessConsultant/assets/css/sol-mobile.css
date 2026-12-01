@@ -65,3 +65,24 @@
 	.sol-footer__invite { flex-direction: column; align-items: flex-start; gap: 12px; }
 	.sol-footer__invite span { font-size: 1.05rem; }
 }
+
+/* Phone numbers and emails always stay on one line (v2.27.0). Plain-text ones get .sol-1l from sol.js. */
+a[href^="tel:"], .sol-1l { white-space: nowrap; }
+.sol-info-card__value, .sol-contact-list a, .sol-contact-list p { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
+.sol-info-cards { display: flex; flex-wrap: wrap; }
+.sol-info-card { flex: 1 1 auto; min-width: 0; align-items: center; }
+.sol-info-card > .sol-icon { flex-shrink: 0; margin-top: 0; }
+.sol-contact-list li { align-items: center; }
+.sol-contact-list li > .sol-icon { flex-shrink: 0; }
+.sol-contact-list li > div { min-width: 0; }
+.sol-topbar__support { display: inline-flex; align-items: center; gap: 6px; }
+.sol-topbar__support .sol-icon { width: 14px; height: 14px; }
+@media (max-width: 767px) {
+	.sol-info-card { flex-basis: 100%; }
+	.sol-info-card__value, .sol-contact-list a, .sol-contact-list p { font-size: clamp(.74rem, 3.7vw, .95rem); }
+	.sol-topbar__inner { flex-wrap: nowrap; white-space: nowrap; }
+	.sol-topbar a { font-size: clamp(.66rem, 3.1vw, .8rem); }
+}
+@media (max-width: 359px) {
+	.sol-1l { font-size: min(1em, 3.6vw); }
+}

@@ -183,7 +183,7 @@ for pr in seed.get('products', []):
 card('home-one-stop-partner.webp', 'SOL Payments', 'Make a Service Payment', os.path.join(OUT, 'product--service-payment.jpg'))
 made.append('product--service-payment')
 
-card(DEFAULT_PHOTO, 'Australian-owned consultancy', 'NDIS Registration, Training & Business Consulting', os.path.join(OUT, 'default.jpg'))
+card(DEFAULT_PHOTO, 'Independent consultancy', 'NDIS Registration, Training & Business Consulting', os.path.join(OUT, 'default.jpg'))
 made.append('default')
 
 # Remove cards for pages that no longer exist under that address (e.g. renamed services).

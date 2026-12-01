@@ -12,7 +12,7 @@ get_header( 'shop' );
 
 $title = is_shop() ? 'NDIS Support Coordinator|[Training Courses]' : wp_strip_all_tags( woocommerce_page_title( false ) );
 $text  = is_shop()
-	? 'Three structured levels designed to take you from foundational knowledge to advanced practice. Self-paced, online, and built specifically for Australian NDIS professionals.'
+	? 'Three structured levels designed to take you from foundational knowledge to advanced practice. Self-paced, online, and built specifically for NDIS professionals.'
 	: wp_strip_all_tags( term_description() );
 ?>
 <section class="sol-shop-hero">

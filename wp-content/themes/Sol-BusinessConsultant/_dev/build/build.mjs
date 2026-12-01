@@ -22,6 +22,7 @@ import { brandText, brandProblems } from './content/brand.mjs';
 import { applyCompliance, complianceProblems } from './content/compliance.mjs';
 import { applyCurriculum, curriculumProblems, MODULES } from './content/curriculum.mjs';
 import { applyEasyCompliance } from './content/easy-compliance.mjs';
+import { applyMeeting, meetingProblems } from './content/meeting-2026-12.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = join(HERE, '..', '..');
@@ -198,6 +199,16 @@ let seed = routeUrls({
 
 /* ---------- Easy Compliance page (content/easy-compliance.mjs) ---------- */
 console.log(`    Easy Compliance page: ${applyEasyCompliance(seed)} changes`);
+
+/* ---------- meeting points, 1 Dec 2026 (content/meeting-2026-12.mjs) ---------- */
+{
+  console.log(`    Meeting points: ${applyMeeting(seed)} changes`);
+  const problems = meetingProblems(seed);
+  if (problems.length) {
+    console.error('Meeting points not met:\n  ' + problems.join('\n  '));
+    process.exit(1);
+  }
+}
 
 /* ---------- photos (content/photos.mjs) ---------- */
 console.log(`    Photos: ${applyPhotos(seed)} items use the new photography`);

@@ -50,7 +50,7 @@ sol_section_open( $s, 'ndis_finder' );
 					<?php foreach ( $entities as $e ) : ?><option value="<?php echo esc_attr( sol_get( $e, 'value' ) ); ?>"><?php echo esc_html( sol_get( $e, 'label' ) ); ?></option><?php endforeach; ?>
 				</select>
 			</label>
-			<div class="sol-field"><span>Australian states of operation *</span>
+			<div class="sol-field"><span>States of operation *</span>
 				<div class="sol-chips"><?php foreach ( $states as $st ) : ?><label class="sol-chip"><input type="checkbox" name="states[]" value="<?php echo esc_attr( $st ); ?>"><span><?php echo esc_html( $st ); ?></span></label><?php endforeach; ?></div>
 			</div>
 			<p class="sol-form__error" data-finder-error hidden></p>

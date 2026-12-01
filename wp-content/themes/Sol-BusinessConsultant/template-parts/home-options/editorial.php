@@ -12,7 +12,7 @@ get_header();
 <section class="hob-hero">
 	<div class="ho-wrap">
 		<div class="hob-hero__head">
-			<span class="ho-eyebrow">Australian business consultants · Glenroy, Victoria</span>
+			<span class="ho-eyebrow">Business consultants · Glenroy, Victoria</span>
 			<h1 class="hob-hero__title"><?php echo esc_html( $d['headline'][0] ); ?><br><em>Moves You Forward.</em></h1>
 			<div class="hob-hero__row">
 				<p class="hob-hero__text"><?php echo esc_html( $d['intro'] ); ?></p>
@@ -48,7 +48,7 @@ get_header();
 <!-- 3. Numbered service stories -->
 <section id="hob-services" class="ho-sec hob-services">
 	<div class="ho-wrap">
-		<?php sol_ho_head( 'What we do', 'Three areas of expertise', 'One Australian team, scoped clearly and priced before any paid work begins.' ); ?>
+		<?php sol_ho_head( 'What we do', 'Three areas of expertise', 'One team, scoped clearly and priced before any paid work begins.' ); ?>
 		<div class="hob-rows">
 			<?php foreach ( $d['areas'] as $i => $a ) : ?>
 				<article class="hob-row" data-reveal>
