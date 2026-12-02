@@ -136,6 +136,38 @@ add_filter( 'body_class', function ( $classes ) {
 	return $classes;
 } );
 
+/**
+ * The combined stylesheet (assets/css/sol-core.min.css, built by _dev/build/css-bundle.mjs), or '' if it is
+ * missing or older than its source files. Checked again only when one of the files changes.
+ */
+function sol_core_css() {
+	static $result = null;
+	if ( null !== $result ) {
+		return $result;
+	}
+	$dir   = SOL_DIR . 'assets/css/';
+	$parts = array( 'sol.css', 'sol-hero.css', 'sol-nav.css', 'sol-sections.css', 'sol-sticky.css', 'sol-footer.css' );
+	$stamp = '';
+	foreach ( array_merge( $parts, array( 'sol-core.min.css' ) ) as $f ) {
+		$stamp .= $f . ':' . ( file_exists( $dir . $f ) ? filemtime( $dir . $f ) . '/' . filesize( $dir . $f ) : 'x' ) . ';';
+	}
+	$saved = get_option( 'sol_core_css' );
+	if ( is_array( $saved ) && isset( $saved['stamp'] ) && $saved['stamp'] === $stamp ) {
+		return $result = (string) $saved['file'];
+	}
+	$file = '';
+	$head = is_readable( $dir . 'sol-core.min.css' ) ? (string) @file_get_contents( $dir . 'sol-core.min.css', false, null, 0, 200 ) : ''; // phpcs:ignore
+	if ( preg_match( '/sol-core ([a-f0-9]{32})/', $head, $m ) ) {
+		$src = array();
+		foreach ( $parts as $f ) {
+			$src[] = str_replace( "\r\n", "\n", (string) @file_get_contents( $dir . $f ) ); // phpcs:ignore
+		}
+		$file = md5( implode( "\n", $src ) ) === $m[1] ? 'sol-core.min.css' : '';
+	}
+	update_option( 'sol_core_css', array( 'stamp' => $stamp, 'file' => $file ), true );
+	return $result = $file;
+}
+
 // Phone and tablet polish: loaded after every other stylesheet (chat, accessibility, cart) so it wins.
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'sol-mobile', SOL_URI . 'assets/css/sol-mobile.css', array( 'sol' ), SOL_THEME_VERSION );
@@ -145,12 +177,16 @@ add_action( 'wp_enqueue_scripts', function () {
 	$ver = SOL_THEME_VERSION;
 	$preview = sol_is_design_preview();
 	wp_enqueue_style( 'sol-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap', array(), null );
-	wp_enqueue_style( 'sol', SOL_URI . 'assets/css/sol.css', array(), $ver );
-	wp_enqueue_style( 'sol-hero', SOL_URI . 'assets/css/sol-hero.css', array( 'sol' ), $ver );
-	wp_enqueue_style( 'sol-nav', SOL_URI . 'assets/css/sol-nav.css', array( 'sol' ), $ver );
-	wp_enqueue_style( 'sol-sections', SOL_URI . 'assets/css/sol-sections.css', array( 'sol' ), $ver );
-	wp_enqueue_style( 'sol-sticky', SOL_URI . 'assets/css/sol-sticky.css', array( 'sol' ), $ver ); // Sticky Buttons plugin side rail.
-	wp_enqueue_style( 'sol-footer', SOL_URI . 'assets/css/sol-footer.css', array( 'sol' ), $ver );
+	// One combined file (v2.29.0) when it matches the six source files; the six files otherwise.
+	// The handles stay, so stylesheets that depend on 'sol-sections' etc. keep working.
+	$core = sol_core_css();
+	foreach ( array( 'sol', 'sol-hero', 'sol-nav', 'sol-sections', 'sol-sticky', 'sol-footer' ) as $i => $handle ) { // sol-sticky: Sticky Buttons plugin side rail.
+		if ( $core ) {
+			wp_enqueue_style( $handle, 0 === $i ? SOL_URI . 'assets/css/' . $core : false, 0 === $i ? array() : array( 'sol' ), $ver );
+		} else {
+			wp_enqueue_style( $handle, SOL_URI . 'assets/css/' . $handle . '.css', 0 === $i ? array() : array( 'sol' ), $ver );
+		}
+	}
 	// New design (v2.18): only on the preview page until it is approved. Loads after the files above.
 	if ( $preview ) {
 		wp_enqueue_style( 'sol-design', SOL_URI . 'assets/css/sol-design.css', array( 'sol', 'sol-hero', 'sol-nav', 'sol-sections', 'sol-footer' ), $ver );
