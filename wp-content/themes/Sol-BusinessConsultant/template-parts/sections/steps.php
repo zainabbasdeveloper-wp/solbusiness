@@ -40,7 +40,7 @@ sol_section_open( $s, 'steps', 'sol-steps--' . $style );
 								</span>
 								<div class="sol-step__body">
 									<?php if ( sol_get( $st, 'label' ) && ( 'cards' === $style || 'timeline' === $style ) ) : ?><span class="sol-step__label"><?php echo esc_html( $st['label'] ); ?></span><?php endif; ?>
-									<h4 class="sol-step__title"><?php echo esc_html( sol_get( $st, 'title' ) ); ?></h4>
+									<h3 class="sol-step__title"><?php echo esc_html( sol_get( $st, 'title' ) ); ?></h3>
 									<?php if ( sol_get( $st, 'text' ) ) : ?><p><?php echo esc_html( $st['text'] ); ?></p><?php endif; ?>
 								</div>
 							</li>

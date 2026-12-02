@@ -86,3 +86,54 @@ a[href^="tel:"], .sol-1l { white-space: nowrap; }
 @media (max-width: 359px) {
 	.sol-1l { font-size: min(1em, 3.6vw); }
 }
+
+/* ===================== Laptops (v2.28.0) =====================
+   Screens 1024–1439px wide, usually 650–900px tall once the browser bar is taken off. */
+
+/* 1. The side buttons (cart, accessibility on the left; payment, call on the right) are slimmer, and page content
+      keeps clear of them: wider side margins up to 1439px. The header keeps its own margins. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+	:root { --sol-gutter: 64px; }
+	.sol-header .sol-container { padding-left: 24px; padding-right: 24px; }
+	.sol-fcart__tab { padding: 6px 8px 6px 6px; }
+	.sol-fcart__icon { width: 38px; height: 38px; border-radius: 12px; }
+	.sol-fcart__icon .sol-icon { width: 19px; height: 19px; }
+	.sol-a11y { top: calc(50% + 34px); }
+	.sol-a11y__launch { padding: 6px 8px 6px 6px; }
+	.sol-a11y__tile { width: 36px; height: 36px; border-radius: 11px; }
+	.sol-a11y__tile svg { width: 20px; height: 20px; }
+	html body .sticky-buttons { --sb-btn: 38px; padding: 6px; gap: 4px; }
+	html body .sticky-buttons .sb-icon { font-size: 16px; border-radius: 11px; }
+	html body .sticky-buttons .sb-icon img { max-inline-size: 18px; max-block-size: 18px; }
+}
+
+/* 2. The full menu shows from 1200px (most laptops), not only from 1340px. Slightly tighter up to 1339px. */
+@media (min-width: 1200px) {
+	.sol-menu, .sol-nav__actions { display: flex; }
+	.sol-burger, .sol-drawer { display: none !important; }
+	.sol-cart-link--mobile { display: none; }
+	.sol-menu__list { gap: 0; }
+}
+@media (min-width: 1200px) and (max-width: 1339px) {
+	.sol-nav__inner { gap: 12px; }
+	.sol-header .sol-logo__img { height: 40px; }
+	.sol-menu__link { padding: 8px 5px; font-size: .82rem; gap: 1px; }
+	.sol-menu__chev { width: 13px; height: 13px; }
+	.sol-nav__buttons .sol-btn { padding: 9px 12px; font-size: .82rem; }
+}
+
+/* 3. Home banner fits a laptop screen: smaller headline, less space above, shorter photo,
+      so the buttons are visible without scrolling. */
+@media (min-width: 1024px) and (max-height: 920px) {
+	.sol-sh { padding: 40px 0 56px; }
+	.sol-sh__grid { gap: 48px; }
+	.sol-sh__title { margin-top: 16px; font-size: clamp(3rem, min(6.4vw, 10.5vh), 6rem); }
+	.sol-sh__tag { margin-top: 18px; font-size: clamp(1.1rem, 2.6vh, 1.4rem); }
+	.sol-sh__tag + .sol-sh__text { margin-top: 8px; }
+	.sol-sh__text { margin-top: 18px; font-size: 1.02rem; line-height: 1.6; }
+	.sol-sh__btns { margin-top: 24px; }
+	.sol-sh__ticks { margin-top: 20px; }
+	.sol-sh__stats { margin-top: 28px; }
+	.sol-sh__vis { max-width: 500px; }
+	.sol-sh__img { aspect-ratio: auto; height: clamp(320px, calc(100vh - 230px), 560px); height: clamp(320px, calc(100svh - 230px), 560px); }
+}

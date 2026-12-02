@@ -201,7 +201,7 @@ section.sol-target { animation: none; } /* whole sections just scroll into place
 /* ---------- Page header ---------- */
 .sol-page-header { padding: 56px 0 48px; border-bottom: 1px solid var(--sol-border); background: #fff; }
 @media (min-width: 768px) { .sol-page-header { padding: 72px 0 56px; } }
-.sol-page-header .sol-eyebrow { color: var(--sol-harvest); }
+.sol-page-header .sol-eyebrow { color: var(--sol-harvest-dark); } /* readable on white (v2.28.0) */
 .sol-page-header__title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; max-width: 900px; }
 .sol-page-header__text { margin-top: 18px; font-size: 1.1rem; color: var(--sol-mist); max-width: 760px; }
 .sol-page-header .sol-buttons { margin-top: 28px; }
