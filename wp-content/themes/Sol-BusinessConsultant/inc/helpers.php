@@ -144,7 +144,11 @@ function sol_buttons( $rows, $class = '' ) {
 	return $html ? '<div class="sol-buttons ' . esc_attr( $class ) . '">' . $html . '</div>' : '';
 }
 
-/** Lucide icon placeholder; assets/js/sol.js swaps it for an SVG. */
+/**
+ * Lucide icon as an inline <svg> (v2.33.0), the same markup the Lucide script produced. Shapes come from
+ * inc/icons-data.php (rebuild with node _dev/build/icons.mjs). A name not in that file prints the old placeholder,
+ * and the Lucide script is then loaded on that page to draw it.
+ */
 function sol_icon( $name, $class = '' ) {
 	$name = strtolower( trim( (string) $name ) );
 	$name = preg_replace( '/[^a-z0-9-]/', '', $name );
@@ -164,6 +168,16 @@ function sol_icon( $name, $class = '' ) {
 	if ( '' === $name ) {
 		return '';
 	}
+	static $shapes = null;
+	if ( null === $shapes ) {
+		$shapes = (array) include SOL_DIR . 'inc/icons-data.php';
+	}
+	if ( isset( $shapes[ $name ] ) ) {
+		$classes = trim( preg_replace( '/\s+/', ' ', 'lucide lucide-' . $name . ' sol-icon ' . (string) $class ) );
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="'
+			. esc_attr( $name ) . '" class="' . esc_attr( $classes ) . '" aria-hidden="true">' . $shapes[ $name ] . '</svg>';
+	}
+	$GLOBALS['sol_lucide_needed'] = true;
 	return '<i data-lucide="' . esc_attr( $name ) . '" class="sol-icon ' . esc_attr( $class ) . '" aria-hidden="true"></i>';
 }
 

@@ -6,7 +6,12 @@
  *    side buttons, the cart drawer and the chat) load without holding up the first paint.
  * 2. jQuery and the scripts that need it load at the end of the page instead of in <head>.
  * 3. WordPress's emoji script is not loaded (browsers show emoji themselves).
- * 4. The browser connects to Google Fonts straight away.
+ * 4. (v2.33.0) Fonts come from the theme (assets/fonts, built by _dev/build/fonts.py) instead of Google Fonts, and are
+ *    preloaded: before, the page waited for a stylesheet from Google and then for the font files.
+ * 5. (v2.33.0) The theme's own stylesheets for the top of the page are written into the page itself, so the browser
+ *    can draw it without fetching them first. The page is sent compressed and the separate files were not, so this
+ *    also sends about 80% fewer bytes. To use the separate files again: add_filter( 'sol_inline_css', '__return_empty_array' );
+ * 6. (v2.33.0) Icons are drawn on the server (sol_icon()); the Lucide script loads only on a page that needs it.
  * Front end only: wp-admin, the login page and the customizer are unchanged.
  */
 
@@ -89,11 +94,60 @@ add_action( 'init', function () {
 	add_filter( 'emoji_svg_url', '__return_false' );
 } );
 
-/* 4. Connect to Google Fonts early. */
-add_filter( 'wp_resource_hints', function ( $urls, $type ) {
-	if ( 'preconnect' === $type ) {
-		$urls[] = 'https://fonts.googleapis.com';
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+/* 4. Self-hosted fonts, preloaded. Variable fonts: one file per family covers every weight. */
+function sol_font_faces() {
+	$base = SOL_URI . 'assets/fonts/';
+	$v    = SOL_THEME_VERSION;
+	foreach ( array( 'inter', 'space-grotesk' ) as $f ) {
+		echo '<link rel="preload" href="' . esc_url( $base . $f . '.woff2?ver=' . $v ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
-	return $urls;
-}, 10, 2 );
+	echo '<style id="sol-fonts">'
+		. "@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(" . esc_url( $base . 'inter.woff2?ver=' . $v ) . ") format('woff2')}"
+		. "@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(" . esc_url( $base . 'space-grotesk.woff2?ver=' . $v ) . ") format('woff2')}"
+		. "</style>\n";
+}
+add_action( 'wp_head', function () {
+	if ( ! is_admin() ) {
+		sol_font_faces();
+	}
+}, 1 );
+
+/* 5. The theme's stylesheets for the top of the page, written into the page. */
+function sol_inline_css_handles() {
+	return (array) apply_filters( 'sol_inline_css', array( 'sol', 'sol-shop', 'sol-a11y', 'sol-mobile' ) );
+}
+
+add_filter( 'style_loader_tag', function ( $tag, $handle, $href ) {
+	if ( ! sol_speed_on() || ! in_array( $handle, sol_inline_css_handles(), true ) || false !== strpos( $tag, 'onload=' ) ) {
+		return $tag;
+	}
+	$src = (string) strtok( (string) $href, '?' );
+	$uri = (string) strtok( SOL_URI, '?' );
+	if ( 0 !== strpos( set_url_scheme( $src, 'https' ), set_url_scheme( $uri, 'https' ) ) ) {
+		return $tag;
+	}
+	$file = SOL_DIR . substr( set_url_scheme( $src, 'https' ), strlen( set_url_scheme( $uri, 'https' ) ) );
+	if ( '.css' !== substr( $file, -4 ) || false !== strpos( $file, '..' ) || ! is_readable( $file ) ) {
+		return $tag;
+	}
+	$css = (string) @file_get_contents( $file ); // phpcs:ignore
+	// Only stylesheets with nothing but data: and absolute urls can move into the page unchanged.
+	$rest = preg_replace( '/url\(\s*([\'"])data:.*?\1\s*\)/is', '', $css ); // data: urls can contain url(#id) themselves
+	if ( '' === $css || false !== stripos( $css, '</style' ) || preg_match( '/url\(\s*(?![\'"]?(?:data:|https?:|\/\/))/i', (string) $rest ) ) {
+		return $tag;
+	}
+	$media = preg_match( "/media=(['\"])([^'\"]*)\\1/", $tag, $m ) && '' !== $m[2] && 'all' !== $m[2] ? ' media="' . esc_attr( $m[2] ) . '"' : '';
+	return '<style id="' . esc_attr( $handle ) . '-css"' . $media . '>' . trim( $css ) . "</style>\n";
+}, 20, 3 );
+
+/* 6. The Lucide script, only when a page printed an icon that inc/icons-data.php doesn't have. */
+add_action( 'wp_footer', function () {
+	if ( empty( $GLOBALS['sol_lucide_needed'] ) ) {
+		return;
+	}
+	$sol = wp_scripts()->query( 'sol', 'registered' );
+	if ( $sol && ! in_array( 'lucide', $sol->deps, true ) ) {
+		$sol->deps[] = 'lucide';
+	}
+	wp_enqueue_script( 'lucide' );
+}, 1 );

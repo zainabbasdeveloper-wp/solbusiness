@@ -1,4 +1,4 @@
-/* SOL SCF Site — front-end behaviour. No dependencies besides Lucide icons. */
+/* SOL SCF Site — front-end behaviour. No dependencies. Icons are drawn on the server; Lucide (if loaded) draws any it did not know. */
 (function () {
 	'use strict';
 
@@ -356,7 +356,7 @@
 				var h = $('[data-finder-name]', form);
 				h.textContent = pkg.name;
 				$('[data-finder-pathway]', form).textContent = pkg.pathway + (pkg.bestFor ? ' — ' + pkg.bestFor : '');
-				$('[data-finder-features]', form).innerHTML = pkg.features.map(function (f) { return '<li><i data-lucide="check-circle" class="sol-icon sol-checks__icon"></i><span>' + esc(f) + '</span></li>'; }).join('');
+				$('[data-finder-features]', form).innerHTML = pkg.features.map(function (f) { return '<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle sol-icon sol-checks__icon" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg><span>' + esc(f) + '</span></li>'; }).join('');
 				$('[data-finder-total]', form).textContent = aud(pkg.total);
 				$('[data-finder-gst]', form).textContent = 'Includes ' + aud(pkg.gst) + ' GST · ' + aud(pkg.priceEx) + ' excluding GST';
 				$('[data-finder-count]', form).textContent = codes.length + ' group' + (codes.length === 1 ? '' : 's / modules') + ' selected';

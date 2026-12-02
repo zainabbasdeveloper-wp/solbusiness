@@ -176,7 +176,7 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	$ver = SOL_THEME_VERSION;
 	$preview = sol_is_design_preview();
-	wp_enqueue_style( 'sol-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap', array(), null );
+	// Fonts: self-hosted since v2.33.0, see sol_font_faces() in inc/speed.php (Google Fonts held up the first paint).
 	// One combined file (v2.29.0) when it matches the six source files; the six files otherwise.
 	// The handles stay, so stylesheets that depend on 'sol-sections' etc. keep working.
 	$core = sol_core_css();
@@ -199,8 +199,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'sol-shop', SOL_URI . 'assets/css/sol-shop.css', array( 'sol-woo' ), $ver );
 		wp_enqueue_style( 'sol-fcart', SOL_URI . 'assets/css/sol-fcart.css', array( 'sol' ), $ver );
 	}
-	wp_enqueue_script( 'lucide', 'https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js', array(), '0.475.0', true );
-	wp_enqueue_script( 'sol', SOL_URI . 'assets/js/sol.js', array( 'lucide' ), $ver, true );
+	// Icons are drawn on the server (v2.33.0). The Lucide script is only added to a page that has an icon
+	// inc/icons-data.php doesn't know: see sol_icon() and inc/speed.php.
+	wp_register_script( 'lucide', 'https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js', array(), '0.475.0', true );
+	wp_enqueue_script( 'sol', SOL_URI . 'assets/js/sol.js', array(), $ver, true );
 	wp_localize_script( 'sol', 'SOL', array(
 		'success' => sol_opt( 'default_success', 'Thanks. The SOL team will contact you within one business day.' ),
 	) );
