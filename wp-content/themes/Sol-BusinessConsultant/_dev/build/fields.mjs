@@ -288,6 +288,8 @@ export const LAYOUTS = [
   layout('service_enquiry', 'Service: Enquiry Form', [
     text('section_id', 'Anchor ID', { default_value: 'intake-form' }),
     select('form_variant', 'Form variant', { contact: 'Enquiry', training: 'Training enquiry' }, { default_value: 'contact' }),
+    text('heading', 'Heading override'),
+    textarea('text', 'Intro override'),
   ]),
   layout('reusable_block', 'Reusable Section', [
     postObject('block', 'Reusable section', ['sol_block']),

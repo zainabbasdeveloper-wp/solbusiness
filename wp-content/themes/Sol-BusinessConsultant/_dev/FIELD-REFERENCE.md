@@ -736,6 +736,8 @@ Field: `page_sections` (flexible content). Each row has `acf_fc_layout` set to t
 |---|---|---|
 | `section_id` | Text | Anchor ID |
 | `form_variant` | Select: `contact`, `training` | Form variant |
+| `heading` | Text | Heading override |
+| `text` | Text area | Intro override |
 
 ### `reusable_block` — Reusable Section
 

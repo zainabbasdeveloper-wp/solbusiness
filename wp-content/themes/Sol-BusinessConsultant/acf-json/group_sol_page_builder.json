@@ -8184,6 +8184,40 @@
                             "ui": 0,
                             "default_value": "contact",
                             "parent_layout": "layout_a51e81c09dbc4"
+                        },
+                        {
+                            "key": "field_0da59173efaf2",
+                            "label": "Heading override",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "parent_layout": "layout_a51e81c09dbc4"
+                        },
+                        {
+                            "key": "field_5d79ff3014f29",
+                            "label": "Intro override",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "rows": 3,
+                            "new_lines": "",
+                            "parent_layout": "layout_a51e81c09dbc4"
                         }
                     ],
                     "min": "",

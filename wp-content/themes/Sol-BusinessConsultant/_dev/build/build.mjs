@@ -23,6 +23,7 @@ import { applyCompliance, complianceProblems } from './content/compliance.mjs';
 import { applyCurriculum, curriculumProblems, MODULES } from './content/curriculum.mjs';
 import { applyEasyCompliance } from './content/easy-compliance.mjs';
 import { applyMeeting, meetingProblems } from './content/meeting-2026-12.mjs';
+import { applyServiceForms, serviceFormProblems } from './content/forms-2026-12.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = join(HERE, '..', '..');
@@ -199,6 +200,16 @@ let seed = routeUrls({
 
 /* ---------- Easy Compliance page (content/easy-compliance.mjs) ---------- */
 console.log(`    Easy Compliance page: ${applyEasyCompliance(seed)} changes`);
+
+/* ---------- an enquiry form on every service page (content/forms-2026-12.mjs) ---------- */
+{
+  console.log(`    Service forms: ${applyServiceForms(seed)} changes`);
+  const missing = serviceFormProblems(seed);
+  if (missing.length) {
+    console.error(`Service pages without an enquiry form:\n  ${missing.join('\n  ')}`);
+    process.exit(1);
+  }
+}
 
 /* ---------- meeting points, 1 Dec 2026 (content/meeting-2026-12.mjs) ---------- */
 {

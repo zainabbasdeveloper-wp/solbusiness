@@ -71,6 +71,11 @@ function sol_service_value_for_slug( $slug ) {
 		'admin-back-office-support'           => 'admin_support',
 		'offshore-outsourcing-staff-solutions' => 'offshore_staff',
 		'ai-machine-learning'                 => 'ai_machine_learning',
+		// Pages that cover several services (v2.30.0): the page name is recorded with the enquiry.
+		'ndis-packages'                       => 'ndis_registration',
+		'easy-compliance'                     => 'general_enquiry',
+		'marketing-packages'                  => 'general_enquiry',
+		'pricing'                             => 'general_enquiry',
 	);
 	return isset( $map[ $slug ] ) ? $map[ $slug ] : '';
 }

@@ -7,8 +7,8 @@ if ( SOL_TPL_SERVICE === get_page_template_slug( $id ) && ! get_field( 'show_enq
 	return;
 }
 $title   = get_the_title( $id );
-$heading = get_field( 'enquiry_heading', $id ) ? get_field( 'enquiry_heading', $id ) : 'Start Your ' . $title . ' Enquiry';
-$text    = get_field( 'enquiry_text', $id ) ? get_field( 'enquiry_text', $id ) : 'Share your details and the SOL team will confirm the right scope, package, and next step for your situation.';
+$heading = sol_get( $s, 'heading' ) ? sol_get( $s, 'heading' ) : ( get_field( 'enquiry_heading', $id ) ? get_field( 'enquiry_heading', $id ) : 'Start Your ' . $title . ' Enquiry' );
+$text    = sol_get( $s, 'text' ) ? sol_get( $s, 'text' ) : ( get_field( 'enquiry_text', $id ) ? get_field( 'enquiry_text', $id ) : 'Share your details and the SOL team will confirm the right scope, package, and next step for your situation.' );
 $anchor  = sanitize_title( sol_get( $s, 'section_id', 'intake-form' ) );
 $variant = 'training' === sol_get( $s, 'form_variant' ) ? 'training' : 'contact';
 ?>

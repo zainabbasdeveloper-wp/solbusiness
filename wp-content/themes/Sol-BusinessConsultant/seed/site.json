@@ -4348,6 +4348,13 @@
      {
       "acf_fc_layout": "reusable_block",
       "block": "ref:sol_block:marketing-packages"
+     },
+     {
+      "acf_fc_layout": "service_enquiry",
+      "section_id": "intake-form",
+      "form_variant": "contact",
+      "heading": "Ask About Pricing or a Custom Quote",
+      "text": "Need a package adjusted, several services together, or a payment plan? Send us the details and we will reply within one business day."
      }
     ]
    }
@@ -5350,6 +5357,13 @@
       "note": ""
      },
      {
+      "acf_fc_layout": "service_enquiry",
+      "section_id": "intake-form",
+      "form_variant": "contact",
+      "heading": "Ask About a Marketing Package",
+      "text": "Tell us about your business and goals. We will recommend a package, or a custom mix of website, SEO, Google Ads and social media."
+     },
+     {
       "acf_fc_layout": "cta_banner",
       "section_id": "contact-cta",
       "style": "dark",
@@ -5503,6 +5517,13 @@
       ],
       "buttons": [],
       "note": ""
+     },
+     {
+      "acf_fc_layout": "service_enquiry",
+      "section_id": "intake-form",
+      "form_variant": "training",
+      "heading": "Questions About the Training?",
+      "text": "Enrolling a team, choosing a level, or need an invoice for your organisation? Send us a message and the training team will reply."
      },
      {
       "acf_fc_layout": "cta_banner",
@@ -5968,6 +5989,13 @@
        "text": "",
        "buttons": []
       }
+     },
+     {
+      "acf_fc_layout": "service_enquiry",
+      "section_id": "intake-form",
+      "form_variant": "contact",
+      "heading": "Not Sure Which NDIS Package Fits?",
+      "text": "Share your registration groups and where you are up to. We will recommend a package and confirm what is included before any paid work starts."
      },
      {
       "acf_fc_layout": "cta_banner",
@@ -9436,6 +9464,13 @@
       "block": "ref:sol_block:compliance"
      },
      {
+      "acf_fc_layout": "service_enquiry",
+      "section_id": "intake-form",
+      "form_variant": "contact",
+      "heading": "See Easy Compliance With Your Own Documents",
+      "text": "Tell us how you manage policies, registers and audits today. We will show you how Easy Compliance fits and what setup looks like for your organisation."
+     },
+     {
       "acf_fc_layout": "cta_banner",
       "section_id": "",
       "style": "soft",
@@ -12212,7 +12247,7 @@
     "card_text": "Social media strategy, content planning, post creation, campaign management and clear reporting that drives business growth.",
     "card_url": "",
     "hide_in_grid": false,
-    "show_enquiry": false,
+    "show_enquiry": true,
     "service_type": "digital_marketing",
     "eyebrow": "Marketing Services",
     "hero_heading": "Digital Marketing That Grows [Your Business]",
@@ -12564,36 +12599,9 @@
       "note": ""
      },
      {
-      "acf_fc_layout": "contact",
+      "acf_fc_layout": "service_enquiry",
       "section_id": "intake-form",
-      "eyebrow": "Get in Touch",
-      "background": "white",
-      "align": "left",
-      "heading": "Enquire About Digital Marketing",
-      "intro": "Tell us what you need and a SOL team member will reply within one business day.",
-      "show_details": true,
-      "buttons": [],
-      "form_type": "builtin",
-      "form_variant": "contact",
-      "form_shortcode": "",
-      "select_label": "Package of Interest",
-      "select_options": [
-       {
-        "value": "Starter",
-        "label": "Starter"
-       },
-       {
-        "value": "Growth",
-        "label": "Growth"
-       },
-       {
-        "value": "Custom",
-        "label": "Custom / Not sure yet"
-       }
-      ],
-      "consent_text": "Optional: send me marketing updates and service information. I can unsubscribe at any time.",
-      "privacy_text": "We'll respond within 1 business day. No spam.",
-      "success_message": "Thanks. A SOL team member will contact you within one business day."
+      "form_variant": "contact"
      }
     ]
    }
@@ -14650,13 +14658,13 @@
   "page:about": "572d2249b867b71a",
   "page:contact": "6b43dd1e6341a634",
   "page:faq": "fdbbfdf1f8f6f0cb",
-  "page:pricing": "e3c2c7f8b9148ec6",
+  "page:pricing": "767f7d08ad4d3885",
   "page:blog": "496b26bae9032947",
   "page:case-studies": "463dfe407d8e64eb",
   "page:use-cases": "05964b2488471f14",
-  "page:marketing-packages": "861ec6f4d95b9d70",
-  "page:training-2": "b0e8b851f896cbcb",
-  "page:ndis-packages": "faf58b21ac1e4f6a",
+  "page:marketing-packages": "e6b5f19a4d6bb444",
+  "page:training-2": "7004fdb469f0247f",
+  "page:ndis-packages": "7233305da043ef4b",
   "page:get-started": "983fec375a6cb221",
   "page:book-consultation": "d551cb3d24150644",
   "page:readiness-quiz": "98ce4f06e06ed46e",
@@ -14671,7 +14679,7 @@
   "page:accessibility": "7d58bc0488f57373",
   "page:complaints-feedback": "ac70fc3da012b748",
   "page:services": "ca2bd81e6938bbf8",
-  "page:easy-compliance": "452b048b5629029e",
+  "page:easy-compliance": "fda7daa65fc51df2",
   "page:services/ndis-registration": "8d926535d4456cad",
   "page:services/ndis-support-coordination-training": "0652064fbbca590f",
   "page:services/company-business-registration": "b9396f517c4d6ef1",
@@ -14682,7 +14690,7 @@
   "page:services/accountancy-partnerships": "c410749ae936f330",
   "page:services/search-engine-optimization": "2ce973f9646ccb15",
   "page:services/google-adwords": "10c0868dfbe50fcc",
-  "page:services/social-media-marketing": "eba3666deafc25ee",
+  "page:services/social-media-marketing": "ff8049f5716e0cf2",
   "page:services/software-automation": "684278cf9145df93",
   "page:services/admin-back-office-support": "6b6c4c2547c11c73",
   "page:services/offshore-outsourcing-staff-solutions": "72fd95ce4eb058f6",
@@ -14760,6 +14768,41 @@
   "option:chat_instructions": "dd29ecf524b030a6"
  },
  "history": {
+  "page:pricing": [
+   "e3c2c7f8b9148ec6",
+   "321b4107765a974e"
+  ],
+  "page:marketing-packages": [
+   "861ec6f4d95b9d70",
+   "0553a9b1e3c6e42c",
+   "86265f192e291fc5",
+   "bd8c4af89e8ba89e",
+   "151df300aaa2410b"
+  ],
+  "page:training-2": [
+   "b0e8b851f896cbcb",
+   "46f977524ac0eb93",
+   "d78ecc9c62918402",
+   "0bf364b916c87b1a",
+   "1fdcffa233aff1eb",
+   "149b510c5702322a",
+   "d9b571a3be95060d"
+  ],
+  "page:ndis-packages": [
+   "faf58b21ac1e4f6a",
+   "e7d00842f5a3eec5",
+   "037b60eca990f213"
+  ],
+  "page:easy-compliance": [
+   "452b048b5629029e"
+  ],
+  "page:services/social-media-marketing": [
+   "eba3666deafc25ee",
+   "72cd5ea72ec57446",
+   "ee175630761d9c04",
+   "8cd9fcff2a7820ca",
+   "46fea9398fe92793"
+  ],
   "sol_block:service-trust": [
    "70ece52810735cd2",
    "42b5087ca2e8c75a",
@@ -14797,20 +14840,6 @@
    "58c2c8b8cc0076ef",
    "29715d711c49907f",
    "a067e019c3e2e95c"
-  ],
-  "page:marketing-packages": [
-   "0553a9b1e3c6e42c",
-   "86265f192e291fc5",
-   "bd8c4af89e8ba89e",
-   "151df300aaa2410b"
-  ],
-  "page:training-2": [
-   "46f977524ac0eb93",
-   "d78ecc9c62918402",
-   "0bf364b916c87b1a",
-   "1fdcffa233aff1eb",
-   "149b510c5702322a",
-   "d9b571a3be95060d"
   ],
   "page:ndis-readiness-calculator": [
    "31eb1fc9f961cb3e",
@@ -14870,12 +14899,6 @@
    "ca12cb2ede21a89c",
    "f4a1b505e8783265",
    "77a1d3f35649ed47"
-  ],
-  "page:services/social-media-marketing": [
-   "72cd5ea72ec57446",
-   "ee175630761d9c04",
-   "8cd9fcff2a7820ca",
-   "46fea9398fe92793"
   ],
   "page:services/software-automation": [
    "8b083ff45807685b",
@@ -15133,18 +15156,11 @@
   "page:faq": [
    "1ba3d008872084b1"
   ],
-  "page:pricing": [
-   "321b4107765a974e"
-  ],
   "page:blog": [
    "c2ec97ce0949ee5e"
   ],
   "page:use-cases": [
    "5c59b59de6f97354"
-  ],
-  "page:ndis-packages": [
-   "e7d00842f5a3eec5",
-   "037b60eca990f213"
   ],
   "page:get-started": [
    "25bebe3e1f701310"
@@ -17525,5 +17541,5 @@
    }
   ]
  },
- "build": "650a662786c7123a"
+ "build": "64cfb12b8f9a4475"
 }
