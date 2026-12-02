@@ -501,7 +501,7 @@ section.sol-target { animation: none; } /* whole sections just scroll into place
 .sol-quiz__option { text-align: left; padding: 16px 18px; border: 1px solid var(--sol-border); border-radius: 12px; background: #fff; font: inherit; font-size: .95rem; cursor: pointer; transition: border-color .2s, background .2s; color: var(--sol-ink); }
 .sol-quiz__option:hover, .sol-quiz__option:focus-visible { border-color: var(--sol-harvest); background: rgba(217, 119, 6, .05); }
 .sol-quiz__option.is-selected { border-color: var(--sol-harvest); background: rgba(217, 119, 6, .1); }
-.sol-quiz__lead h3, .sol-quiz__result-title { font-size: 1.6rem; }
+.sol-quiz__lead h2, .sol-quiz__lead h3, .sol-quiz__result-title { font-size: 1.6rem; }
 .sol-quiz__lead > p { color: var(--sol-mist); margin: 6px 0 18px !important; }
 .sol-quiz__lead .sol-form-card { box-shadow: none; padding: 0; border: 0; }
 .sol-quiz__result { display: grid; gap: 14px; }
@@ -516,7 +516,7 @@ section.sol-target { animation: none; } /* whole sections just scroll into place
 .sol-finder { background: #fff; border: 1px solid var(--sol-border); border-radius: var(--sol-radius-lg); padding: 24px; box-shadow: var(--sol-shadow); }
 @media (min-width: 640px) { .sol-finder { padding: 36px; } }
 .sol-finder__step { border: 0; padding: 0; margin: 0; display: grid; gap: 18px; min-width: 0; }
-.sol-finder__step legend, .sol-finder__result h3 { font-family: var(--sol-display); font-size: 1.4rem; font-weight: 700; padding: 0; margin-bottom: 4px; }
+.sol-finder__step legend, .sol-finder__result h2, .sol-finder__result h3 { font-family: var(--sol-display); font-size: 1.4rem; font-weight: 700; padding: 0; margin-bottom: 4px; }
 .sol-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sol-chip { position: relative; }
 /* Hidden but still focusable; kept 1px inside the chip so it can't widen the page (inputs default to width:100%). */
@@ -572,7 +572,7 @@ section.sol-target { animation: none; } /* whole sections just scroll into place
 .sol-breakdown__item summary small { display: block; color: var(--sol-mist); font-size: .84rem; }
 .sol-breakdown__item[open] .sol-accordion__chev { transform: rotate(180deg); }
 .sol-breakdown__body { padding: 4px 20px 24px; display: grid; gap: 18px; }
-.sol-breakdown__body h4 { font-size: .9rem; margin-bottom: 10px !important; }
+.sol-breakdown__body h3, .sol-breakdown__body h4 { font-size: .9rem; margin-bottom: 10px !important; }
 .sol-breakdown__facts { display: grid; gap: 10px; margin: 0; }
 @media (min-width: 640px) { .sol-breakdown__facts { grid-template-columns: 1fr 1fr; } }
 .sol-breakdown__facts div { padding: 14px; border-radius: 12px; background: var(--sol-chalk); }

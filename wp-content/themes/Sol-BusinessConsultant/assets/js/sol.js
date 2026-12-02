@@ -766,3 +766,15 @@
     }
   });
 })();
+
+/* Side buttons from the Sticky Buttons plugin (v2.32.0): their labels are hidden on wide screens, so each link gets
+   its label as its accessible name, and the list loses a role that lists can't have (role="navigation"). */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('ul.sticky-buttons'), function (ul) {
+    if (ul.getAttribute('role') === 'navigation') { ul.removeAttribute('role'); }
+    Array.prototype.forEach.call(ul.querySelectorAll('a.sb-link'), function (a) {
+      var label = a.querySelector('.sb-label');
+      if (!a.getAttribute('aria-label') && label && label.textContent.trim()) { a.setAttribute('aria-label', label.textContent.trim()); }
+    });
+  });
+})();

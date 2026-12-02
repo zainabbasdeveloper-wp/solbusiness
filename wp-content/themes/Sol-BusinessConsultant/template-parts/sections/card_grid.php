@@ -14,9 +14,11 @@ sol_section_open( $s, 'card_grid', 'sol-cards--' . $style );
 	<?php if ( $cards ) : ?>
 		<div class="sol-grid sol-grid--<?php echo (int) $cols; ?>">
 			<?php
+			$GLOBALS['sol_item_tag'] = sol_get( $s, 'heading' ) ? 'h3' : 'h2'; // heading order: no h3 straight after the page's h1
 			foreach ( $cards as $i => $card ) {
 				echo sol_card( $card, $style, $i ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
+			unset( $GLOBALS['sol_item_tag'] );
 			?>
 		</div>
 	<?php endif; ?>

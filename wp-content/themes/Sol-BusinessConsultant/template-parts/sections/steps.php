@@ -12,6 +12,7 @@ sol_section_open( $s, 'steps', 'sol-steps--' . $style );
 ?>
 <div class="sol-container">
 	<?php sol_section_head( $s ); ?>
+	<?php $ht = sol_get( $s, 'heading' ) ? 'h3' : 'h2'; // heading order: no h3 straight after the page's h1 ?>
 	<div class="<?php echo $image ? 'sol-split' : ''; ?>">
 		<?php if ( $image ) : ?>
 			<div class="sol-split__media"><?php echo sol_image( $image, 'large', wp_strip_all_tags( sol_get( $s, 'heading' ) ), 'sol-rounded-img' ); // phpcs:ignore ?></div>
@@ -21,7 +22,7 @@ sol_section_open( $s, 'steps', 'sol-steps--' . $style );
 				<?php $steps = sol_rows( sol_get( $g, 'steps', array() ) ); ?>
 				<div class="sol-step-group<?php echo $multi ? ' sol-step-group--boxed' : ''; ?>">
 					<?php if ( sol_get( $g, 'title' ) ) : ?>
-						<h3 class="sol-step-group__title"><?php if ( sol_get( $g, 'icon' ) ) : ?><span class="sol-card__icon"><?php echo sol_icon( $g['icon'] ); // phpcs:ignore ?></span><?php endif; ?><?php echo esc_html( $g['title'] ); ?></h3>
+						<<?php echo $ht; ?> class="sol-step-group__title"><?php if ( sol_get( $g, 'icon' ) ) : ?><span class="sol-card__icon"><?php echo sol_icon( $g['icon'] ); // phpcs:ignore ?></span><?php endif; ?><?php echo esc_html( $g['title'] ); ?></<?php echo $ht; ?>>
 					<?php endif; ?>
 					<ol class="sol-step-list<?php echo 'cards' === $style ? ' sol-grid sol-grid--' . (int) ( $multi ? 1 : $cols ) : ''; ?>">
 						<?php foreach ( $steps as $i => $st ) : ?>
@@ -40,7 +41,7 @@ sol_section_open( $s, 'steps', 'sol-steps--' . $style );
 								</span>
 								<div class="sol-step__body">
 									<?php if ( sol_get( $st, 'label' ) && ( 'cards' === $style || 'timeline' === $style ) ) : ?><span class="sol-step__label"><?php echo esc_html( $st['label'] ); ?></span><?php endif; ?>
-									<h3 class="sol-step__title"><?php echo esc_html( sol_get( $st, 'title' ) ); ?></h3>
+									<<?php echo $ht; ?> class="sol-step__title"><?php echo esc_html( sol_get( $st, 'title' ) ); ?></<?php echo $ht; ?>>
 									<?php if ( sol_get( $st, 'text' ) ) : ?><p><?php echo esc_html( $st['text'] ); ?></p><?php endif; ?>
 								</div>
 							</li>

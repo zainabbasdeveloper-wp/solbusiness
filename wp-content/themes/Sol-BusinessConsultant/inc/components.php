@@ -40,7 +40,8 @@ function sol_card( $c, $style = 'bordered', $index = 0 ) {
 		$html .= '<p class="sol-card__subtitle">' . esc_html( $c['subtitle'] ) . '</p>';
 	}
 	if ( sol_get( $c, 'title' ) ) {
-		$html .= '<h3 class="sol-card__title">' . esc_html( $c['title'] ) . '</h3>';
+		$tag   = isset( $GLOBALS['sol_item_tag'] ) && 'h2' === $GLOBALS['sol_item_tag'] ? 'h2' : 'h3'; // h2 in a section without a title
+		$html .= '<' . $tag . ' class="sol-card__title">' . esc_html( $c['title'] ) . '</' . $tag . '>';
 	}
 	if ( sol_get( $c, 'price' ) ) {
 		$html .= '<p class="sol-card__price">' . esc_html( $c['price'] ) . '</p>';
@@ -50,7 +51,8 @@ function sol_card( $c, $style = 'bordered', $index = 0 ) {
 	}
 	if ( $list ) {
 		if ( sol_get( $c, 'list_title' ) ) {
-			$html .= '<h4 class="sol-card__list-title">' . esc_html( $c['list_title'] ) . '</h4>';
+			$sub   = isset( $GLOBALS['sol_item_tag'] ) && 'h2' === $GLOBALS['sol_item_tag'] ? 'h3' : 'h4'; // one level under the card title
+			$html .= '<' . $sub . ' class="sol-card__list-title">' . esc_html( $c['list_title'] ) . '</' . $sub . '>';
 		}
 		$html .= sol_checks( $list, 'sol-checks--sm' );
 	}

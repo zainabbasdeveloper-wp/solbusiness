@@ -161,7 +161,8 @@ function sol_course_card( $product_id ) {
 			<?php if ( $is_course && get_field( 'popular', $product_id ) ) : ?><span class="sol-badge sol-course-card__popular">Most Popular</span><?php endif; ?>
 		</a>
 		<div class="sol-course-card__body">
-			<h3 class="sol-course-card__title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+			<?php $ct = function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ? 'h2' : 'h3'; ?>
+			<<?php echo $ct; ?> class="sol-course-card__title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></<?php echo $ct; ?>>
 			<?php if ( $desc ) : ?><p class="sol-course-card__text"><?php echo esc_html( wp_trim_words( $desc, 26 ) ); ?></p><?php endif; ?>
 			<?php if ( $is_course ) : ?>
 				<p class="sol-course__facts">

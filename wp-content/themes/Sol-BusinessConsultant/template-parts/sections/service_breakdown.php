@@ -18,11 +18,11 @@ sol_section_open( $s, 'service_breakdown' );
 				<div class="sol-breakdown__body">
 					<div class="sol-grid sol-grid--2">
 						<div>
-							<h4>What's Included</h4>
+							<h3>What's Included</h3>
 							<?php echo sol_checks( sol_list( sol_get( $it, 'included', array() ) ), 'sol-checks--sm' ); // phpcs:ignore ?>
 						</div>
 						<div>
-							<h4>What's NOT Included</h4>
+							<h3>What's NOT Included</h3>
 							<ul class="sol-dashes"><?php foreach ( sol_list( sol_get( $it, 'not_included', array() ) ) as $x ) : ?><li><?php echo esc_html( $x ); ?></li><?php endforeach; ?></ul>
 						</div>
 					</div>
@@ -31,7 +31,7 @@ sol_section_open( $s, 'service_breakdown' );
 						<?php if ( sol_get( $it, 'price' ) ) : ?><div><dt>Price</dt><dd><?php echo esc_html( $it['price'] ); ?></dd></div><?php endif; ?>
 					</dl>
 					<?php $del = sol_list( sol_get( $it, 'deliverables', array() ) ); ?>
-					<?php if ( $del ) : ?><h4>Deliverables</h4><?php echo sol_checks( $del, 'sol-checks--sm' ); // phpcs:ignore ?><?php endif; ?>
+					<?php if ( $del ) : ?><h3>Deliverables</h3><?php echo sol_checks( $del, 'sol-checks--sm' ); // phpcs:ignore ?><?php endif; ?>
 					<?php if ( sol_get( $it, 'support' ) ) : ?><p class="sol-breakdown__support"><strong>Support Included:</strong> <?php echo esc_html( $it['support'] ); ?></p><?php endif; ?>
 					<?php echo sol_button( sol_get( $it, 'link' ), 'primary' ); // phpcs:ignore ?>
 				</div>

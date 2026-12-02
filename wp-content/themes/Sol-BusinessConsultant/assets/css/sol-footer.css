@@ -53,13 +53,13 @@
 }
 .sol-footer__col summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; list-style: none; cursor: pointer; }
 .sol-footer__col summary::-webkit-details-marker { display: none; }
-.sol-footer__col h3 { color: #fff; font-family: var(--sol-display); font-size: .92rem; font-weight: 600; letter-spacing: .01em; }
+.sol-footer__col h2, .sol-footer__col h3 { color: #fff; font-family: var(--sol-display); font-size: .92rem; font-weight: 600; letter-spacing: .01em; }
 .sol-footer__col summary .sol-icon { width: 18px; height: 18px; color: rgba(255, 255, 255, .5); transition: transform .25s ease; }
 .sol-footer__col[open] summary .sol-icon { transform: rotate(180deg); }
 .sol-footer__col ul { display: grid; gap: 10px; padding-bottom: 18px !important; }
 .sol-footer__col--wide ul { display: block; }
 .sol-footer__col--wide li + li { margin-top: 10px; }
-.sol-footer__col li a { font-size: .87rem; line-height: 1.4; color: rgba(255, 255, 255, .56); }
+.sol-footer__col li a { display: inline-block; padding-block: 3px; font-size: .87rem; line-height: 1.4; color: rgba(255, 255, 255, .56); } /* 24px tap targets (v2.32.0) */
 .sol-footer__col li a:hover { color: #fbbf24; }
 @media (max-width: 767px) { .sol-footer__col { border-bottom: 1px solid rgba(255, 255, 255, .07); } }
 @media (min-width: 768px) {

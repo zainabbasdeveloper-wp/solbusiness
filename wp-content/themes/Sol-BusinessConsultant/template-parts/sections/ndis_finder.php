@@ -95,7 +95,7 @@ sol_section_open( $s, 'ndis_finder' );
 
 		<div class="sol-finder__step sol-finder__result" data-finder-step="3" hidden aria-live="polite">
 			<span class="sol-pill">Package calculated</span>
-			<h3 data-finder-name tabindex="-1"></h3>
+			<?php $ft = sol_get( $s, 'heading' ) ? 'h3' : 'h2'; ?><<?php echo $ft; ?> data-finder-name tabindex="-1"></<?php echo $ft; ?>>
 			<p class="sol-muted" data-finder-pathway></p>
 			<div class="sol-grid sol-grid--2">
 				<div><p class="sol-label">What is included</p><ul class="sol-checks sol-checks--sm" data-finder-features></ul></div>
