@@ -6518,7 +6518,7 @@
       "acf_fc_layout": "page_header",
       "eyebrow": "Free Consultation",
       "heading": "Book Your Free Consultation",
-      "text": "Pick a time and share a few details. The SOL team will review your request and follow up with clear next steps.",
+      "text": "Pick a time that suits you and share a few details. You’ll get a confirmation email straight away, with a calendar invite.",
       "info_cards": [],
       "buttons": []
      },
@@ -6528,8 +6528,8 @@
       "eyebrow": "",
       "background": "chalk",
       "align": "left",
-      "heading": "Request a consultation",
-      "intro": "Tell us your preferred day and time (Melbourne time) and we will confirm your consultation.",
+      "heading": "Book a consultation",
+      "intro": "Choose a time below (Melbourne time). If none of them suit, tell us your preferred day and we’ll arrange one.",
       "show_details": true,
       "buttons": [],
       "form_type": "builtin",
@@ -14666,7 +14666,7 @@
   "page:training-2": "7004fdb469f0247f",
   "page:ndis-packages": "7233305da043ef4b",
   "page:get-started": "983fec375a6cb221",
-  "page:book-consultation": "d551cb3d24150644",
+  "page:book-consultation": "70bc0081397b29b4",
   "page:readiness-quiz": "98ce4f06e06ed46e",
   "page:ndis-readiness-calculator": "ed0a79bd0231bbf6",
   "page:data-privacy-and-security": "4cc4bc49852349b1",
@@ -14768,6 +14768,10 @@
   "option:chat_instructions": "dd29ecf524b030a6"
  },
  "history": {
+  "page:book-consultation": [
+   "d551cb3d24150644",
+   "9b0c043d1aab49f2"
+  ],
   "page:pricing": [
    "e3c2c7f8b9148ec6",
    "321b4107765a974e"
@@ -15164,9 +15168,6 @@
   ],
   "page:get-started": [
    "25bebe3e1f701310"
-  ],
-  "page:book-consultation": [
-   "9b0c043d1aab49f2"
   ],
   "page:after-payment": [
    "c400d6d86e037216",
@@ -17541,5 +17542,5 @@
    }
   ]
  },
- "build": "64cfb12b8f9a4475"
+ "build": "0d8f011454068ad6"
 }

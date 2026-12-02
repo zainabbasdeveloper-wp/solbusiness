@@ -55,6 +55,19 @@ export function applyServiceForms(seed) {
     social.fields.page_sections[i] = { acf_fc_layout: 'service_enquiry', section_id: 'intake-form', form_variant: 'contact' };
     n++;
   }
+  // Online booking (v2.31.0): the Book a Consultation page now books a real time.
+  const book = seed.pages.find((p) => p.path === 'book-consultation');
+  for (const r of book.fields.page_sections) {
+    if (r.acf_fc_layout === 'page_header' && !/confirmation email/.test(r.text)) {
+      r.text = 'Pick a time that suits you and share a few details. You’ll get a confirmation email straight away, with a calendar invite.';
+      n++;
+    }
+    if (r.acf_fc_layout === 'contact' && r.heading === 'Request a consultation') {
+      r.heading = 'Book a consultation';
+      r.intro = 'Choose a time below (Melbourne time). If none of them suit, tell us your preferred day and we’ll arrange one.';
+      n++;
+    }
+  }
   // The only service page with its form switched off (the form hides itself without this).
   if (!social.fields.show_enquiry) {
     social.fields.show_enquiry = true;

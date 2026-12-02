@@ -153,13 +153,16 @@
 				form.classList.remove('is-sending');
 				restore();
 				if (res && res.success) {
-					var msg = form.getAttribute('data-success') || (res.data && res.data.message) || (window.SOL && SOL.success);
+					// A booked time (inc/booking.php) shows the server's message, which names the time.
+					var msg = (res.data && res.data.booked && res.data.message) || form.getAttribute('data-success') || (res.data && res.data.message) || (window.SOL && SOL.success);
 					if (status) { status.className = 'sol-form__status is-success'; status.textContent = msg; }
 					form.reset();
+					try { form.dispatchEvent(new CustomEvent('sol:sent', { detail: res.data || {} })); } catch (e) { /* old browser */ }
 					if (onSuccess) { onSuccess(); }
 				} else if (status) {
 					status.className = 'sol-form__status is-error';
 					status.textContent = (res && res.data && res.data.message) || 'Please check the form and try again.';
+					if (res && res.data && res.data.field === 'slot') { try { form.dispatchEvent(new CustomEvent('sol:slot-taken')); } catch (e) { /* old browser */ } }
 				}
 				show();
 			})

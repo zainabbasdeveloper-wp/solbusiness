@@ -230,7 +230,9 @@ function sol_render_form( $variant, $args = array() ) {
 		<?php endif; ?>
 
 		<?php if ( 'consultation' === $variant ) : ?>
-			<div class="sol-form__row">
+			<?php // Online booking (inc/booking.php): a real time picker. The preferred day and time stay as the fallback. ?>
+			<?php $booking = function_exists( 'sol_booking_picker' ) && sol_booking_picker( $uid ); ?>
+			<div class="sol-form__row"<?php echo $booking ? ' data-sol-pref' : ''; ?>>
 				<?php echo $field( 'preferred_date', 'Preferred date', 'date', false, '', 'min="' . esc_attr( wp_date( 'Y-m-d' ) ) . '" max="' . esc_attr( wp_date( 'Y-m-d', time() + YEAR_IN_SECONDS ) ) . '"' ); // phpcs:ignore ?>
 				<label class="sol-field" for="<?php echo esc_attr( $uid ); ?>-time"><span>Preferred time (Melbourne)</span>
 					<select id="<?php echo esc_attr( $uid ); ?>-time" name="preferred_time">
@@ -284,9 +286,9 @@ function sol_handle_form() {
 		wp_safe_redirect( add_query_arg( 'sol_error', $key, $back ) );
 		exit;
 	};
-	$done = function () use ( $ajax, $back, $variant ) {
+	$done = function ( $booked = '' ) use ( $ajax, $back, $variant ) {
 		if ( $ajax ) {
-			wp_send_json_success( array( 'message' => sol_opt( 'default_success', 'Thanks. The SOL team will contact you within one business day.' ) ) );
+			wp_send_json_success( array( 'message' => $booked ? $booked : sol_opt( 'default_success', 'Thanks. The SOL team will contact you within one business day.' ), 'booked' => (bool) $booked ) );
 		}
 		wp_safe_redirect( add_query_arg( 'sol_sent', $variant, $back ) );
 		exit;
@@ -335,6 +337,8 @@ function sol_handle_form() {
 		'reference'         => $text( 'reference', 80 ),
 		'preferred_date'    => $text( 'preferred_date', 20 ),
 		'preferred_time'    => $text( 'preferred_time', 60 ),
+		'slot'              => 'consultation' === $variant ? $text( 'slot', 12 ) : '',
+		'meeting'           => 'consultation' === $variant ? sanitize_key( $text( 'meeting', 20 ) ) : '',
 		'learners'          => $text( 'learners', 10 ),
 		'message'           => isset( $_POST['message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['message'] ) ), 0, 5000 ) : '',
 		'summary'           => isset( $_POST['summary'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['summary'] ) ), 0, 5000 ) : '',
@@ -385,7 +389,24 @@ function sol_handle_form() {
 		}
 	}
 
-	sol_save_enquiry( $variant, $data, $back );
+	// Online booking (inc/booking.php): reserve the time first; if someone else just took it, say so.
+	$booking = 0;
+	if ( '' !== $data['slot'] && function_exists( 'sol_booking_take' ) ) {
+		$booking = ctype_digit( $data['slot'] ) ? sol_booking_take( (int) $data['slot'], $data ) : 0;
+		if ( ! $booking ) {
+			$fail( 'slot', 409 );
+		}
+		$data = sol_booking_fill( $booking, $data );
+	} else {
+		$data['meeting'] = '';
+	}
+	unset( $data['slot'] );
+
+	$enquiry = sol_save_enquiry( $variant, $data, $back );
+	if ( $booking ) {
+		update_post_meta( $booking, '_enquiry', $enquiry );
+		$done( sol_booking_message( $booking ) );
+	}
 	$done();
 }
 
@@ -397,15 +418,18 @@ function sol_save_enquiry( $variant, $data, $back ) {
 	$data = wp_parse_args( $data, array(
 		'name' => '', 'email' => '', 'phone' => '', 'company' => '', 'service' => '', 'selection' => '', 'reference' => '',
 		'preferred_date' => '', 'preferred_time' => '', 'learners' => '', 'message' => '', 'summary' => '', 'marketing_consent' => 'No', 'spam_check' => '',
+		'booking' => 0, 'booked_time' => '', 'meeting' => '',
 	) );
 	$labels = array(
 		'name' => 'Name', 'email' => 'Email', 'phone' => 'Phone', 'company' => 'Business / organisation', 'service' => 'Service page',
+		'booked_time' => 'Booked time', 'meeting' => 'Meeting',
 		'selection' => 'Selection', 'reference' => 'Reference', 'preferred_date' => 'Preferred date', 'preferred_time' => 'Preferred time',
 		'learners' => 'Learners', 'message' => 'Message', 'summary' => 'Quiz result', 'marketing_consent' => 'Marketing consent', 'spam_check' => 'Spam check',
 	);
 	$rows = array( 'Form' => ucfirst( $variant ), 'Page' => $back );
 	foreach ( $labels as $k => $label ) {
-		if ( '' !== $data[ $k ] && ! ( 'marketing_consent' === $k && 'newsletter' === $variant ) ) {
+		$dupe = '' !== $data['booked_time'] && in_array( $k, array( 'preferred_date', 'preferred_time' ), true ); // shown as "Booked time"
+		if ( '' !== $data[ $k ] && ! $dupe && ! ( 'marketing_consent' === $k && 'newsletter' === $variant ) ) {
 			$rows[ $label ] = $data[ $k ];
 		}
 	}
@@ -428,7 +452,9 @@ function sol_save_enquiry( $variant, $data, $back ) {
 	// Quote the name so commas or quotes in it can't break the address (newlines are already stripped).
 	$reply   = trim( str_replace( array( '"', chr( 92 ) ), '', $data['name'] ) );
 	$headers = array( 'Reply-To: ' . ( $reply ? '"' . $reply . '" ' : '' ) . '<' . $data['email'] . '>' );
-	$mailed  = sol_email_send_template( 'enquiry_notification', $to, array( 'variant' => $variant, 'fields' => $rows ), $headers ); // inc/emails.php
+	// A booked time comes with its calendar file, so the team can add it to Outlook in one click.
+	$ics     = $data['booking'] && function_exists( 'sol_booking_ics_file' ) ? sol_booking_ics_file( (int) $data['booking'] ) : '';
+	$mailed  = sol_email_send_template( 'enquiry_notification', $to, array( 'variant' => $variant, 'fields' => $rows ), $headers, $ics ? array( $ics ) : array() ); // inc/emails.php
 	if ( $post_id && ! is_wp_error( $post_id ) ) {
 		update_post_meta( $post_id, '_sol_mail', $mailed ? 'sent' : 'failed' );
 	}
@@ -470,6 +496,7 @@ function sol_form_error_text( $key ) {
 		'message'   => 'Please tell us a little about your enquiry.',
 		'selection' => 'Please choose a category.',
 		'date'      => 'Please choose a preferred date from today onwards.',
+		'slot'      => 'Sorry, that time has just been booked. Please pick another time.',
 		'learners'  => 'Please enter a number of learners between 1 and 1000.',
 		'rate'      => 'Too many submissions. Please try again in a few minutes or call us.',
 		'links'     => 'Please remove some of the web links from your message (2 at most).',
@@ -542,7 +569,21 @@ function sol_send_confirmation( $variant, $data, $team ) {
 		$details['Learners'] = (string) (int) $data['learners'];
 	}
 
-	// The branded templates are in inc/emails.php.
+	// The branded templates are in inc/emails.php (a booked time: inc/booking.php).
+	if ( ! empty( $data['booking'] ) && function_exists( 'sol_booking_get' ) ) {
+		$b       = sol_booking_get( (int) $data['booking'] );
+		$ics     = sol_booking_ics_file( $b['id'] );
+		$headers = is_email( $team ) ? array( 'Reply-To: "' . str_replace( '"', '', $site ) . '" <' . $team . '>' ) : array();
+		return sol_email_send_template( 'booking_confirmed', $data['email'], array(
+			'name'    => $first,
+			'when'    => $data['booked_time'],
+			'service' => $b['service'],
+			'meeting' => $b['meeting'],
+			'phone'   => $b['phone'],
+			'manage'  => sol_booking_manage_url( $b ),
+			'google'  => sol_booking_google_url( $b ),
+		), $headers, $ics ? array( $ics ) : array() );
+	}
 	if ( 'consultation' === $variant ) {
 		$key  = 'consultation_confirmation';
 		$args = array(
