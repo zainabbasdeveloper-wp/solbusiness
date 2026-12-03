@@ -305,7 +305,8 @@ function sol_email_hello( $name ) {
 }
 
 function sol_email_money( $amount, $currency = 'AUD' ) {
-	return strtoupper( $currency ? $currency : 'AUD' ) . ' $' . number_format( (float) $amount, 2 );
+	$cur = strtoupper( $currency ? $currency : 'AUD' );
+	return ( 'AUD' === $cur ? '' : $cur . ' ' ) . '$' . number_format( (float) $amount, 2 ); // Australian dollars: just $
 }
 
 /** A date (timestamp or date string) as "3 November 2026", or with $time "Tuesday 3 November 2026, 2:30 pm". */

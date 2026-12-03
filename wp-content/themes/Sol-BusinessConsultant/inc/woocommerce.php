@@ -318,7 +318,7 @@ add_action( 'wp_footer', function () {
 			</div>
 			<footer class="sol-fcart__foot">
 				<a class="sol-fcart__browse" href="<?php echo esc_url( $browse ); ?>"><?php echo sol_icon( 'sparkles' ); // phpcs:ignore ?> Browse packages and courses</a>
-				<p class="sol-fcart__secure"><?php echo sol_icon( 'lock' ); // phpcs:ignore ?> Secure checkout · prices in AUD</p>
+				<p class="sol-fcart__secure"><?php echo sol_icon( 'lock' ); // phpcs:ignore ?> Secure checkout · prices incl. GST</p>
 			</footer>
 		</aside>
 	</div>

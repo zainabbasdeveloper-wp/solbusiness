@@ -6,9 +6,12 @@
  * "Service Payment" product (inc/woocommerce.php) in the cart at the agreed amount and sends the client to the
  * WooCommerce checkout. This file adds to that without changing the snippet:
  *
- * 1. GST. The service chosen on the form is kept with the cart line. At checkout a "GST (10%)" line is added for
- *    every service except registration and training (sol_pay_gst_applies()). The form shows the amount, GST and
- *    total as the client types (assets/js/sol.js, payForm()).
+ * 1. GST. The service chosen on the form is kept with the cart line. (v2.36.0) The agreed amount includes GST: the
+ *    client pays exactly the amount they enter, and for every service except registration and training
+ *    (sol_pay_gst_applies()) one eleventh of it is the GST shown on the tax invoice. The form shows the GST included
+ *    as the client types (assets/js/sol.js, payForm()).
+ * 0. (v2.36.0) The form: no Currency field (always AUD, sent as a hidden field), "State" instead of
+ *    "State / Province", "Agreed Amount (incl. GST)" instead of "Agreed Amount (AUD)".
  * 2. Help Desk → Payments: every service payment, for the team (Help Desk access, no WooCommerce access needed).
  * 3. The team is emailed when a service payment is paid (to the SOL Settings notification email).
  */
@@ -63,6 +66,9 @@ add_filter( 'woocommerce_add_cart_item_data', function ( $data, $product_id ) {
 	if ( ! empty( $_POST['sol_reference'] ) ) {
 		$data['sol_pay_ref'] = sanitize_text_field( wp_unslash( $_POST['sol_reference'] ) );
 	}
+	if ( isset( $_POST['sol_amount'] ) && is_numeric( wp_unslash( $_POST['sol_amount'] ) ) && (float) wp_unslash( $_POST['sol_amount'] ) > 0 ) {
+		$data['sol_pay_amount'] = round( (float) wp_unslash( $_POST['sol_amount'] ), 2 ); // what the client pays, GST included
+	}
 	// phpcs:enable
 	return $data;
 }, 5, 2 );
@@ -99,10 +105,11 @@ add_action( 'woocommerce_checkout_create_order_line_item', function ( $line, $ke
 }, 10, 3 );
 
 /*
- * 1b. GST (10%) on service payments for services that carry GST, none for the others.
- * With WooCommerce taxes on and a GST rate set up (SOL Setup → GST at checkout), the line is made taxable or
- * not, so WooCommerce adds the GST and shows it on the tax invoice as usual. Otherwise a "GST (10%)" line is
- * added to the order.
+ * 1b. GST. The agreed amount the client enters is what they pay, GST included.
+ * With WooCommerce taxes on and a GST rate set up (SOL Setup → GST at checkout), the line is taxable for services
+ * that carry GST and its price is the amount less GST (prices are entered without GST), so WooCommerce adds the
+ * GST back, the total is the agreed amount and the tax invoice shows the GST. Services without GST, or no GST rate
+ * set up: the price is the agreed amount, not taxed.
  */
 function sol_pay_wc_gst_ready() {
 	static $ready = null;
@@ -112,36 +119,78 @@ function sol_pay_wc_gst_ready() {
 	return $ready;
 }
 
+/** The GST inside a GST-inclusive amount (one eleventh at 10%). */
+function sol_pay_gst_in( $amount ) {
+	return round( (float) $amount * SOL_GST_RATE / ( 1 + SOL_GST_RATE ), 2 );
+}
+
 add_action( 'woocommerce_before_calculate_totals', function ( $cart ) {
-	if ( ! function_exists( 'sol_is_service_payment' ) || ! function_exists( 'wc_tax_enabled' ) || ! wc_tax_enabled() ) {
+	if ( ! function_exists( 'sol_is_service_payment' ) ) {
 		return;
 	}
 	foreach ( $cart->get_cart() as $item ) {
 		if ( empty( $item['data'] ) || ! sol_is_service_payment( (int) $item['product_id'] ) ) {
 			continue;
 		}
-		$gst = sol_pay_gst_applies( sol_pay_find_service( $item ) ) && sol_pay_wc_gst_ready();
-		$item['data']->set_tax_status( $gst ? 'taxable' : 'none' );
-		if ( $gst ) {
-			$item['data']->set_tax_class( '' );
+		$gst    = sol_pay_gst_applies( sol_pay_find_service( $item ) ) && sol_pay_wc_gst_ready();
+		$amount = isset( $item['sol_pay_amount'] ) ? (float) $item['sol_pay_amount'] : (float) $item['data']->get_price( 'edit' );
+		if ( function_exists( 'wc_tax_enabled' ) && wc_tax_enabled() ) {
+			$item['data']->set_tax_status( $gst ? 'taxable' : 'none' );
+			if ( $gst ) {
+				$item['data']->set_tax_class( '' );
+			}
 		}
+		if ( ! isset( $item['sol_pay_amount'] ) ) {
+			continue; // a cart from before v2.36.0: left as it was
+		}
+		// Less GST only when this client is charged GST (an address outside Australia isn't): the total stays the amount.
+		if ( $gst && ! wc_prices_include_tax() && WC_Tax::get_rates( '', WC()->customer ) ) {
+			$amount = $amount / ( 1 + SOL_GST_RATE ); // not rounded: WooCommerce rounds the line and its GST so they add up to the amount
+		}
+		$item['data']->set_price( $amount );
+		$item['data']->update_meta_data( '_sol_pay_price', $amount ); // kept on this cart copy only, never saved
 	}
-}, 20 );
+}, 9999 );
 
-add_action( 'woocommerce_cart_calculate_fees', function ( $cart ) {
-	if ( ! function_exists( 'sol_is_service_payment' ) || sol_pay_wc_gst_ready() ) {
-		return;
+// Wins over a price filter the form's snippet may use, for the cart's copy of the product only.
+add_filter( 'woocommerce_product_get_price', function ( $price, $product ) {
+	if ( ! $product instanceof WC_Product || ! function_exists( 'sol_is_service_payment' ) || ! sol_is_service_payment( $product->get_id() ) ) {
+		return $price;
 	}
-	$base = 0.0;
-	foreach ( $cart->get_cart() as $item ) {
-		if ( ! empty( $item['data'] ) && sol_is_service_payment( (int) $item['product_id'] ) && sol_pay_gst_applies( sol_pay_find_service( $item ) ) ) {
-			$base += (float) $item['line_subtotal'];
-		}
+	$ours = $product->get_meta( '_sol_pay_price', true, 'edit' );
+	return '' !== $ours && null !== $ours ? (float) $ours : $price;
+}, PHP_INT_MAX, 2 );
+
+// No WooCommerce GST rate: the cart still says how much GST the amount includes.
+add_filter( 'woocommerce_get_item_data', function ( $rows, $item ) {
+	if ( ! empty( $item['sol_pay_amount'] ) && ! sol_pay_wc_gst_ready() && sol_pay_gst_applies( sol_pay_find_service( $item ) ) ) {
+		$rows[] = array( 'key' => 'GST included', 'value' => html_entity_decode( wp_strip_all_tags( wc_price( sol_pay_gst_in( $item['sol_pay_amount'] ) ) ), ENT_QUOTES, 'UTF-8' ) );
 	}
-	if ( $base > 0 ) {
-		$cart->add_fee( sprintf( 'GST (%d%%)', (int) round( SOL_GST_RATE * 100 ) ), round( $base * SOL_GST_RATE, 2 ), false );
+	return $rows;
+}, 21, 2 );
+
+add_action( 'woocommerce_checkout_create_order_line_item', function ( $line, $key, $values ) {
+	if ( ! empty( $values['sol_pay_amount'] ) && ! sol_pay_wc_gst_ready() && sol_pay_gst_applies( sol_pay_find_service( $values ) ) ) {
+		$line->add_meta_data( '_sol_pay_gst_in', sol_pay_gst_in( $values['sol_pay_amount'] ), true );
+		$line->add_meta_data( 'GST included', html_entity_decode( wp_strip_all_tags( wc_price( sol_pay_gst_in( $values['sol_pay_amount'] ) ) ), ENT_QUOTES, 'UTF-8' ), true );
 	}
-} );
+}, 11, 3 );
+
+/*
+ * 0. The form (v2.36.0). It comes from a Code Snippets shortcode, so its markup is adjusted as it is printed.
+ */
+function sol_pay_form_markup( $html ) {
+	// Currency: always AUD, so no field. The value is still sent in case the snippet checks it.
+	$html = preg_replace( '#(?:<!--\s*CURRENCY\s*-->\s*)?<div class="sol-field">\s*<label>\s*Currency\s*\*?\s*</label>.*?</div>#is', '<input type="hidden" name="sol_currency" value="AUD">', $html );
+	$html = preg_replace( '#State\s*/\s*Province#i', 'State', $html );
+	$html = preg_replace( '#Agreed Amount\s*\(AUD\)#i', 'Agreed Amount (incl. GST)', $html );
+	$html = preg_replace( '#\s*\(AUD\)#', '', $html );
+	return $html;
+}
+
+add_filter( 'do_shortcode_tag', function ( $out ) {
+	return is_string( $out ) && false !== strpos( $out, 'sol-service-payment-form' ) ? sol_pay_form_markup( $out ) : $out;
+}, 20 );
 
 /* ------------------------------------------------------------------ */
 /* Orders that are service payments                                    */
@@ -189,6 +238,8 @@ function sol_pay_order_facts( $order ) {
 		}
 	}
 	$gst += (float) $order->get_total_tax();
+	$gst += (float) $line->get_meta( '_sol_pay_gst_in' );
+	$amount = (float) $line->get_total() - (float) $line->get_meta( '_sol_pay_gst_in' );
 	return array(
 		'id'       => $order->get_id(),
 		'number'   => $order->get_order_number(),
@@ -202,7 +253,7 @@ function sol_pay_order_facts( $order ) {
 		'business' => $order->get_billing_company(),
 		'service'  => $service,
 		'ref'      => $ref,
-		'amount'   => (float) $line->get_total(),
+		'amount'   => $amount,
 		'gst'      => $gst,
 		'total'    => (float) $order->get_total(),
 		'method'   => $order->get_payment_method_title(),
@@ -274,7 +325,7 @@ function sol_pay_admin_page() {
 			.sol-pay-badge.is-wait { background: #fef3c7; color: #92400e; }
 		</style>
 		<table class="widefat striped sol-pay-table">
-			<thead><tr><th>Date</th><th>Client</th><th>Service</th><th>Amount</th><th>GST</th><th>Total</th><th>Status</th><th>Reference</th><th>Order</th></tr></thead>
+			<thead><tr><th>Date</th><th>Client</th><th>Service</th><th>Amount excl. GST</th><th>GST</th><th>Total paid</th><th>Status</th><th>Reference</th><th>Order</th></tr></thead>
 			<tbody>
 			<?php if ( ! $rows ) : ?>
 				<tr><td colspan="9">No service payments yet.</td></tr>
@@ -332,7 +383,7 @@ function sol_pay_notify_team( $order_id ) {
 		'Phone'     => $f['phone'],
 		'Service'   => $f['service'],
 		'Reference' => $f['ref'],
-		'Amount'    => $money( $f['amount'] ),
+		'Amount excl. GST' => $money( $f['amount'] ),
 		'GST'       => $f['gst'] > 0 ? $money( $f['gst'] ) : '',
 		'Total paid' => $money( $f['total'] ),
 		'Paid by'   => $f['method'],

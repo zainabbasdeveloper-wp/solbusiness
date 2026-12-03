@@ -760,8 +760,14 @@
 		box.setAttribute('aria-live', 'polite');
 		var field = amount.closest('.sol-field') || amount.parentNode;
 		field.parentNode.insertBefore(box, field.nextSibling);
+		// (v2.36.0) The server prints these changes (inc/service-payments.php); this covers a cached or differently printed form.
 		var label = $('label', field);
-		if (label && !/GST/.test(label.textContent)) { label.innerHTML = label.innerHTML.replace('Agreed Amount (AUD)', 'Agreed Amount (AUD, excl. GST)'); }
+		if (label && !/GST/.test(label.textContent)) { label.innerHTML = label.innerHTML.replace(/Agreed Amount\s*\(AUD\)/, 'Agreed Amount (incl. GST)'); }
+		Array.prototype.forEach.call(form.querySelectorAll('label'), function (l) {
+			if (/State\s*\/\s*Province/.test(l.innerHTML)) { l.innerHTML = l.innerHTML.replace(/State\s*\/\s*Province/, 'State'); }
+		});
+		var cur = $('select[name="sol_currency"]', form);
+		if (cur && cur.closest('.sol-field')) { cur.closest('.sol-field').hidden = true; cur.closest('.sol-field').style.display = 'none'; }
 		function update() {
 			var s = service.value.trim();
 			var a = parseFloat(amount.value);
@@ -769,14 +775,14 @@
 			var gst = !(exempt && exempt.test(s));
 			box.hidden = false;
 			if (!(a > 0)) {
-				box.innerHTML = gst ? '<p>10% GST is added to the amount for ' + esc(s) + '.</p>' : '<p>No GST is added for ' + esc(s) + '.</p>';
+				box.innerHTML = gst ? '<p>The amount includes 10% GST for ' + esc(s) + '.</p>' : '<p>No GST applies to ' + esc(s) + '.</p>';
 				return;
 			}
-			var g = gst ? Math.round(a * 10) / 100 : 0;
+			var g = gst ? Math.round(a * 100 / 11) / 100 : 0;
 			box.innerHTML = '<dl>' +
-				'<div><dt>Amount</dt><dd>' + aud(a) + '</dd></div>' +
+				'<div><dt>' + (gst ? 'Amount excl. GST' : 'Amount') + '</dt><dd>' + aud(a - g) + '</dd></div>' +
 				'<div><dt>GST (10%)</dt><dd>' + (gst ? aud(g) : 'Not applicable') + '</dd></div>' +
-				'<div class="is-total"><dt>Total to pay</dt><dd>' + aud(a + g) + '</dd></div>' +
+				'<div class="is-total"><dt>Total to pay</dt><dd>' + aud(a) + '</dd></div>' +
 				'</dl>';
 		}
 		service.addEventListener('change', update);
