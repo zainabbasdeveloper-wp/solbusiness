@@ -92,9 +92,15 @@
 		if (burger && drawer) {
 			burger.addEventListener('click', function () {
 				var show = drawer.hidden;
-				drawer.hidden = !show;
 				// The menu scrolls inside itself and never runs past the bottom of the screen (sol-mobile.css).
-				if (show) { drawer.style.setProperty('--sol-drawer-top', Math.max(0, Math.round(drawer.getBoundingClientRect().top)) + 'px'); }
+				// Its top is the bottom of the bar above it, measured before the menu is shown: measuring the menu
+				// afterwards made the browser lay out the whole page twice on every tap (slow on phones).
+				if (show) {
+					var bar = drawer.previousElementSibling;
+					var top = bar ? bar.getBoundingClientRect().bottom : drawer.getBoundingClientRect().top;
+					drawer.style.setProperty('--sol-drawer-top', Math.max(0, Math.round(top)) + 'px');
+				}
+				drawer.hidden = !show;
 				burger.setAttribute('aria-expanded', show ? 'true' : 'false');
 				burger.setAttribute('aria-label', show ? 'Close menu' : 'Open menu');
 			});
