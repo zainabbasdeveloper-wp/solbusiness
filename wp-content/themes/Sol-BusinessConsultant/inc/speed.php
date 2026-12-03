@@ -151,3 +151,26 @@ add_action( 'wp_footer', function () {
 	}
 	wp_enqueue_script( 'lucide' );
 }, 1 );
+
+/*
+ * 7. (v2.35.1) After a theme update (git pull), the page cache is emptied once, so visitors get the new version
+ *    straight away instead of pages saved before the update. Runs on the first request that reaches WordPress.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'sol_cache_ver' ) === SOL_THEME_VERSION ) {
+		return;
+	}
+	update_option( 'sol_cache_ver', SOL_THEME_VERSION, true );
+	if ( function_exists( 'wpo_cache_flush' ) ) { // WP-Optimize
+		wpo_cache_flush();
+	} elseif ( class_exists( 'WPO_Page_Cache' ) && method_exists( 'WPO_Page_Cache', 'instance' ) ) {
+		$cache = WPO_Page_Cache::instance();
+		if ( is_object( $cache ) && method_exists( $cache, 'purge' ) ) {
+			$cache->purge();
+		}
+	}
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+	do_action( 'sol_theme_updated_cache_purged', SOL_THEME_VERSION );
+}, 99 );
