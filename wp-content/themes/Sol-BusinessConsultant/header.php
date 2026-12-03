@@ -166,6 +166,15 @@ $sol_is_cur = function ( $l ) {
 				<?php echo sol_buttons( $buttons, 'sol-nav__buttons' ); // phpcs:ignore ?>
 			</div>
 
+			<?php
+			// Pay Now (v2.34.0): always in the header, on phones too, so clients find the payment form straight away
+			// (before, it was only in the side buttons and the phone menu).
+			$sol_pay = sol_url( sol_opt( 'payment_page_url', '/sol-service-payment-form/' ) );
+			if ( $sol_pay ) :
+				?>
+				<a class="sol-nav__pay" href="<?php echo esc_url( $sol_pay ); ?>"><?php echo sol_icon( 'credit-card' ); // phpcs:ignore ?><span>Pay Now</span></a>
+			<?php endif; ?>
+
 			<button type="button" class="sol-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sol-drawer" data-sol-burger>
 				<?php echo sol_icon( 'menu' ); // phpcs:ignore ?>
 			</button>
