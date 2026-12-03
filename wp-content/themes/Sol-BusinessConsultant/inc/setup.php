@@ -204,7 +204,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'lucide', 'https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js', array(), '0.475.0', true );
 	wp_enqueue_script( 'sol', SOL_URI . 'assets/js/sol.js', array(), $ver, true );
 	wp_localize_script( 'sol', 'SOL', array(
-		'success' => sol_opt( 'default_success', 'Thanks. The SOL team will contact you within one business day.' ),
+		'success'   => sol_opt( 'default_success', 'Thanks. The SOL team will contact you within one business day.' ),
+		// Service payment form: services matching this get no GST (inc/service-payments.php).
+		'gstExempt' => function_exists( 'sol_pay_gst_exempt_pattern' ) ? sol_pay_gst_exempt_pattern() : '',
 	) );
 }, 20 );
 

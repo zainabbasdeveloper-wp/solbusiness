@@ -87,6 +87,10 @@ if ( ! $has_dir && function_exists( 'sol_directory_url' ) && '' !== sol_director
 					<strong><?php echo esc_html( sol_get( $cta_l, 'title', 'Get Started' ) ); ?><?php echo sol_icon( 'arrow-right' ); // phpcs:ignore ?></strong>
 				</a>
 			<?php endif; ?>
+			<?php $sol_pay_url = sol_payment_url( 'footer' ); ?>
+			<?php if ( $sol_pay_url ) : ?>
+				<a class="sol-footer__pay" href="<?php echo esc_url( $sol_pay_url ); ?>"><?php echo sol_icon( 'credit-card' ); // phpcs:ignore ?><span><strong>Pay Now</strong><small>Pay an agreed amount or invoice securely online</small></span><?php echo sol_icon( 'arrow-right' ); // phpcs:ignore ?></a>
+			<?php endif; ?>
 			<?php if ( sol_opt( 'newsletter_enabled', false ) ) : ?>
 				<form class="sol-form sol-newsletter" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-sol-form data-success="You're subscribed. Look out for practical NDIS and business updates from SOL in your inbox.">
 					<?php sol_form_hidden( 'newsletter' ); ?>
@@ -145,6 +149,15 @@ if ( ! $has_dir && function_exists( 'sol_directory_url' ) && '' !== sol_director
 })();
 </script>
 
+<?php
+// Pay Now at the bottom of the screen (v2.35.0), between the accessibility and chat buttons. Not on the payment
+// form itself, the cart or the checkout.
+$sol_pay_url = sol_payment_url( 'float' );
+$sol_on_pay  = $sol_pay_url && untrailingslashit( (string) wp_parse_url( $sol_pay_url, PHP_URL_PATH ) ) === untrailingslashit( (string) wp_parse_url( add_query_arg( array() ), PHP_URL_PATH ) );
+if ( $sol_pay_url && ! $sol_on_pay && ! ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) ) :
+	?>
+	<a class="sol-float-pay" href="<?php echo esc_url( $sol_pay_url ); ?>"><?php echo sol_icon( 'credit-card' ); // phpcs:ignore ?><span>Pay Now</span></a>
+<?php endif; ?>
 <?php
 $wa = sol_opt( 'whatsapp_url' );
 if ( $wa && sol_opt( 'floating_whatsapp', false ) ) :

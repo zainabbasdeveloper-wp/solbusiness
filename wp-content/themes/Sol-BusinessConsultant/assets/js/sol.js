@@ -745,7 +745,46 @@
 		}, { passive: true });
 	}
 
-	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); }
+	/* ---------- Service payment form: amount + GST = total, as the client types ---------- */
+	// The form is a Code Snippets shortcode; GST itself is added at checkout (inc/service-payments.php).
+	function payForm() {
+		var form = $('form.sol-service-payment-form');
+		if (!form) { return; }
+		var service = $('[name="sol_service"]', form);
+		var amount = $('[name="sol_amount"]', form);
+		if (!service || !amount) { return; }
+		var exempt = null;
+		try { exempt = window.SOL && SOL.gstExempt ? new RegExp(SOL.gstExempt, 'i') : null; } catch (e) { exempt = null; }
+		var box = document.createElement('div');
+		box.className = 'sol-pay-gst sol-full';
+		box.setAttribute('aria-live', 'polite');
+		var field = amount.closest('.sol-field') || amount.parentNode;
+		field.parentNode.insertBefore(box, field.nextSibling);
+		var label = $('label', field);
+		if (label && !/GST/.test(label.textContent)) { label.innerHTML = label.innerHTML.replace('Agreed Amount (AUD)', 'Agreed Amount (AUD, excl. GST)'); }
+		function update() {
+			var s = service.value.trim();
+			var a = parseFloat(amount.value);
+			if (!s) { box.hidden = true; return; }
+			var gst = !(exempt && exempt.test(s));
+			box.hidden = false;
+			if (!(a > 0)) {
+				box.innerHTML = gst ? '<p>10% GST is added to the amount for ' + esc(s) + '.</p>' : '<p>No GST is added for ' + esc(s) + '.</p>';
+				return;
+			}
+			var g = gst ? Math.round(a * 10) / 100 : 0;
+			box.innerHTML = '<dl>' +
+				'<div><dt>Amount</dt><dd>' + aud(a) + '</dd></div>' +
+				'<div><dt>GST (10%)</dt><dd>' + (gst ? aud(g) : 'Not applicable') + '</dd></div>' +
+				'<div class="is-total"><dt>Total to pay</dt><dd>' + aud(a + g) + '</dd></div>' +
+				'</dl>';
+		}
+		service.addEventListener('change', update);
+		amount.addEventListener('input', update);
+		update();
+	}
+
+	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); payForm(); }
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
 

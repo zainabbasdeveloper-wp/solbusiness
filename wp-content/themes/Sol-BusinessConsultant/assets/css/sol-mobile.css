@@ -122,7 +122,7 @@ a[href^="tel:"], .sol-1l { white-space: nowrap; }
 }
 
 /* Header buttons (v2.34.0): Pay Now on every screen, beside the menu button on phones; Book Consultation smaller. */
-.sol-nav__pay { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto; padding: 9px 14px; border-radius: 10px; background: var(--sol-ink); color: #fff !important; font-family: var(--sol-display); font-weight: 600; font-size: .86rem; line-height: 1.2; white-space: nowrap; transition: background .2s, transform .2s; }
+.sol-nav__pay { display: inline-flex; align-items: center; text-decoration: none !important; gap: 6px; flex: none; margin-left: auto; padding: 9px 14px; border-radius: 10px; background: var(--sol-ink); color: #fff !important; font-family: var(--sol-display); font-weight: 600; font-size: .86rem; line-height: 1.2; white-space: nowrap; transition: background .2s, transform .2s; }
 .sol-nav__pay:hover { background: #047857; transform: translateY(-1px); }
 .sol-nav__pay:focus-visible { outline: 3px solid var(--sol-harvest); outline-offset: 2px; }
 .sol-nav__pay .sol-icon { width: 16px; height: 16px; flex: none; }
@@ -159,3 +159,31 @@ a[href^="tel:"], .sol-1l { white-space: nowrap; }
 	.sol-sh__vis { max-width: 500px; }
 	.sol-sh__img { aspect-ratio: auto; height: clamp(320px, calc(100vh - 230px), 560px); height: clamp(320px, calc(100svh - 230px), 560px); }
 }
+
+/* Pay Now at the bottom of the screen and in the footer (v2.35.0). */
+.sol-float-pay { position: fixed; left: 50%; bottom: 18px; z-index: 140; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; height: 48px; border-radius: 999px; background: var(--sol-ink); color: #fff !important; font-family: var(--sol-display); font-weight: 600; font-size: .95rem; white-space: nowrap; text-decoration: none !important; box-shadow: 0 10px 28px -8px rgba(15, 23, 42, .55), 0 0 0 2px rgba(255, 255, 255, .9); transition: background .2s, transform .2s; }
+.sol-float-pay:hover { background: #047857; transform: translateX(-50%) translateY(-2px); }
+.sol-float-pay:focus-visible { outline: 3px solid var(--sol-harvest); outline-offset: 3px; }
+.sol-float-pay .sol-icon { width: 18px; height: 18px; flex: none; }
+@media (max-width: 767px) { .sol-float-pay { bottom: 14px; height: 46px; padding: 0 18px; font-size: .92rem; } }
+@media (max-width: 359px) { .sol-float-pay { padding: 0 14px; } .sol-float-pay .sol-icon { display: none; } }
+body:has(.sol-chat.is-open) .sol-float-pay, body:has(.sol-a11y.is-open) .sol-float-pay, body:has(.sol-cookie:not([hidden])) .sol-float-pay { opacity: 0; pointer-events: none; }
+@media print { .sol-float-pay { display: none; } }
+
+.sol-footer__pay { display: flex; align-items: center; text-decoration: none !important; gap: 14px; margin-top: 12px; padding: 14px 18px; border-radius: 16px; background: #047857; color: #fff !important; transition: background .2s ease; }
+.sol-footer__pay:hover { background: #065f46; }
+.sol-footer__pay > .sol-icon { width: 22px; height: 22px; flex: none; }
+.sol-footer__pay > .sol-icon:last-child { width: 18px; height: 18px; margin-left: auto; transition: transform .2s ease; }
+.sol-footer__pay:hover > .sol-icon:last-child { transform: translateX(2px); }
+.sol-footer__pay span { display: grid; gap: 2px; }
+.sol-footer__pay strong { font-family: var(--sol-display); font-size: 1.05rem; }
+.sol-footer__pay small { color: rgba(255, 255, 255, .8); font-size: .82rem; }
+
+/* Service payment form: amount + GST = total (assets/js/sol.js payForm()). */
+.sol-pay-gst { grid-column: 1 / -1; padding: 14px 16px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; font-size: 15px; }
+.sol-pay-gst[hidden] { display: none; }
+.sol-pay-gst p { margin: 0; }
+.sol-pay-gst dl { display: grid; gap: 6px; margin: 0; }
+.sol-pay-gst dl > div { display: flex; justify-content: space-between; gap: 12px; }
+.sol-pay-gst dt, .sol-pay-gst dd { margin: 0; }
+.sol-pay-gst .is-total { padding-top: 6px; border-top: 1px solid #bbf7d0; font-weight: 700; font-size: 16px; }
