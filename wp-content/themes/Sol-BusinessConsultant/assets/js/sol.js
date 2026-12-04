@@ -768,6 +768,11 @@
 		});
 		var cur = $('select[name="sol_currency"]', form);
 		if (cur && cur.closest('.sol-field')) { cur.closest('.sol-field').hidden = true; cur.closest('.sol-field').style.display = 'none'; }
+		var country = $('select[name="sol_country"]', form); // always Australia (v2.36.1)
+		if (country && country.closest('.sol-field')) {
+			if (country.value !== 'AU') { country.value = 'AU'; country.dispatchEvent(new Event('change')); }
+			country.closest('.sol-field').hidden = true; country.closest('.sol-field').style.display = 'none';
+		}
 		function update() {
 			var s = service.value.trim();
 			var a = parseFloat(amount.value);

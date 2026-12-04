@@ -10,7 +10,8 @@
  *    client pays exactly the amount they enter, and for every service except registration and training
  *    (sol_pay_gst_applies()) one eleventh of it is the GST shown on the tax invoice. The form shows the GST included
  *    as the client types (assets/js/sol.js, payForm()).
- * 0. (v2.36.0) The form: no Currency field (always AUD, sent as a hidden field), "State" instead of
+ * 0. (v2.36.0) The form: no Currency field (always AUD, sent as a hidden field), (v2.36.1) no Country field
+ *    (always Australia, sent as a hidden field), "State" instead of
  *    "State / Province", "Agreed Amount (incl. GST)" instead of "Agreed Amount (AUD)".
  * 2. Help Desk → Payments: every service payment, for the team (Help Desk access, no WooCommerce access needed).
  * 3. The team is emailed when a service payment is paid (to the SOL Settings notification email).
@@ -182,6 +183,9 @@ add_action( 'woocommerce_checkout_create_order_line_item', function ( $line, $ke
 function sol_pay_form_markup( $html ) {
 	// Currency: always AUD, so no field. The value is still sent in case the snippet checks it.
 	$html = preg_replace( '#(?:<!--\s*CURRENCY\s*-->\s*)?<div class="sol-field">\s*<label>\s*Currency\s*\*?\s*</label>.*?</div>#is', '<input type="hidden" name="sol_currency" value="AUD">', $html );
+	// (v2.36.1) Country: always Australia, so no field. Sent as a hidden field with the same id, so the snippet's
+	// script still fills the State list with Australian states and shows the ABN field.
+	$html = preg_replace( '#(?:<!--\s*COUNTRY\s*-->\s*)?<div class="sol-field">\s*<label>\s*Country\s*\*?\s*</label>\s*<select[^>]*name="sol_country".*?</select>\s*</div>#is', '<input type="hidden" name="sol_country" id="sol_country" value="AU">', $html );
 	$html = preg_replace( '#State\s*/\s*Province#i', 'State', $html );
 	$html = preg_replace( '#Agreed Amount\s*\(AUD\)#i', 'Agreed Amount (incl. GST)', $html );
 	$html = preg_replace( '#\s*\(AUD\)#', '', $html );
