@@ -161,9 +161,10 @@ a[href^="tel:"], .sol-1l { white-space: nowrap; }
 }
 
 /* Pay Now at the bottom of the screen and in the footer (v2.35.0). */
-.sol-float-pay { position: fixed; left: 50%; bottom: 18px; z-index: 140; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; height: 48px; border-radius: 999px; background: var(--sol-ink); color: #fff !important; font-family: var(--sol-display); font-weight: 600; font-size: .95rem; white-space: nowrap; text-decoration: none !important; box-shadow: 0 10px 28px -8px rgba(15, 23, 42, .55), 0 0 0 2px rgba(255, 255, 255, .9); transition: background .2s, transform .2s; }
+.sol-float-pay { position: fixed; left: 50%; bottom: 18px; z-index: 140; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; height: 48px; border-radius: 999px; background: var(--sol-ink); color: #fff !important; font-family: var(--sol-display); font-weight: 600; font-size: .95rem; white-space: nowrap; text-decoration: none !important; box-shadow: 0 10px 28px -8px rgba(15, 23, 42, .55), 0 0 0 2px rgba(255, 255, 255, .9); transition: background .2s, transform .2s, opacity .2s; }
 .sol-float-pay:hover { background: #047857; transform: translateX(-50%) translateY(-2px); }
 .sol-float-pay:focus-visible { outline: 3px solid var(--sol-harvest); outline-offset: 3px; }
+.sol-float-pay.is-tucked { opacity: 0; pointer-events: none; } /* a button or field of the page is under it (sol.js, floatPay) */
 .sol-float-pay .sol-icon { width: 18px; height: 18px; flex: none; }
 @media (max-width: 767px) { .sol-float-pay { bottom: 14px; height: 46px; padding: 0 18px; font-size: .92rem; } }
 @media (max-width: 359px) { .sol-float-pay { padding: 0 14px; } .sol-float-pay .sol-icon { display: none; } }

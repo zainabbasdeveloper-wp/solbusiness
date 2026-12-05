@@ -106,7 +106,11 @@ sol_section_open( $s, 'ndis_finder' );
 					<p class="sol-muted" data-finder-count></p>
 				</div>
 			</div>
-			<div class="sol-notice sol-notice--warning" data-finder-manual hidden><p><?php echo esc_html( sol_get( $s, 'manual_review_text' ) ); ?></p></div>
+			<?php
+			// (v2.36.2) Payment is offered for these selections too, so the old wording ("before accepting payment") is updated.
+			$manual_text = preg_replace( '/[.,]?\s*SOL will confirm the scope before accepting payment\./', ', so SOL will confirm the scope with you. You can pay now, or book a consultation first.', (string) sol_get( $s, 'manual_review_text' ) );
+			?>
+			<div class="sol-notice sol-notice--warning" data-finder-manual hidden><p><?php echo esc_html( $manual_text ); ?></p></div>
 			<div class="sol-finder__pay" data-finder-pay>
 				<p class="sol-label">Choose payment amount</p>
 				<div data-finder-options></div>

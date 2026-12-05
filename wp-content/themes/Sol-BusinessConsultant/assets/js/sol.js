@@ -371,7 +371,7 @@
 				var pay = $('[data-finder-pay]', form);
 				var box = $('[data-finder-options]', form);
 				var link = $('[data-finder-pay-link]', form);
-				pay.hidden = manual || !pkg.options.length;
+				pay.hidden = !pkg.options.length; // (v2.36.2) shown for every package, including ones SOL confirms the scope of
 				var ref = pkg.name + ' | ' + entity + ' | ' + states.join(',') + ' | ' + codes.join(',') + (form.retainer && form.retainer.checked ? ' | retainer' : '');
 				var setLink = function (opt) {
 					if (!opt || !opt.url) { link.hidden = true; return; }
@@ -795,7 +795,43 @@
 		update();
 	}
 
-	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); payForm(); }
+	/* ---------- Floating Pay Now (v2.36.2): steps aside while a button, link or field of the page is under it,
+	   so it never covers "Continue to secure payment", "Next" or a form field, nor takes their taps. ---------- */
+	function floatPay() {
+		var el = $('.sol-float-pay');
+		if (!el || !document.elementsFromPoint) { return; }
+		var hit = 'a,button,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"])';
+		var queued = false;
+		var check = function () {
+			queued = false;
+			var r = el.getBoundingClientRect();
+			var under = false;
+			if (r.width && r.height) {
+				var y = [r.top + 4, r.top + r.height / 2, r.bottom - 4];
+				var x = [r.left + 6, r.left + r.width / 2, r.right - 6];
+				for (var i = 0; i < y.length && !under; i++) {
+					for (var j = 0; j < x.length && !under; j++) {
+						var list = document.elementsFromPoint(x[j], y[i]);
+						for (var k = 0; k < list.length; k++) {
+							var n = list[k];
+							if (n === el || el.contains(n)) { continue; }
+							if (n === document.body || n === document.documentElement) { break; }
+							if (n.closest(hit)) { under = true; }
+							break; // only the topmost element of the page counts
+						}
+					}
+				}
+			}
+			el.classList.toggle('is-tucked', under);
+		};
+		var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(check); } };
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue, { passive: true });
+		document.addEventListener('click', function () { setTimeout(queue, 400); }, true); // steps, tabs and accordions change the page
+		queue();
+	}
+
+	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); payForm(); floatPay(); }
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
 
