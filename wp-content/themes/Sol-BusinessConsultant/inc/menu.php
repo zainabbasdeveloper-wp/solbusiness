@@ -117,6 +117,11 @@ function sol_directory_label() {
 	return (string) apply_filters( 'sol_directory_label', 'NDIS and aged care provider directory' );
 }
 
+/** (v2.37.0) Link text for the directory in the footer: its own name, "SolDirectory". The menu keeps sol_directory_label(). */
+function sol_directory_footer_label() {
+	return (string) apply_filters( 'sol_directory_footer_label', 'SolDirectory' );
+}
+
 /** True when $url points at the directory site. */
 function sol_is_directory_url( $url ) {
 	$host = wp_parse_url( sol_directory_url(), PHP_URL_HOST );

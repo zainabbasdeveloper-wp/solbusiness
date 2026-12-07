@@ -32,12 +32,13 @@ foreach ( $columns as $i => $col ) {
 			$keep[] = $l;
 		}
 	}
-	$columns[ $i ]['links'] = $keep;
-	foreach ( $keep as $l ) {
+	foreach ( $keep as $k => $l ) {
 		if ( function_exists( 'sol_is_directory_url' ) && sol_is_directory_url( sol_get( $l, 'url' ) ) ) {
-			$has_dir = true;
+			$has_dir                = true;
+			$keep[ $k ]['label']    = sol_directory_footer_label(); // (v2.37.0) the directory's own name as the link text
 		}
 	}
+	$columns[ $i ]['links'] = $keep;
 	if ( count( $keep ) > $most ) {
 		$most   = count( $keep );
 		$widest = $i;
@@ -53,7 +54,7 @@ if ( ! $has_dir && function_exists( 'sol_directory_url' ) && '' !== sol_director
 			break;
 		}
 	}
-	$columns[ $at ]['links'][] = array( 'label' => sol_directory_label(), 'url' => sol_directory_url() );
+	$columns[ $at ]['links'][] = array( 'label' => sol_directory_footer_label(), 'url' => sol_directory_url() );
 }
 ?>
 </div><!-- sol-main -->

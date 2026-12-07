@@ -1,0 +1,144 @@
+<?php
+/**
+ * Search Console fixes (v2.37.0), from the Coverage and Performance reports of 7 Dec 2026 and a check of every
+ * page in the sitemap and the report.
+ *
+ * 1. Pages that aren't for search are out of the sitemap and marked noindex: cart, checkout, my account,
+ *    the MailPoet subscription pages, the author archive (it repeats the blog) and the "Uncategorized" shop
+ *    category. The sitemap listed pages Google was told not to index.
+ * 2. The payment form page had no title ("- Sol Business Consultant" in Google); it gets a title and description.
+ * 3. Addresses that are "Not found (404)" and have a clear new home are sent there (301). Only 404s are redirected.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* 1. Not for search. */
+
+/** IDs of pages that are never search results. */
+function sol_sc_hidden_page_ids() {
+	$ids = array();
+	if ( function_exists( 'wc_get_page_id' ) ) {
+		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $p ) {
+			$id = (int) wc_get_page_id( $p );
+			if ( $id > 0 ) {
+				$ids[] = $id;
+			}
+		}
+	}
+	return array_values( array_unique( (array) apply_filters( 'sol_sc_hidden_page_ids', $ids ) ) );
+}
+
+/** True on a page that is never a search result. */
+function sol_sc_is_hidden() {
+	if ( is_admin() ) {
+		return false;
+	}
+	if ( is_page( sol_sc_hidden_page_ids() ) || is_author() || is_singular( 'mailpoet_page' ) || isset( $_GET['mailpoet_page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return true;
+	}
+	return is_tax( 'product_cat', 'uncategorized' );
+}
+
+add_filter( 'wpseo_robots', function ( $robots ) {
+	return sol_sc_is_hidden() ? 'noindex, follow' : $robots;
+}, 30 );
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( sol_sc_is_hidden() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+		unset( $robots['index'] );
+	}
+	return $robots;
+}, 30 );
+
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
+	return array_merge( (array) $ids, sol_sc_hidden_page_ids() );
+}, 30 );
+add_filter( 'wpseo_sitemap_exclude_post_type', function ( $excluded, $post_type ) {
+	return 'mailpoet_page' === $post_type ? true : $excluded;
+}, 10, 2 );
+add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
+	$t = get_term_by( 'slug', 'uncategorized', 'product_cat' );
+	return $t ? array_merge( (array) $ids, array( (int) $t->term_id ) ) : $ids;
+}, 30 );
+// WordPress's own sitemap, if Yoast is ever switched off.
+add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}, 10, 2 );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
+	if ( 'page' === $post_type ) {
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), sol_sc_hidden_page_ids() );
+	}
+	return $args;
+}, 20, 2 );
+
+/* 2. The payment form page. */
+
+function sol_sc_is_payment_page() {
+	if ( ! is_page() ) {
+		return false;
+	}
+	$path = trim( (string) wp_parse_url( sol_payment_url(), PHP_URL_PATH ), '/' );
+	$here = trim( (string) wp_parse_url( get_permalink( get_queried_object_id() ), PHP_URL_PATH ), '/' );
+	return '' !== $path && $path === $here;
+}
+
+function sol_sc_payment_title() {
+	return 'Make a Service Payment | ' . sol_seo_brand();
+}
+
+add_filter( 'wpseo_title', function ( $title ) {
+	if ( ! sol_sc_is_payment_page() ) {
+		return $title;
+	}
+	$own = trim( wp_strip_all_tags( (string) get_the_title( get_queried_object_id() ) ) );
+	return '' === $own || 0 === strpos( trim( (string) $title ), '-' ) ? sol_sc_payment_title() : $title;
+}, 30 );
+add_filter( 'pre_get_document_title', function ( $title ) {
+	return sol_sc_is_payment_page() && '' === trim( (string) get_the_title( get_queried_object_id() ) ) ? sol_sc_payment_title() : $title;
+}, 30 );
+add_filter( 'wpseo_opengraph_title', function ( $title ) {
+	return sol_sc_is_payment_page() && 0 === strpos( trim( (string) $title ), '-' ) ? sol_sc_payment_title() : $title;
+}, 30 );
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+	return sol_sc_is_payment_page() && '' === trim( (string) $desc ) ? 'Pay for a service agreed with the SOL team: choose the service, enter the agreed amount (GST included) and pay securely online.' : $desc;
+}, 30 );
+
+/* 3. Addresses Google finds as 404 that have a clear new home. */
+
+/** Where a missing address should go, or ''. $path starts with "/". */
+function sol_sc_new_home( $path ) {
+	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	// A second address stuck on the end: …/https:/solbusinessconsultant.com.au/page/ (servers merge "//" into "/").
+	if ( $host && preg_match( '#/https?:/+(?:www\.)?' . preg_quote( $host, '#' ) . '(/.*)?$#i', $path, $m ) ) {
+		return home_url( isset( $m[1] ) && '' !== $m[1] ? $m[1] : '/' );
+	}
+	// Old course pages (LearnPress): the matching course where there is one, else the course shop.
+	if ( preg_match( '#^/(?:courses|lessons|course|lesson)(?:/|$)#i', $path ) ) {
+		$map = (array) apply_filters( 'sol_sc_course_map', array(
+			'ndis-support-coordinator-training-level-1' => '/product/ndis-support-training-level-1/',
+			'ndis-support-coordinator-training-level-2' => '/product/ndis-support-training-level-2/',
+			'ndis-support-coordinator-training-level-3' => '/product/ndis-support-workers-training-level-3/',
+		) );
+		foreach ( $map as $old => $new ) {
+			if ( false !== stripos( $path, '/' . $old ) ) {
+				return home_url( $new );
+			}
+		}
+		return home_url( '/training-courses/' );
+	}
+	return '';
+}
+
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$to   = $path ? sol_sc_new_home( $path ) : '';
+	if ( $to && untrailingslashit( $to ) !== untrailingslashit( home_url( $path ) ) ) {
+		wp_safe_redirect( $to, 301, 'SOL' );
+		exit;
+	}
+}, 1 );
