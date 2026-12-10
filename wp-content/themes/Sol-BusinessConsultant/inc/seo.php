@@ -265,7 +265,7 @@ function sol_meta_description() {
 	if ( ! $d ) {
 		$d = sol_opt( 'tagline', get_bloginfo( 'description' ) );
 	}
-	return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $d ) ) );
+	return (string) apply_filters( 'sol_meta_description', trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $d ) ) ) );
 }
 
 add_action( 'wp', function () {

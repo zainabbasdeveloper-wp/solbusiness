@@ -142,3 +142,31 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 1 );
+
+/* 4. Home page title and description short enough for Google (title ≤ 60, description ≤ 155 characters). */
+
+function sol_sc_home_seo() {
+	return (array) apply_filters( 'sol_sc_home_seo', array(
+		'title' => 'SOL Business Consultant | NDIS Registration & Consulting',
+		'desc'  => 'Independent business consultancy in Glenroy, VIC: company and ABN/GST registration, NDIS registration preparation, bookkeeping, BAS, payroll and websites.',
+	) );
+}
+
+foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'pre_get_document_title' ) as $sol_hook ) {
+	add_filter( $sol_hook, function ( $title ) {
+		$seo = sol_sc_home_seo();
+		return is_front_page() && ! empty( $seo['title'] ) ? $seo['title'] : $title;
+	}, 120 );
+}
+foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $sol_hook ) {
+	add_filter( $sol_hook, function ( $desc ) {
+		$seo = sol_sc_home_seo();
+		return is_front_page() && ! empty( $seo['desc'] ) ? $seo['desc'] : $desc;
+	}, 120 );
+}
+unset( $sol_hook );
+// Without Yoast the theme prints the description itself.
+add_filter( 'sol_meta_description', function ( $desc ) {
+	$seo = sol_sc_home_seo();
+	return is_front_page() && ! empty( $seo['desc'] ) ? $seo['desc'] : $desc;
+} );
