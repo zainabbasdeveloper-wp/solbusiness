@@ -170,3 +170,61 @@ add_filter( 'sol_meta_description', function ( $desc ) {
 	$seo = sol_sc_home_seo();
 	return is_front_page() && ! empty( $seo['desc'] ) ? $seo['desc'] : $desc;
 } );
+
+/* 5. Length guard for every page, now and later: Google shows about 60 characters of a title and 155 of a description. */
+
+/** Approved descriptions for pages whose Yoast text is too long or out of date, by path. */
+function sol_sc_page_descriptions() {
+	return (array) apply_filters( 'sol_sc_page_descriptions', array(
+		'/about/' => 'SOL Business Consultant Pty Ltd is an independent business consultancy in Glenroy, Victoria, helping small businesses and disability service providers.',
+	) );
+}
+
+function sol_sc_current_path() {
+	return '/' . ltrim( trailingslashit( (string) wp_parse_url( add_query_arg( array() ), PHP_URL_PATH ) ), '/' );
+}
+
+/** A title of at most $max characters: drop " | …" parts from the end, then a trailing "(…)", then cut at a word. */
+function sol_sc_fit_title( $title, $max = 60 ) {
+	$t = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( (string) $title ), ENT_QUOTES, 'UTF-8' ) ) );
+	if ( '' === $t || mb_strlen( $t ) <= $max ) {
+		return $title;
+	}
+	$parts = array_map( 'trim', explode( '|', $t ) );
+	$brand = strtolower( sol_seo_brand() );
+	while ( mb_strlen( $t ) > $max && count( $parts ) > 1 ) {
+		// Drop the last part, unless only the brand would be left: then drop the brand at the front.
+		$rest = array_slice( $parts, 0, -1 );
+		$parts = ( 1 === count( $rest ) && strtolower( $rest[0] ) === $brand ) ? array_slice( $parts, 1 ) : $rest;
+		$t     = implode( ' | ', $parts );
+	}
+	if ( mb_strlen( $t ) > $max ) {
+		$t = trim( preg_replace( '/\s*\([^()]*\)\s*$/', '', $t ) );
+	}
+	if ( mb_strlen( $t ) > $max ) {
+		$t = rtrim( preg_replace( '/\s+\S*$/u', '', mb_substr( $t, 0, $max + 1 ) ), ' ,;:–—-|' );
+	}
+	return $t;
+}
+
+/** A description of at most $max characters, cut at a word. */
+function sol_sc_fit_desc( $desc, $max = 155 ) {
+	$d = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( (string) $desc ), ENT_QUOTES, 'UTF-8' ) ) );
+	$own = sol_sc_page_descriptions();
+	$here = sol_sc_current_path();
+	if ( isset( $own[ $here ] ) && ! is_front_page() ) {
+		$d = $own[ $here ];
+	}
+	if ( mb_strlen( $d ) <= $max ) {
+		return '' === $d ? $desc : $d;
+	}
+	return function_exists( 'sol_seo_clip' ) ? sol_seo_clip( $d, $max ) : mb_substr( $d, 0, $max - 1 ) . '…';
+}
+
+foreach ( array( 'wpseo_title', 'pre_get_document_title' ) as $sol_hook ) {
+	add_filter( $sol_hook, 'sol_sc_fit_title', 200 );
+}
+foreach ( array( 'wpseo_metadesc', 'sol_meta_description' ) as $sol_hook ) {
+	add_filter( $sol_hook, 'sol_sc_fit_desc', 200 );
+}
+unset( $sol_hook );
