@@ -243,3 +243,11 @@ body:has(.sol-chat.is-open) .sol-float-pay, body:has(.sol-a11y.is-open) .sol-flo
 .sol-pay-gst dl > div { display: flex; justify-content: space-between; gap: 12px; }
 .sol-pay-gst dt, .sol-pay-gst dd { margin: 0; }
 .sol-pay-gst .is-total { padding-top: 6px; border-top: 1px solid #bbf7d0; font-weight: 700; font-size: 16px; }
+
+/* Footer social links (v2.39.1) */
+.sol-footer__social { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0 !important; padding: 0 !important; list-style: none; }
+.sol-footer__social a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); color: rgba(255, 255, 255, .85) !important; font-size: .84rem; font-weight: 600; text-decoration: none !important; transition: background .2s, border-color .2s, color .2s; }
+.sol-footer__social a:hover { background: rgba(251, 191, 36, .12); border-color: rgba(251, 191, 36, .5); color: #fff !important; }
+.sol-footer__social a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+.sol-footer__social .sol-icon { width: 16px; height: 16px; color: #fbbf24; }
+

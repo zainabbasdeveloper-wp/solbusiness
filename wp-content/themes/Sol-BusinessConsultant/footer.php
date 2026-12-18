@@ -76,6 +76,14 @@ if ( ! $has_dir && function_exists( 'sol_directory_url' ) && '' !== sol_director
 				<?php if ( $address ) : ?><li><span><?php echo sol_icon( 'map-pin' ); // phpcs:ignore ?></span><?php echo esc_html( $address ); ?></li><?php endif; ?>
 				<?php if ( $hours ) : ?><li><span><?php echo sol_icon( 'clock' ); // phpcs:ignore ?></span><?php echo esc_html( $hours ); ?></li><?php endif; ?>
 			</ul>
+			<?php $sol_social = function_exists( 'sol_social_links' ) ? sol_social_links() : array(); ?>
+			<?php if ( $sol_social ) : ?>
+				<ul class="sol-footer__social" aria-label="<?php echo esc_attr( $company ); ?> on social media">
+					<?php foreach ( $sol_social as $sol_key => $sol_s ) : ?>
+						<li><a href="<?php echo esc_url( $sol_s['url'] ); ?>" target="_blank" rel="noopener me" aria-label="<?php echo esc_attr( $company . ' on ' . $sol_s['label'] ); ?>"><?php echo sol_icon( $sol_key ); // phpcs:ignore ?><span><?php echo esc_html( $sol_s['label'] ); ?></span></a></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 		</div>
 
 		<div class="sol-footer__side">

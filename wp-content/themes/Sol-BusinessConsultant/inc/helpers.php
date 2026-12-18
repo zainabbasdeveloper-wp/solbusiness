@@ -335,3 +335,22 @@ function sol_company_description() {
 	$d = trim( (string) sol_opt( 'company_description' ) );
 	return '' !== $d ? $d : 'SOL Business Consultant Pty Ltd is an independent business consultancy based in Glenroy, Victoria. We help small businesses and disability service providers with company and ABN/GST registration, NDIS registration preparation and compliance documentation, bookkeeping and BAS (Xero and QuickBooks), payroll, websites and digital marketing. We also deliver online NDIS Support Coordinator training. We are not affiliated with the NDIS Commission or any government agency.';
 }
+
+/**
+ * Official social profiles (v2.39.1): shown in the footer and listed in the business schema (sameAs),
+ * so Google links the website, the Google Business Profile and these pages as one business.
+ */
+function sol_social_links() {
+	return (array) apply_filters( 'sol_social_links', array(
+		'facebook' => array( 'label' => 'Facebook', 'url' => 'https://www.facebook.com/profile.php?id=100088278522605' ),
+		'linkedin' => array( 'label' => 'LinkedIn', 'url' => 'https://www.linkedin.com/company/sol-business-consultant/' ),
+	) );
+}
+add_filter( 'sol_same_as', function ( $urls ) {
+	foreach ( sol_social_links() as $s ) {
+		if ( ! empty( $s['url'] ) ) {
+			$urls[] = $s['url'];
+		}
+	}
+	return $urls;
+} );
