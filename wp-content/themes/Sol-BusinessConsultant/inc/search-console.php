@@ -36,7 +36,7 @@ function sol_sc_is_hidden() {
 	if ( is_page( sol_sc_hidden_page_ids() ) || is_author() || is_singular( 'mailpoet_page' ) || isset( $_GET['mailpoet_page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return true;
 	}
-	return is_tax( 'product_cat', 'uncategorized' );
+	return is_tax( 'product_cat', 'uncategorized' ) || is_category( 'uncategorized' );
 }
 
 add_filter( 'wpseo_robots', function ( $robots ) {
@@ -59,8 +59,13 @@ add_filter( 'wpseo_sitemap_exclude_post_type', function ( $excluded, $post_type 
 }, 10, 2 );
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
 add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
-	$t = get_term_by( 'slug', 'uncategorized', 'product_cat' );
-	return $t ? array_merge( (array) $ids, array( (int) $t->term_id ) ) : $ids;
+	foreach ( array( 'product_cat', 'category' ) as $tax ) {
+		$t = get_term_by( 'slug', 'uncategorized', $tax );
+		if ( $t ) {
+			$ids = array_merge( (array) $ids, array( (int) $t->term_id ) );
+		}
+	}
+	return $ids;
 }, 30 );
 // WordPress's own sitemap, if Yoast is ever switched off.
 add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
@@ -104,6 +109,21 @@ add_filter( 'wpseo_opengraph_title', function ( $title ) {
 add_filter( 'wpseo_metadesc', function ( $desc ) {
 	return sol_sc_is_payment_page() && '' === trim( (string) $desc ) ? 'Pay for a service agreed with the SOL team: choose the service, enter the agreed amount (GST included) and pay securely online.' : $desc;
 }, 30 );
+
+foreach ( array( 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $sol_hook ) {
+	add_filter( $sol_hook, function ( $desc ) {
+		$d = trim( wp_strip_all_tags( (string) $desc ) );
+		return sol_sc_is_payment_page() && ( strlen( $d ) < 50 || preg_match( '/^[-–—]/u', $d ) ) ? 'Pay for a service agreed with the SOL team: choose the service, enter the agreed amount (GST included) and pay securely online.' : $desc;
+	}, 240 );
+}
+unset( $sol_hook );
+// The page's own title is empty, so its heading would be blank.
+add_filter( 'the_title', function ( $title, $id = 0 ) {
+	if ( is_admin() || '' !== trim( (string) $title ) || ! $id || (int) $id !== (int) get_queried_object_id() || ! sol_sc_is_payment_page() ) {
+		return $title;
+	}
+	return 'Make a Service Payment';
+}, 20, 2 );
 
 /* 3. Addresses Google finds as 404 that have a clear new home. */
 

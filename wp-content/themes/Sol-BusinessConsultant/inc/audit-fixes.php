@@ -8,7 +8,7 @@
  * 4. A Twitter/X description that is a short label is replaced by the page's meta description.
  * 5. Basic security headers.
  * 6. Australian spelling "Optimisation" in titles and visible text (the address stays /search-engine-optimization/).
- * 7. One training page: /training-courses/ (a shorter copy) redirects to /training-2/, the full page the menu uses.
+ * 7. One training page: the shop page /training-courses/ points Google (canonical) to /training-2/, the full page.
  * 8. Text fixes in stored content: one module count (25), no repeated trust pill,
  *    and logged-in app links in the footer marked nofollow.
  */
@@ -33,10 +33,7 @@ add_filter( 'wpseo_opengraph_type', function ( $type ) {
 	if ( is_singular( 'post' ) ) {
 		return 'article';
 	}
-	if ( function_exists( 'is_product' ) && is_product() ) {
-		return $type;
-	}
-	return 'website';
+	return 'website'; // pages and products
 }, 20 );
 
 /* 4. Twitter/X description */
@@ -76,23 +73,22 @@ add_filter( 'the_title', function ( $title ) {
 	return is_admin() ? $title : sol_au_spelling( $title );
 }, 20 );
 
-/* 7. One training page */
-add_action( 'template_redirect', function () {
-	if ( ! is_page( 'training-courses' ) ) {
-		return;
-	}
+/* 7. One training page. /training-courses/ is the WooCommerce shop page (a shorter list of the same
+ *    courses), so it keeps working for the cart, but Google is told /training-2/ is the page to show. */
+function sol_full_training_url() {
 	$full = get_page_by_path( 'training-2' );
-	if ( $full && 'publish' === $full->post_status ) {
-		wp_safe_redirect( get_permalink( $full ), 301 );
-		exit;
+	return $full && 'publish' === $full->post_status ? get_permalink( $full ) : '';
+}
+add_filter( 'wpseo_canonical', function ( $url ) {
+	if ( function_exists( 'is_shop' ) && is_shop() && sol_full_training_url() ) {
+		return sol_full_training_url();
 	}
-}, 2 );
-// ...and the sitemap lists only the full page.
+	return $url;
+}, 20 );
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
-	$copy = get_page_by_path( 'training-courses' );
-	$full = get_page_by_path( 'training-2' );
-	if ( $copy && $full && 'publish' === $full->post_status ) {
-		$ids[] = (int) $copy->ID;
+	$shop = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+	if ( $shop > 0 && sol_full_training_url() ) {
+		$ids[] = $shop;
 	}
 	return $ids;
 } );
@@ -108,7 +104,15 @@ function sol_audit_fix_html( $html ) {
 		'>Search Engine Optimization<'               => '>Search Engine Optimisation<',
 		'>Search Engine Optimization (SEO)<'         => '>Search Engine Optimisation (SEO)<',
 		'/training-courses/"'                        => '/training-2/"',
+		'<small>Rank higher on Google</small>'       => '<small>Be found on Google</small>',
+		'>Sol Services<'                             => '>SOL Services<',
+		'Sol Business Consultant'                    => 'SOL Business Consultant',
+		'Optimization checklist'                     => 'Optimisation checklist',
+		'Standard support is Monday-Friday 9 AM-5 PM AEST' => 'Standard support is Monday-Friday 8:30 AM-5:30 PM AEST',
+		'Standard support is Monday–Friday 9 AM–5 PM AEST' => 'Standard support is Monday–Friday 8:30 AM–5:30 PM AEST',
 	) );
+	// Visible option text only; the option value stays as the form expects it.
+	$html = preg_replace( '#(<option value="Search Engine Optimization">\s*)Search Engine Optimization#', '$1Search Engine Optimisation', $html );
 	// Logged-in app pages (portals, dashboards, payment history) can't rank: don't pass links to them.
 	return preg_replace(
 		'#<a href="(https://training\.solbusinessconsultant\.com\.au/(?:client-portal|student-dashboard|portal|payment-history)[^"]*)"(?![^>]*\brel=)#',
@@ -122,3 +126,41 @@ add_action( 'template_redirect', function () {
 	}
 	ob_start( 'sol_audit_fix_html' );
 }, 1 );
+
+/* 9. Schema page names follow the same title rules (brand "SOL", no "Australian", AU spelling). */
+add_filter( 'wpseo_schema_webpage', function ( $d ) {
+	if ( ! empty( $d['name'] ) && is_string( $d['name'] ) ) {
+		$n = function_exists( 'sol_plain_wording' ) ? sol_plain_wording( $d['name'] ) : $d['name'];
+		$n = function_exists( 'sol_sc_brand_case' ) ? sol_sc_brand_case( $n ) : $n;
+		$d['name'] = trim( preg_replace( '/\s{2,}/', ' ', sol_au_spelling( $n ) ) );
+	}
+	return $d;
+}, 20 );
+
+/* 10. NDIS packages are sold as two products each (pay in full / engagement payment) with the same text,
+ *     so their descriptions say which payment option the page is for. */
+function sol_payment_option_prefix() {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return '';
+	}
+	$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	if ( false !== strpos( $slug, 'pay-in-full' ) ) {
+		return 'Pay in full. ';
+	}
+	if ( preg_match( '/-(\d{2})-engagement-payment/', $slug, $m ) ) {
+		return $m[1] . '% engagement payment. ';
+	}
+	return '';
+}
+foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $sol_af_hook ) {
+	add_filter( $sol_af_hook, function ( $desc ) {
+		$pre = sol_payment_option_prefix();
+		if ( '' === $pre || '' === trim( (string) $desc ) || 0 === strpos( (string) $desc, $pre ) ) {
+			return $desc;
+		}
+		$d = $pre . trim( wp_strip_all_tags( (string) $desc ) );
+		return function_exists( 'sol_seo_clip' ) ? sol_seo_clip( $d, 155 ) : $d;
+	}, 250 );
+}
+unset( $sol_af_hook );
+
