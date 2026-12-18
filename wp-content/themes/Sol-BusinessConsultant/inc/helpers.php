@@ -67,7 +67,7 @@ function sol_url( $url ) {
 
 /** The training courses page. It was "training-2" on the old site and is "training-courses" now. */
 function sol_training_page() {
-	foreach ( array( 'training-courses', 'training-2' ) as $path ) {
+	foreach ( array( 'training-2', 'training-courses' ) as $path ) { // training-2 is the full page (v2.40.0)
 		$p = get_page_by_path( $path );
 		if ( $p && 'publish' === $p->post_status ) {
 			return $p;

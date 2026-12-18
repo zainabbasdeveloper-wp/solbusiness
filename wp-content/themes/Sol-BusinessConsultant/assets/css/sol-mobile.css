@@ -251,3 +251,7 @@ body:has(.sol-chat.is-open) .sol-float-pay, body:has(.sol-a11y.is-open) .sol-flo
 .sol-footer__social a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
 .sol-footer__social .sol-icon { width: 16px; height: 16px; color: #fbbf24; }
 
+/* Home banner: the small eyebrow line is the page's H1 (v2.40.0). Same look as before. */
+h1.sol-sh__kick { margin: 0; font-family: var(--sol-font); font-size: .78rem; font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #fbbf24; }
+@media (max-width: 767px) { h1.sol-sh__kick { font-size: .7rem; letter-spacing: .1em; } }
+

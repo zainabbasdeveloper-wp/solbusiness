@@ -41,7 +41,7 @@ function sol_service_options() {
 		'accountancy_partnerships'      => 'Accounting Partners',
 		'loan_support'                  => 'Finance Broker Referrals',
 		'website_development'           => 'Website Development',
-		'seo'                           => 'Search Engine Optimization (SEO)',
+		'seo'                           => 'Search Engine Optimisation (SEO)',
 		'google_ads'                    => 'Google Ads Management',
 		'social_media'                  => 'Social Media Marketing',
 		'admin_support'                 => 'Admin & Back-Office Support',

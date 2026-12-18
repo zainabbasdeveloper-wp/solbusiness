@@ -35,6 +35,13 @@ add_action( 'wp_head', function () {
 	if ( '' !== $sent ) {
 		echo "gtag('event','generate_lead'," . wp_json_encode( array( 'form_type' => $sent ) ) . ');';
 	}
+	// Conversion clicks (v2.40.0): calls, WhatsApp, email, booking, quizzes, Pay Now, checkout and social links.
+	echo "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',n='';"
+		. "if(/^tel:/i.test(h))n='phone_click';else if(/wa\\.me|whatsapp/i.test(h))n='whatsapp_click';else if(/^mailto:/i.test(h))n='email_click';"
+		. "else if(/sol-service-payment-form/.test(h))n='pay_now_click';else if(/book-consultation/.test(h))n='book_consultation_click';"
+		. "else if(/readiness-quiz|readiness-calculator/.test(h))n='quiz_click';else if(/add-to-cart|\\/checkout\\//.test(h))n='begin_checkout_click';"
+		. "else if(/facebook\\.com|linkedin\\.com/i.test(h))n='social_click';if(!n)return;"
+		. "gtag('event',n,{link_url:h.slice(0,200),link_text:(a.textContent||'').trim().slice(0,80),page_path:location.pathname,transport_type:'beacon'});},true);";
 	echo "</script>\n";
 }, 3 );
 

@@ -148,7 +148,7 @@ add_action( 'template_redirect', function () {
 function sol_sc_home_seo() {
 	return (array) apply_filters( 'sol_sc_home_seo', array(
 		'title' => 'SOL Business Consultant | NDIS Registration & Consulting',
-		'desc'  => 'Independent business consultancy in Glenroy, VIC: company and ABN/GST registration, NDIS registration preparation, bookkeeping, BAS, payroll and websites.',
+		'desc'  => 'NDIS registration preparation and business consultancy in Glenroy, VIC: company and ABN/GST registration, bookkeeping, BAS, payroll and websites.',
 	) );
 }
 

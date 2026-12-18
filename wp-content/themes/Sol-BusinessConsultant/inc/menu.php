@@ -409,7 +409,7 @@ function sol_menu_layout() {
 		array( 'label' => 'Digital Marketing', 'url' => '/marketing-packages/', 'children' => array(
 			$c( 'Website Development', '/services/website-development/', 'globe', 'Custom business websites' ),
 			$c( 'Social Media Marketing', '/services/social-media-marketing/', 'megaphone', 'Content and campaigns' ),
-			$c( 'Search Engine Optimization', '/services/search-engine-optimization/', 'search', 'Rank higher on Google' ),
+			$c( 'Search Engine Optimisation', '/services/search-engine-optimization/', 'search', 'Be found on Google' ),
 			$c( 'Google Ads', '/services/google-adwords/', 'mouse-pointer-click', 'Paid search campaigns' ),
 		) ),
 		array( 'label' => 'About', 'url' => '/about/', 'children' => array(

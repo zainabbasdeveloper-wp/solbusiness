@@ -16,8 +16,17 @@ $btns   = sol_rows( sol_get( $s, 'buttons', array() ) );
 	<span class="sol-sh__spot" aria-hidden="true"></span>
 	<div class="sol-container sol-sh__grid">
 		<div class="sol-sh__content">
-			<?php if ( sol_get( $s, 'eyebrow' ) ) : ?><span class="sol-sh__kick"><?php echo esc_html( $s['eyebrow'] ); ?></span><?php endif; ?>
-			<h1 class="sol-sh__title">
+			<?php
+			// The eyebrow is the page heading (what SOL is and where); the big slogan below is display text (v2.40.0).
+			$kick    = trim( (string) sol_get( $s, 'eyebrow' ) );
+			$kick_h1 = '' !== $kick && is_front_page();
+			if ( $kick_h1 && false === stripos( $kick, 'Melbourne' ) ) {
+				$kick .= ' in Melbourne';
+			}
+			$title_tag = $kick_h1 ? 'p' : 'h1';
+			?>
+			<?php if ( $kick_h1 ) : ?><h1 class="sol-sh__kick"><?php echo esc_html( $kick ); ?></h1><?php elseif ( '' !== $kick ) : ?><span class="sol-sh__kick"><?php echo esc_html( $kick ); ?></span><?php endif; ?>
+			<<?php echo $title_tag; // phpcs:ignore ?> class="sol-sh__title">
 				<?php foreach ( $lines as $line ) : ?>
 					<?php if ( preg_match( '/^\[(.+)\]$/', $line, $m ) ) : ?>
 						<?php $dot = '.' === substr( $m[1], -1 ); ?>
@@ -26,7 +35,7 @@ $btns   = sol_rows( sol_get( $s, 'buttons', array() ) );
 						<span class="sol-sh__ln"><span class="sol-sh__outline"><?php echo esc_html( str_replace( array( '[', ']' ), '', $line ) ); ?></span></span>
 					<?php endif; ?>
 				<?php endforeach; ?>
-			</h1>
+			</<?php echo $title_tag; // phpcs:ignore ?>>
 			<?php
 			// Two or more lines of text: the first is the tagline.
 			$text = preg_split( '/\R+/', trim( (string) sol_get( $s, 'text' ) ), 2 );
