@@ -81,6 +81,11 @@ MUST_REDIRECT = [
 MUST_NOINDEX = ['/cart/', '/my-account/', '/category/uncategorized/']
 # Hosts that must 301 to the one canonical origin.
 HOST_VARIANTS = ['http://solbusinessconsultant.com.au/', 'https://www.solbusinessconsultant.com.au/', 'http://www.solbusinessconsultant.com.au/']
+# Files that must not be downloadable (developer data, version disclosure).
+MUST_BLOCK = ['/wp-content/themes/Sol-BusinessConsultant/_dev/COPY-TODO.json',
+              '/wp-content/themes/Sol-BusinessConsultant/_dev/build/source-data.json',
+              '/wp-content/themes/Sol-BusinessConsultant/seed/site.json',
+              '/readme.html', '/wp-config.php.bak', '/.env', '/.git/config']
 SECURITY_HEADERS = ['x-content-type-options', 'referrer-policy', 'x-frame-options', 'strict-transport-security']
 
 TITLE_MAX, DESC_MIN, DESC_MAX = 60, 70, 155
@@ -224,6 +229,10 @@ def check_hosts_and_headers(base, rep):
         loc = hd.get('location', '')
         if st not in (301, 308) or not loc.startswith(('https://solbusinessconsultant.com.au', 'https://www.solbusinessconsultant.com.au')):
             rep.add('FAIL', 'HTTPS', v, f'should 301 to the https site, got {st} {loc}')
+    for p in MUST_BLOCK:
+        st, _, body, _ = fetch(base + p, follow=False)
+        rep.add('FAIL' if st == 200 and body.strip() else 'PASS', 'Exposed files', base + p,
+                'publicly downloadable: block it in nginx' if st == 200 and body.strip() else f'not public ({st})')
     st, hd, _, _ = fetch(bust(base + '/'))
     missing = [h for h in SECURITY_HEADERS if h not in hd]
     rep.add('FAIL' if missing else 'PASS', 'Security', base + '/', ('missing headers: ' + ', '.join(missing)) if missing else 'security headers present')
