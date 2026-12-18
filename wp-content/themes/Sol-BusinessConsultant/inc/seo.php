@@ -173,6 +173,9 @@ add_filter( 'wpseo_schema_website', function ( $data ) {
 		$data['description'] = wp_strip_all_tags( sol_opt( 'tagline', get_bloginfo( 'description' ) ) );
 	}
 	$data['inLanguage'] = 'en-AU';
+	// One spelling of the brand everywhere, so Google shows "SOL Business Consultant" as the site name.
+	$data['name']          = 'SOL Business Consultant';
+	$data['alternateName'] = array( 'SOL Business', 'SOL', 'solbusinessconsultant.com.au' );
 	return $data;
 } );
 
@@ -180,14 +183,21 @@ add_filter( 'wpseo_schema_website', function ( $data ) {
 
 /** Name, contact and location details from SOL Site Settings. */
 function sol_business_schema() {
-	$name = sol_opt( 'company_name', 'SOL Business Consultant' );
-	$d    = array(
+	$name     = sol_opt( 'company_name', 'SOL Business Consultant' );
+	$main_tel = function_exists( 'sol_support_phone' ) && sol_support_phone() ? sol_support_phone() : sol_opt( 'phone' );
+	// Google Business Profile (Maps) listing, so Google ties this website to the profile.
+	$gbp      = (string) apply_filters( 'sol_gbp_url', 'https://maps.google.com/?cid=9872512046781652330' );
+	$d        = array(
 		'name'        => $name,
 		'legalName'   => apply_filters( 'sol_legal_name', 'SOL Business Consultant Pty Ltd' ),
 		'url'         => home_url( '/' ),
 		'description' => wp_strip_all_tags( sol_company_description() ),
-		'telephone'   => sol_tel( sol_opt( 'phone' ) ),
+		// The support line is the main number on Google Business Profile, so it leads here too (NAP match).
+		'telephone'   => sol_tel( $main_tel ),
 		'email'       => sol_opt( 'email' ),
+		'hasMap'      => $gbp,
+		'sameAs'      => array_values( array_unique( array_filter( (array) apply_filters( 'sol_same_as', array( $gbp ) ) ) ) ),
+		'geo'         => array( '@type' => 'GeoCoordinates', 'latitude' => -37.7061, 'longitude' => 144.9272 ),
 		'image'       => SOL_URI . 'assets/images/share/default.jpg',
 		'priceRange'  => '$$',
 		'areaServed'  => array( '@type' => 'Country', 'name' => 'Australia' ),
@@ -204,14 +214,23 @@ function sol_business_schema() {
 			'opens'     => '08:30',
 			'closes'    => '17:30',
 		),
-		'contactPoint' => array(
-			'@type'             => 'ContactPoint',
-			'contactType'       => 'customer service',
-			'telephone'         => sol_tel( sol_opt( 'phone' ) ),
-			'email'             => sol_opt( 'email' ),
-			'areaServed'        => 'AU',
-			'availableLanguage' => 'English',
-		),
+		'contactPoint' => array_values( array_filter( array(
+			array(
+				'@type'             => 'ContactPoint',
+				'contactType'       => 'customer support',
+				'telephone'         => sol_tel( $main_tel ),
+				'email'             => sol_opt( 'email' ),
+				'areaServed'        => 'AU',
+				'availableLanguage' => 'English',
+			),
+			sol_tel( $main_tel ) !== sol_tel( sol_opt( 'phone' ) ) ? array(
+				'@type'             => 'ContactPoint',
+				'contactType'       => 'sales',
+				'telephone'         => sol_tel( sol_opt( 'phone' ) ),
+				'areaServed'        => 'AU',
+				'availableLanguage' => 'English',
+			) : null,
+		) ) ),
 	);
 	if ( sol_opt( 'abn' ) ) {
 		$d['taxID'] = 'ABN ' . sol_opt( 'abn' );

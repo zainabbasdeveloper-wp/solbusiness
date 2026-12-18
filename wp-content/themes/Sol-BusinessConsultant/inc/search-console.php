@@ -228,3 +228,14 @@ foreach ( array( 'wpseo_metadesc', 'sol_meta_description' ) as $sol_hook ) {
 	add_filter( $sol_hook, 'sol_sc_fit_desc', 200 );
 }
 unset( $sol_hook );
+
+/* ---------- 6. Brand spelling in titles (v2.39.0) ----------
+ * Some page titles say "Sol Business Consultant". Google shows the brand as written, so every title,
+ * share title and site name uses "SOL Business Consultant", the same as the Google Business Profile. */
+function sol_sc_brand_case( $text ) {
+	return is_string( $text ) ? preg_replace( '/\bSol Business Consultant\b/', 'SOL Business Consultant', $text ) : $text;
+}
+foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'pre_get_document_title', 'wpseo_opengraph_site_name' ) as $sol_sc_hook ) {
+	add_filter( $sol_sc_hook, 'sol_sc_brand_case', 210 );
+}
+unset( $sol_sc_hook );
