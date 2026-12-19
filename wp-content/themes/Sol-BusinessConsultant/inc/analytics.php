@@ -51,3 +51,39 @@ add_filter( 'wp_resource_hints', function ( $urls, $type ) {
 	}
 	return $urls;
 }, 10, 2 );
+
+/*
+ * Sales (v2.41.0): a paid order (packages, courses and service payments are all WooCommerce
+ * orders) is sent once as a GA4 "purchase" event from the order-received page, so GA4 can
+ * follow a visitor from enquiry (generate_lead) through to payment.
+ */
+add_action( 'wp_footer', function () {
+	if ( ! sol_ga4_active() || ! function_exists( 'is_order_received_page' ) || ! is_order_received_page() ) {
+		return;
+	}
+	$order_id = absint( get_query_var( 'order-received' ) );
+	$order    = $order_id ? wc_get_order( $order_id ) : false;
+	$key      = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! $order || ! hash_equals( (string) $order->get_order_key(), (string) $key ) || $order->has_status( array( 'failed', 'cancelled' ) ) || $order->get_meta( '_sol_ga4_sent' ) ) {
+		return;
+	}
+	$items = array();
+	foreach ( $order->get_items() as $item ) {
+		$items[] = array(
+			'item_id'   => (string) ( $item->get_product_id() ? $item->get_product_id() : $item->get_id() ),
+			'item_name' => wp_strip_all_tags( $item->get_name() ),
+			'quantity'  => (int) $item->get_quantity(),
+			'price'     => round( (float) $order->get_item_total( $item, false ), 2 ),
+		);
+	}
+	$data = array(
+		'transaction_id' => (string) $order->get_order_number(),
+		'value'          => round( (float) $order->get_total(), 2 ),
+		'tax'            => round( (float) $order->get_total_tax(), 2 ),
+		'currency'       => $order->get_currency(),
+		'items'          => $items,
+	);
+	echo "<script>if(window.gtag){gtag('event','purchase'," . wp_json_encode( $data ) . ");}</script>\n";
+	$order->update_meta_data( '_sol_ga4_sent', time() );
+	$order->save();
+}, 50 );

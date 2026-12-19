@@ -25,6 +25,13 @@ function sol_sc_hidden_page_ids() {
 			}
 		}
 	}
+	// Transactional pages (v2.41.0): the service payment form and the after-payment page.
+	foreach ( array( wp_parse_url( function_exists( 'sol_payment_url' ) ? sol_payment_url() : '/sol-service-payment-form/', PHP_URL_PATH ), '/after-payment/' ) as $path ) {
+		$page = $path ? get_page_by_path( trim( (string) $path, '/' ) ) : null;
+		if ( $page ) {
+			$ids[] = (int) $page->ID;
+		}
+	}
 	return array_values( array_unique( (array) apply_filters( 'sol_sc_hidden_page_ids', $ids ) ) );
 }
 

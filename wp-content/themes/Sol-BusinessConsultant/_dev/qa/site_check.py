@@ -78,7 +78,7 @@ MUST_REDIRECT = [
     '/enrolment-payment/', '/products/', '/resources/',
 ]
 # Pages that must be noindex.
-MUST_NOINDEX = ['/cart/', '/my-account/', '/category/uncategorized/']
+MUST_NOINDEX = ['/cart/', '/my-account/', '/category/uncategorized/', '/sol-service-payment-form/', '/after-payment/']
 # Hosts that must 301 to the one canonical origin.
 HOST_VARIANTS = ['http://solbusinessconsultant.com.au/', 'https://www.solbusinessconsultant.com.au/', 'http://www.solbusinessconsultant.com.au/']
 # Files that must not be downloadable (developer data, version disclosure).
