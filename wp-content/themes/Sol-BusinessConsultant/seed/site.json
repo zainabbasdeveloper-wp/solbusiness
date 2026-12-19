@@ -3283,7 +3283,7 @@
         "file": ""
        }
       ],
-      "consent_text": "Send me this resource and relevant SOL updates. I can unsubscribe at any time.",
+      "consent_text": "Optional: also send me occasional SOL updates. I can unsubscribe at any time.",
       "button_label": "Request Checklist"
      },
      {

@@ -106,6 +106,10 @@ function sol_audit_fix_html( $html ) {
 		'/training-courses/"'                        => '/training-2/"',
 		'<small>Rank higher on Google</small>'       => '<small>Be found on Google</small>',
 		'Rank higher on Google with keyword research' => 'Get found on Google with keyword research',
+		// The home page has no #contact section: send the "Get Audit-Ready Now" button to the contact page.
+		'href="https://solbusinessconsultant.com.au/#contact"' => 'href="https://solbusinessconsultant.com.au/contact/"',
+		// Marketing consent is separate from the download (Spam Act): the resource is sent either way.
+		'Send me this resource and relevant SOL updates. I can unsubscribe at any time.' => 'Optional: also send me occasional SOL updates. I can unsubscribe at any time.',
 		// Training access is lifetime (owner decision, 19 Dec 2026).
 		'Individual learners have email support throughout their 6-month access period.'          => 'Individual learners have lifetime access and email support.',
 		'self-paced, with 6 months of access.'                             => 'self-paced, with lifetime access.',
