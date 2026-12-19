@@ -7,8 +7,10 @@
 /* Long web addresses and emails inside text wrap instead of running off the screen. */
 .sol-main { overflow-wrap: break-word; }
 .sol-main :is(p, li, td, dd, blockquote) :is(a, strong, b, code, em) { overflow-wrap: anywhere; }
-/* Product pages: the single column can't grow past the screen. */
-.sol-product-grid { grid-template-columns: minmax(0, 1fr); }
+/* Product pages: the single column can't grow past the screen. From 1024px the buy box sits beside the details
+   (v2.42.0: this rule used to apply at every width, which stacked the desktop layout into one wide column). */
+@media (max-width: 1023px) { .sol-product-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .sol-product-grid { grid-template-columns: minmax(0, 1fr) 360px; } }
 .sol-product-aside { min-width: 0; }
 
 @media (max-width: 767px) {
@@ -255,3 +257,61 @@ body:has(.sol-chat.is-open) .sol-float-pay, body:has(.sol-a11y.is-open) .sol-flo
 h1.sol-sh__kick { margin: 0; font-family: var(--sol-font); font-size: .78rem; font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #fbbf24; }
 @media (max-width: 767px) { h1.sol-sh__kick { font-size: .7rem; letter-spacing: .1em; } }
 
+
+/* =========================================================================
+   Responsive QA (v2.42.0): every page checked at 13 screen widths, 320px to 2560px.
+   ========================================================================= */
+
+/* Floating buttons step aside while a page button or field is under them (sol.js, floatPay). */
+.sol-tucked { opacity: 0 !important; pointer-events: none !important; transition: opacity .2s ease; }
+.sol-float-wa, .sol-chat, .sol-a11y, .sol-totop, .sol-fcart__tab, html body .sticky-buttons { transition: opacity .2s ease; }
+
+/* While the cookie notice is open it gets the bottom of the screen to itself. On phones and tablets the other
+   floating buttons wait until the visitor has chosen; on larger screens only Pay Now (centred, so it met the notice) waits. */
+body:has(.sol-cookie:not([hidden])) .sol-float-pay { opacity: 0; pointer-events: none; }
+@media (max-width: 1023px) {
+	body:has(.sol-cookie:not([hidden])) :is(.sol-float-wa, .sol-totop, .sol-fcart__tab, .sol-a11y:not(.is-open), .sol-chat:not(.is-open)) { opacity: 0; pointer-events: none; }
+}
+
+/* Tablets (768-1023px): the side rail and the accessibility tab sat on top of the page's text and buttons,
+   because the page margin is narrow. The accessibility and cart tabs move to the bottom-left corner as on phones,
+   and the side rail (call / pay) is left to the header's Pay Now and the topbar's support number. */
+@media (min-width: 768px) and (max-width: 1023px) {
+	html body .sol-a11y { top: auto; bottom: 14px; }
+	.sol-fcart__tab { top: auto; bottom: 96px; transform: none; }
+	html body .sticky-buttons { display: none !important; }
+}
+
+/* Big monitors: the reading columns keep their width. The 1800px+ rule above widened every container,
+   which turned articles and notes into 1,600px lines. */
+@media (min-width: 1800px) {
+	.sol-container.sol-container--narrow { max-width: 820px; }
+	.sol-container.sol-container--mid { max-width: 1040px; }
+}
+
+/* Comfortable line length on wide screens (about 75 characters). */
+.sol-notice-bar p, .sol-form__privacy, .entry-content > p, .sol-split__content .sol-prose p,
+.sol-legal .sol-prose p, .sol-checks--cols-1 li, .sol-finder__step > .sol-muted { max-width: 75ch; }
+.sol-note { max-width: 75ch; margin-left: auto; margin-right: auto; }
+.sol-card--tagged .sol-checks li, .sol-card__text p, .sol-course__main > p { max-width: 72ch; }
+.sol-badge { font-size: max(.75rem, 12px); }
+
+/* Phones: text no smaller than 12px and every tap target at least 24px high (WCAG 2.2, 2.5.8). */
+@media (max-width: 767px) {
+	.sol-topbar__inner { padding-top: 2px; padding-bottom: 2px; }
+	.sol-topbar a { font-size: clamp(.75rem, 3.4vw, .82rem); min-height: 28px; display: inline-flex; align-items: center; }
+	.sol-topbar .sol-1l { font-size: inherit; }
+	.sol-footer__reach li, .sol-footer__reach a { min-height: 26px; }
+	.sol-footer__legal a { display: inline-flex; align-items: center; min-height: 26px; }
+	a.sol-hero__scroll, a.sol-back, a.sol-card__link, a.sol-info-card__value { min-height: 26px; display: inline-flex; align-items: center; }
+	.sol-newsletter small, .sol-rc-note, .sol-contact-list span, .sol-info-card__label,
+	.sol-tag, .sol-package__badge, .sol-package__category, .sol-step__label, .sol-level-pill, .sol-badge { font-size: .75rem !important; }
+	.sol-rc-note a { font-size: inherit; }
+	.sol-hero__stats dd, .sol-stats dd, .sol-card__meta dt, .sol-table__group th, .sol-breakdown__facts dt { font-size: .75rem !important; }
+	.sol-info-card__value, .sol-contact-list a, .sol-contact-list p { font-size: clamp(.75rem, 3.7vw, .95rem); }
+	.sol-1l { font-size: min(1em, max(12px, 3.6vw)); }
+}
+/* The smallest phones (under 360px): the two topbar links share two short lines instead of shrinking. */
+@media (max-width: 359px) {
+	.sol-topbar__inner { flex-wrap: wrap; white-space: normal; row-gap: 0; }
+}

@@ -798,37 +798,55 @@
 	/* ---------- Floating Pay Now (v2.36.2): steps aside while a button, link or field of the page is under it,
 	   so it never covers "Continue to secure payment", "Next" or a form field, nor takes their taps. ---------- */
 	function floatPay() {
-		var el = $('.sol-float-pay');
-		if (!el || !document.elementsFromPoint) { return; }
+		// Floating buttons (Pay Now, WhatsApp, chat, accessibility, back to top, cart, side rail) step aside
+		// while a button, link or field of the page is under them, so they never block one (v2.35.0, all of them since v2.42.0).
+		if (!document.elementsFromPoint) { return; }
+		var items = [
+			['.sol-float-pay', '.sol-float-pay', 'is-tucked'],
+			['.sol-float-wa', '.sol-float-wa', 'sol-tucked'],
+			['.sol-chat__launch, .sol-chat__hello', '.sol-chat', 'sol-tucked'],
+			['.sol-a11y__launch', '.sol-a11y', 'sol-tucked'],
+			['.sol-totop', '.sol-totop', 'sol-tucked'],
+			['.sol-fcart__tab', '.sol-fcart__tab', 'sol-tucked'],
+			['.sticky-buttons', '.sticky-buttons', 'sol-tucked']
+		].map(function (d) { var box = $$(d[0]), hide = $(d[1]); return box.length && hide ? { box: box, hide: hide, cls: d[2] } : null; }).filter(Boolean);
+		if (!items.length) { return; }
+		var floating = '.sol-float-pay,.sol-float-wa,.sol-chat,.sol-a11y,.sol-totop,.sol-fcart__tab,.sticky-buttons';
 		var hit = 'a,button,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"])';
 		var queued = false;
-		var check = function () {
-			queued = false;
+		var covers = function (el) {
 			var r = el.getBoundingClientRect();
-			var under = false;
-			if (r.width && r.height) {
-				var y = [r.top + 4, r.top + r.height / 2, r.bottom - 4];
-				var x = [r.left + 6, r.left + r.width / 2, r.right - 6];
-				for (var i = 0; i < y.length && !under; i++) {
-					for (var j = 0; j < x.length && !under; j++) {
-						var list = document.elementsFromPoint(x[j], y[i]);
-						for (var k = 0; k < list.length; k++) {
-							var n = list[k];
-							if (n === el || el.contains(n)) { continue; }
-							if (n === document.body || n === document.documentElement) { break; }
-							if (n.closest(hit)) { under = true; }
-							break; // only the topmost element of the page counts
-						}
+			if (!r.width || !r.height) { return false; }
+			var y = [r.top + 4, r.top + r.height / 2, r.bottom - 4];
+			var x = [r.left + 6, r.left + r.width / 2, r.right - 6];
+			for (var i = 0; i < y.length; i++) {
+				for (var j = 0; j < x.length; j++) {
+					var list = document.elementsFromPoint(x[j], y[i]);
+					for (var k = 0; k < list.length; k++) {
+						var n = list[k];
+						if (n.closest(floating)) { continue; }
+						if (n === document.body || n === document.documentElement) { break; }
+						if (n.closest(hit)) { return true; }
+						break; // only the topmost element of the page counts
 					}
 				}
 			}
-			el.classList.toggle('is-tucked', under);
+			return false;
+		};
+		var check = function () {
+			queued = false;
+			items.forEach(function (it) {
+				if (it.hide.classList.contains('is-open') || it.hide.contains(document.activeElement)) { it.hide.classList.remove(it.cls); return; }
+				it.hide.classList.toggle(it.cls, it.box.some(covers));
+			});
 		};
 		var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(check); } };
 		window.addEventListener('scroll', queue, { passive: true });
 		window.addEventListener('resize', queue, { passive: true });
 		document.addEventListener('click', function () { setTimeout(queue, 400); }, true); // steps, tabs and accordions change the page
+		document.addEventListener('focusin', queue);
 		queue();
+		setTimeout(queue, 1500); // after fonts, images and late widgets settle
 	}
 
 	function init() { oldAnchors(); icons(); header(); tabs(); forms(); quizzes(); finder(); filters(); widgets(); showcase(); reveal(); fcart(); cardGlow(); anchors(); payForm(); floatPay(); }

@@ -102,9 +102,10 @@ while ( have_posts() ) :
 
 				<aside class="sol-product-aside">
 					<div class="sol-enrol-card">
+						<?php $img = $product->get_image_id(); ?>
+						<?php if ( $img || $level || $popular || $is_course ) : // v2.42.0: no empty dark box when there is nothing to show ?>
 						<div class="sol-enrol-card__media">
 							<?php
-							$img = $product->get_image_id();
 							echo $img ? sol_image( $img, 'medium_large', get_the_title(), 'sol-enrol-card__img', true ) : ''; // phpcs:ignore
 							?>
 							<?php if ( $level ) : ?><span class="sol-level-pill sol-enrol-card__pill"><?php echo esc_html( $level . ( $badge ? ' · ' . $badge : '' ) ); ?></span><?php endif; ?>
@@ -117,6 +118,7 @@ while ( have_posts() ) :
 								</div>
 							<?php endif; ?>
 						</div>
+						<?php endif; ?>
 						<div class="sol-enrol-card__body">
 							<p class="sol-enrol-card__price price"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
 							<p class="sol-muted sol-enrol-card__terms"><?php echo $is_course ? 'One-time payment · Lifetime access · No hidden fees' : 'Secure checkout · Tax invoice emailed'; ?></p>
