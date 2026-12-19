@@ -106,6 +106,9 @@ function sol_audit_fix_html( $html ) {
 		'/training-courses/"'                        => '/training-2/"',
 		'<small>Rank higher on Google</small>'       => '<small>Be found on Google</small>',
 		'Rank higher on Google with keyword research' => 'Get found on Google with keyword research',
+		// Training access is lifetime (owner decision, 19 Dec 2026).
+		'Individual learners have email support throughout their 6-month access period.'          => 'Individual learners have lifetime access and email support.',
+		'self-paced, with 6 months of access.'                             => 'self-paced, with lifetime access.',
 		'>Sol Services<'                             => '>SOL Services<',
 		'Sol Business Consultant'                    => 'SOL Business Consultant',
 		'Optimization checklist'                     => 'Optimisation checklist',
