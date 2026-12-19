@@ -113,8 +113,8 @@ add_filter( 'wpseo_metadesc', function ( $desc ) {
 foreach ( array( 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $sol_hook ) {
 	add_filter( $sol_hook, function ( $desc ) {
 		$d = trim( wp_strip_all_tags( (string) $desc ) );
-		return sol_sc_is_payment_page() && ( strlen( $d ) < 50 || preg_match( '/^[-–—]/u', $d ) ) ? 'Pay for a service agreed with the SOL team: choose the service, enter the agreed amount (GST included) and pay securely online.' : $desc;
-	}, 240 );
+		return sol_sc_is_payment_page() && ( strlen( $d ) < 70 || preg_match( '/^[-–—]/u', $d ) ) ? 'Pay for a service agreed with the SOL team: choose the service, enter the agreed amount (GST included) and pay securely online.' : $desc;
+	}, 260 );
 }
 unset( $sol_hook );
 // The page's own title is empty, so its heading would be blank.

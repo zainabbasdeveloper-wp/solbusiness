@@ -11888,7 +11888,7 @@
    "template": "page-templates/sol-service.php",
    "yoast": {
     "title": "SEO Services Australia | Rank Higher on Google | SOL",
-    "description": "Rank higher on Google with keyword research, technical SEO, on-page optimisation, content updates, link building, local SEO and clear monthly reporting."
+    "description": "Get found on Google with keyword research, technical SEO, on-page optimisation, content updates, link building, local SEO and clear monthly reporting."
    },
    "fields": {
     "card_icon": "search",
@@ -11899,7 +11899,7 @@
     "service_type": "search_engine_optimization",
     "eyebrow": "SEO",
     "hero_heading": "",
-    "hero_intro": "Rank higher on Google with keyword research, technical SEO, on-page optimisation, content updates, link building, local SEO and clear monthly reporting.",
+    "hero_intro": "Get found on Google with keyword research, technical SEO, on-page optimisation, content updates, link building, local SEO and clear monthly reporting.",
     "hero_highlights": [
      {
       "item": "Keyword research and strategy"

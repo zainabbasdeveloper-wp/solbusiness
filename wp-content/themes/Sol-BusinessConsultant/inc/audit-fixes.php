@@ -105,6 +105,7 @@ function sol_audit_fix_html( $html ) {
 		'>Search Engine Optimization (SEO)<'         => '>Search Engine Optimisation (SEO)<',
 		'/training-courses/"'                        => '/training-2/"',
 		'<small>Rank higher on Google</small>'       => '<small>Be found on Google</small>',
+		'Rank higher on Google with keyword research' => 'Get found on Google with keyword research',
 		'>Sol Services<'                             => '>SOL Services<',
 		'Sol Business Consultant'                    => 'SOL Business Consultant',
 		'Optimization checklist'                     => 'Optimisation checklist',
