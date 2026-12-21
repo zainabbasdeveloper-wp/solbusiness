@@ -150,18 +150,19 @@ async function scrollThrough(page) {
 }
 
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox','--hide-scrollbars'] });
+  const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 90000, args: ['--no-sandbox','--hide-scrollbars'] });
   const results = {};
   let idx = 0;
   async function worker() {
-    const page = await browser.newPage();
-    page.setDefaultNavigationTimeout(60000);
     while (idx < urls.length) {
       const url = urls[idx++]; results[url] = {errors: [], widths: []};
       const errs = results[url].errors;
       const onErr = e => errs.push(String(e.message||e).slice(0,160));
-      page.on('pageerror', onErr);
       for (const g of GROUPS) {
+        const page = await browser.newPage();
+        page.setDefaultNavigationTimeout(60000);
+        page.on('pageerror', onErr);
+        page.on('dialog', d => { errs.push('DIALOG: '+d.message().slice(0,120)); d.dismiss().catch(()=>{}); });
         try {
           const [w0,h0] = g.widths[0];
           await page.setUserAgent(g.mobile ? MOBILE_UA : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
@@ -178,11 +179,10 @@ async function scrollThrough(page) {
             m.h = h; results[url].widths.push(m);
           }
         } catch (e) { errs.push('SCAN: '+String(e.message).slice(0,160)); }
+        await Promise.race([page.close().catch(()=>{}), new Promise(r=>setTimeout(r,5000))]);
       }
-      page.off('pageerror', onErr);
       process.stdout.write(`${idx}/${urls.length} ${url}\n`);
     }
-    await page.close();
   }
   await Promise.all(Array.from({length:+(process.env.WORKERS||3)},worker));
   await browser.close();
