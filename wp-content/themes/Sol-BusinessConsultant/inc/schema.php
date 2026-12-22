@@ -363,10 +363,10 @@ add_filter( 'wpseo_schema_graph', function ( $graph, $context = null ) {
 		}
 	}
 	$parents = sol_schema_parents();
-	// A page with a blank title (the payment form) gives a step with no name, and Yoast then drops the whole trail.
+	// A page with a blank title (the payment form) leaves only "Home", and Yoast then drops the whole trail.
 	$steps = null !== $crumb ? (array) ( $graph[ $crumb ]['itemListElement'] ?? array() ) : array();
 	$last  = $steps ? end( $steps ) : array();
-	$blank = null === $crumb || '' === sol_schema_text( $last['name'] ?? '' );
+	$blank = count( $steps ) < 2 || '' === sol_schema_text( $last['name'] ?? '' );
 	if ( is_front_page() ) {
 		// "Home" alone isn't a trail: Google asks for at least two steps.
 		if ( null !== $crumb ) {
