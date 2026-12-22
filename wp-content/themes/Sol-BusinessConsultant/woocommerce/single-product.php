@@ -30,7 +30,8 @@ while ( have_posts() ) :
 	$duration  = $is_course ? get_field( 'duration', $id ) : '';
 	$desc      = $is_course && get_field( 'description', $id ) ? get_field( 'description', $id ) : wp_strip_all_tags( $product->get_short_description() );
 	$cats      = wc_get_product_category_list( $id, ', ' );
-	$shop_url  = sol_courses_url();
+	$parent    = $is_course ? null : sol_schema_page( sol_schema_product_parent( $id ) );
+	$shop_url  = $parent ? $parent[1] : sol_courses_url(); // packages go back to their own page, not to the courses
 
 	do_action( 'woocommerce_before_single_product' );
 	if ( post_password_required() ) {

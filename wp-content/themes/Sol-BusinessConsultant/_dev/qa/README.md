@@ -35,3 +35,8 @@ Options: `--base <url>` (another copy of the site), `--no-screens` (skip the Chr
 When a fact changes (a phone number, hours, module count, a new old-address redirect), update
 the `FACTS`, `BANNED`, `CONTRADICTIONS` or `MUST_REDIRECT` lists at the top of `site_check.py`
 in the same commit.
+
+## Structured data (`schema/validate.py`)
+
+Checks the JSON-LD of every page against the schema.org vocabulary, Google's required fields and the page itself
+(title, description, prices, FAQs and listed items must match what visitors see). Usage is at the top of the file.

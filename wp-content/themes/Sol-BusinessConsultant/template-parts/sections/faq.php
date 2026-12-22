@@ -7,7 +7,8 @@ $cta   = sol_get( $s, 'cta', array() );
 if ( ! $items ) {
 	return;
 }
-if ( ! empty( $s['schema'] ) ) {
+// Pages that are questions and answers mark up every group, not only the first.
+if ( ! empty( $s['schema'] ) || is_page( array( 'faq', 'data-privacy-and-security', 'support-and-availability', 'service-inclusions' ) ) ) {
 	sol_faq_schema( array_map( function ( $f ) {
 		return array( 'question' => sol_get( $f, 'question' ), 'answer' => wp_strip_all_tags( sol_get( $f, 'answer' ) ) );
 	}, $items ) );

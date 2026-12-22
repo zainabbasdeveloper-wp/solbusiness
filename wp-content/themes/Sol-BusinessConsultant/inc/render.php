@@ -43,12 +43,18 @@ function sol_faq_schema( $items = null ) {
 }
 add_action( 'wp_footer', function () {
 	$items = sol_faq_schema();
-	if ( ! $items ) {
+	// The home page repeats questions from /faq/. Google asks for one marked-up copy per site, so /faq/ has it.
+	if ( ! $items || is_front_page() ) {
 		return;
 	}
+	$items  = array_values( array_column( $items, null, 'question' ) ); // each question once
+	$url    = is_singular() ? get_permalink( get_queried_object_id() ) : '';
 	$schema = array(
 		'@context'   => 'https://schema.org',
 		'@type'      => 'FAQPage',
+		'@id'        => $url . '#faq',
+		'inLanguage' => 'en-AU',
+		'isPartOf'   => array( '@id' => $url ),
 		'mainEntity' => array_map( function ( $f ) {
 			return array( '@type' => 'Question', 'name' => $f['question'], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f['answer'] ) );
 		}, $items ),

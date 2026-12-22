@@ -113,6 +113,8 @@ function sol_audit_fix_html( $html ) {
 		// Training access is lifetime (owner decision, 19 Dec 2026).
 		'Individual learners have email support throughout their 6-month access period.'          => 'Individual learners have lifetime access and email support.',
 		'self-paced, with 6 months of access.'                             => 'self-paced, with lifetime access.',
+		'<dt>6</dt><dd>Months Access</dd>'           => '<dt>Lifetime</dt><dd>Access</dd>',
+		'<dt>12</dt><dd>Training Modules</dd>'       => '<dt>25</dt><dd>Training Modules</dd>',
 		'>Sol Services<'                             => '>SOL Services<',
 		'Sol Business Consultant'                    => 'SOL Business Consultant',
 		'Optimization checklist'                     => 'Optimisation checklist',

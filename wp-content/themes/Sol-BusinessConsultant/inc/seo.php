@@ -166,7 +166,20 @@ add_filter( 'wpseo_opengraph_site_name', function ( $name ) {
 add_filter( 'wpseo_schema_organization', function ( $data ) {
 	$biz = sol_business_schema();
 	unset( $biz['url'], $biz['image'] ); // keep Yoast's own url and logo
-	return array_merge( $data, $biz, array( '@type' => array( 'Organization', 'ProfessionalService' ) ) );
+	$data = array_merge( $data, $biz, array( '@type' => array( 'Organization', 'ProfessionalService' ) ) );
+	// Google wants a logo of at least 112 x 112; the header logo is 200 x 107.
+	$data['logo']  = array(
+		'@type'      => 'ImageObject',
+		'@id'        => home_url( '/#/schema/logo/image/' ),
+		'url'        => SOL_URI . 'assets/images/schema-logo.png',
+		'contentUrl' => SOL_URI . 'assets/images/schema-logo.png',
+		'width'      => 512,
+		'height'     => 512,
+		'caption'    => $biz['name'],
+		'inLanguage' => 'en-AU',
+	);
+	$data['image'] = array( '@id' => home_url( '/#/schema/logo/image/' ) );
+	return $data;
 } );
 add_filter( 'wpseo_schema_website', function ( $data ) {
 	if ( empty( $data['description'] ) ) {
@@ -233,7 +246,8 @@ function sol_business_schema() {
 		) ) ),
 	);
 	if ( sol_opt( 'abn' ) ) {
-		$d['taxID'] = 'ABN ' . sol_opt( 'abn' );
+		$d['taxID']      = preg_replace( '/\D/', '', sol_opt( 'abn' ) );
+		$d['identifier'] = array( '@type' => 'PropertyValue', 'propertyID' => 'ABN', 'value' => $d['taxID'] );
 	}
 	return apply_filters( 'sol_business_schema', array_filter( $d ) );
 }
@@ -242,9 +256,9 @@ function sol_print_schema( $data ) {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }
 
-// Service pages: a Service item linked to the business.
+// Service pages: a Service item linked to the business (with Yoast, inc/schema.php adds it to Yoast's graph).
 add_action( 'wp_head', function () {
-	if ( ! is_singular( 'page' ) || SOL_TPL_SERVICE !== get_page_template_slug() ) {
+	if ( 'yoast' === sol_seo_plugin() || ! is_singular( 'page' ) || SOL_TPL_SERVICE !== get_page_template_slug() ) {
 		return;
 	}
 	$id = get_queried_object_id();
@@ -346,7 +360,7 @@ add_action( 'wp', function () {
 
 		// Schema: the business and website on every page, plus an article on blog posts.
 		$org         = array_merge( array( '@type' => array( 'Organization', 'ProfessionalService' ), '@id' => home_url( '/#organization' ) ), sol_business_schema() );
-		$org['logo'] = SOL_URI . 'assets/images/sol-logo.jpg';
+		$org['logo'] = SOL_URI . 'assets/images/schema-logo.png';
 		$graph       = array(
 			$org,
 			array(
