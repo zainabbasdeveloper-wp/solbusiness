@@ -22,7 +22,7 @@ while ( have_posts() ) {
 		'acf_fc_layout' => 'hero',
 		'style'         => 'dark',
 		'eyebrow'       => get_field( 'eyebrow', $id ),
-		'heading'       => $heading ? $heading : get_the_title(),
+		'heading'       => apply_filters( 'sol_service_heading', $heading ? $heading : get_the_title(), $id ),
 		'text'          => get_field( 'hero_intro', $id ),
 		'buttons'       => get_field( 'hero_buttons', $id ),
 		'checks'        => sol_list( get_field( 'hero_highlights', $id ) ),

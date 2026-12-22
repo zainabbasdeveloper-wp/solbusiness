@@ -30,6 +30,7 @@ function sol_render_row( $row, $index = 0 ) {
 	$s   = $row;
 	$uid = 'sol-' . $layout . '-' . wp_unique_id();
 	include $file;
+	do_action( 'sol_after_row', $layout, $row );
 }
 
 /** Collect FAQ items for one FAQPage JSON-LD block in the footer. */
