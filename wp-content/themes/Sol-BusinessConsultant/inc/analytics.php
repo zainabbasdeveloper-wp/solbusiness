@@ -87,3 +87,37 @@ add_action( 'wp_footer', function () {
 	$order->update_meta_data( '_sol_ga4_sent', time() );
 	$order->save();
 }, 50 );
+
+/*
+ * Microsoft Clarity (v2.43.0): session recordings and heatmaps, project zwdeg8vplw.
+ * - In the <head> on every page, not for logged-in staff (same rule as GA4).
+ * - Follows the cookie banner like GA4: until the visitor clicks Accept, Clarity is told
+ *   consent is denied and records without cookies; Accept or Reject updates it straight away.
+ * Change the ID with define( 'SOL_CLARITY_ID', '…' ) in wp-config.php, or '' to switch it off.
+ */
+function sol_clarity_id() {
+	$id = defined( 'SOL_CLARITY_ID' ) ? SOL_CLARITY_ID : 'zwdeg8vplw';
+	$id = (string) apply_filters( 'sol_clarity_id', $id );
+	return preg_match( '/^[a-z0-9]{6,16}$/', $id ) ? $id : '';
+}
+
+add_action( 'wp_head', function () {
+	if ( is_admin() || is_customize_preview() || '' === sol_clarity_id() || ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) ) {
+		return;
+	}
+	?>
+<script type="text/javascript">
+	(function(c,l,a,r,i,t,y){
+		c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+		t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+		y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+	})(window, document, "clarity", "script", <?php echo wp_json_encode( sol_clarity_id() ); ?>);
+	(function(){
+		function send(c){var v=(c==='accepted'||c==='1')?'granted':'denied';window.clarity('consentv2',{ad_Storage:v,analytics_Storage:v});}
+		var c=null;try{c=localStorage.getItem('sol_cookie_consent');}catch(e){}
+		send(c);
+		document.addEventListener('sol:cookie-consent',function(e){send(e.detail);});
+	})();
+</script>
+	<?php
+}, 4 );
