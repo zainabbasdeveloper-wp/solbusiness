@@ -123,6 +123,11 @@ function sol_audit_fix_html( $html ) {
 	) );
 	// Visible option text only; the option value stays as the form expects it.
 	$html = preg_replace( '#(<option value="Search Engine Optimization">\s*)Search Engine Optimization#', '$1Search Engine Optimisation', $html );
+	// WooCommerce HTML-escapes its structured data, so "Q&A" reaches Google as "Q&amp;A". Same characters, JSON-escaped.
+	$fixed = preg_replace_callback( '#(<script type="application/ld\+json">)(.*?)(</script>)#s', function ( $m ) {
+		return $m[1] . strtr( $m[2], array( '&amp;' => '\u0026', '&lt;' => '\u003C', '&gt;' => '\u003E' ) ) . $m[3];
+	}, $html );
+	$html  = is_string( $fixed ) ? $fixed : $html;
 	// Logged-in app pages (portals, dashboards, payment history) can't rank: don't pass links to them.
 	return preg_replace(
 		'#<a href="(https://training\.solbusinessconsultant\.com\.au/(?:client-portal|student-dashboard|portal|payment-history)[^"]*)"(?![^>]*\brel=)#',
