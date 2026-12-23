@@ -14,6 +14,11 @@ defined( 'ABSPATH' ) || exit;
 
 const SOL_BUNDLE_SKU = 'SOL-SCT-INDIVIDUAL';
 
+/** Prices are stored without GST and WooCommerce adds it (however GST was set up: sol_gst_on() only knows about the theme's own button). */
+function sol_bundle_gst_ready() {
+	return function_exists( 'wc_tax_enabled' ) && wc_tax_enabled() && ! wc_prices_include_tax();
+}
+
 /** The bundle product, or null. */
 function sol_bundle_product() {
 	$id = function_exists( 'wc_get_product_id_by_sku' ) ? (int) wc_get_product_id_by_sku( SOL_BUNDLE_SKU ) : 0;
@@ -42,7 +47,7 @@ function sol_bundle_courses() {
 function sol_bundle_split() {
 	$bundle  = sol_bundle_product();
 	$courses = sol_bundle_courses();
-	if ( ! $bundle || ! $courses || ! sol_gst_on() ) {
+	if ( ! $bundle || ! $courses || ! sol_bundle_gst_ready() ) {
 		return array();
 	}
 	$total  = (int) round( 110 * (float) $bundle->get_price( 'edit' ) );
@@ -134,7 +139,7 @@ function sol_bundle_fix_html( $html ) {
 
 /* Once: set the product to $1,097 incl. GST and lifetime access. Skipped if the price was already changed by hand. */
 add_action( 'init', function () {
-	if ( get_option( 'sol_bundle_price_1097' ) || ! sol_gst_on() ) {
+	if ( get_option( 'sol_bundle_price_1097' ) || ! sol_bundle_gst_ready() ) {
 		return;
 	}
 	$p = sol_bundle_product();

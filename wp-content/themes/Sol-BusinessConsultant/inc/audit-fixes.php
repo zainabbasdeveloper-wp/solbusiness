@@ -93,6 +93,11 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 	return $ids;
 } );
 
+// Yoast also lists the shop as the "products" archive, which the filter above doesn't reach.
+add_filter( 'wpseo_sitemap_post_type_archive_link', function ( $link, $post_type ) {
+	return 'product' === $post_type && sol_full_training_url() ? false : $link;
+}, 20, 2 );
+
 /* 8. Text fixes in the page sent to the browser (front end only). */
 function sol_audit_fix_html( $html ) {
 	if ( ! is_string( $html ) || '' === $html ) {
@@ -121,6 +126,9 @@ function sol_audit_fix_html( $html ) {
 		'Standard support is Monday-Friday 9 AM-5 PM AEST' => 'Standard support is Monday-Friday 8:30 AM-5:30 PM AEST',
 		'Standard support is Monday–Friday 9 AM–5 PM AEST' => 'Standard support is Monday–Friday 8:30 AM–5:30 PM AEST',
 	) );
+	// Marketing package prices are ex GST (10% is added at checkout), so say so wherever they are shown.
+	$fixed = preg_replace( '#(\$(?:499|999|2,499)(?:</strong><span class="sol-package__period">)?/mo)(?=</(?:span|strong)>)#', '$1 + GST', $html );
+	$html  = is_string( $fixed ) ? $fixed : $html;
 	if ( function_exists( 'sol_bundle_fix_html' ) ) {
 		$html = sol_bundle_fix_html( $html );
 	}
