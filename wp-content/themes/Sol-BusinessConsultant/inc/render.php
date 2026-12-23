@@ -11,7 +11,7 @@ function sol_render_sections( $post_id ) {
 		echo '<div class="sol-container sol-section"><p>Activate Secure Custom Fields to display this page.</p></div>';
 		return;
 	}
-	foreach ( sol_rows( get_field( 'page_sections', $post_id ) ) as $i => $row ) {
+	foreach ( sol_shorter_rows( get_field( 'page_sections', $post_id ), $post_id ) as $i => $row ) {
 		sol_render_row( $row, $i );
 	}
 }

@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 $source = sol_get( $s, 'source', 'manual' );
 $cards  = 'manual' === $source ? sol_rows( sol_get( $s, 'cards', array() ) ) : sol_cards_from_posts( $source );
+$cards  = apply_filters( 'sol_card_grid_cards', $cards, $s );
 $style  = preg_replace( '/[^a-z]/', '', sol_get( $s, 'card_style', 'bordered' ) );
 $cols   = max( 1, min( 4, (int) sol_get( $s, 'columns', 3 ) ) );
 

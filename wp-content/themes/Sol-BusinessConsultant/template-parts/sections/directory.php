@@ -15,6 +15,8 @@ sol_section_open( $s, 'directory' );
 ?>
 <div class="sol-container" data-sol-directory>
 	<?php sol_section_head( $s ); ?>
+	<details class="sol-more">
+	<summary><span>Show all <?php echo (int) $total; ?> services</span><?php echo sol_icon( 'chevron-down', 'sol-accordion__chev' ); // phpcs:ignore ?></summary>
 	<?php if ( ! empty( $s['searchable'] ) ) : ?>
 		<div class="sol-directory__tools">
 			<input type="search" class="sol-input" placeholder="Search services…" aria-label="Search services" data-sol-directory-search>
@@ -46,6 +48,7 @@ sol_section_open( $s, 'directory' );
 		<?php endforeach; ?>
 	</div>
 	<p class="sol-muted" data-sol-directory-empty hidden>No services found. Try a different search term or clear the filter.</p>
+	</details>
 	<?php if ( sol_get( $s, 'note' ) ) : ?><p class="sol-note"><?php echo esc_html( $s['note'] ); ?></p><?php endif; ?>
 </div>
 </section>

@@ -33,7 +33,7 @@ while ( have_posts() ) {
 		'scroll_hint'   => get_field( 'show_enquiry', $id ) ? '#intake-form' : '',
 	) );
 
-	$rows = sol_rows( get_field( 'page_sections', $id ) );
+	$rows = sol_shorter_rows( get_field( 'page_sections', $id ), $id );
 	if ( $rows ) {
 		// A page whose "#intake-form" section is only a call-to-action box ("complete the form below") gets the
 		// enquiry form straight after it, so visitors can actually enquire (NDIS Registration was the case).

@@ -330,3 +330,11 @@ body:has(.sol-cookie:not([hidden])) .sol-float-pay { opacity: 0; pointer-events:
 	.sol-steps-bar li + li::before { display: none; }
 	.sol-steps-bar li span { width: 24px; height: 24px; }
 }
+
+/* Long lists behind a "Show all" button (v2.47.0). */
+.sol-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 14px 20px; border: 1px solid var(--sol-border); border-radius: 14px; background: #fff; font-family: var(--sol-display); font-weight: 600; }
+.sol-more > summary::-webkit-details-marker { display: none; }
+.sol-more[open] > summary { margin-bottom: 24px; }
+.sol-more[open] > summary .sol-accordion__chev { transform: rotate(180deg); }
+/* "Book Consultation First" was dark text on a dark box. */
+.sol-section .sol-panel--dark .sol-btn--light { color: #fff !important; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .1); }

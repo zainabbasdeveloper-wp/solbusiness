@@ -33,7 +33,7 @@ $title = sol_get( $s, 'heading', get_the_title( $id ) . ': scope, process, timel
 				</div>
 			<?php endforeach; ?>
 		</div>
-		<div class="sol-grid sol-grid--2 sol-service-details__pay">
+		<div class="sol-service-details__pay">
 			<div class="sol-panel sol-panel--dark">
 				<h3>Payment clarity</h3>
 				<p>Only make a service payment after SOL confirms your scope, service type, agreed amount, and next step. If you are unsure, book a consultation first.</p>
@@ -42,16 +42,6 @@ $title = sol_get( $s, 'heading', get_the_title( $id ) . ': scope, process, timel
 					$type = get_field( 'service_type', $id );
 					echo sol_button( array( 'url' => sol_payment_url( $type ), 'title' => 'Make Service Payment' ), 'primary' ); // phpcs:ignore
 					echo sol_button( array( 'url' => '/book-consultation', 'title' => 'Book Consultation First' ), 'light' ); // phpcs:ignore
-					?>
-				</div>
-			</div>
-			<div class="sol-panel">
-				<h3>After payment tracking</h3>
-				<p>After payment, clients can use the client portal to track service records, requests, documents, tickets, admin updates, and deliverables.</p>
-				<div class="sol-buttons">
-					<?php
-					echo sol_button( array( 'url' => '/after-payment', 'title' => 'View After Payment Guide' ), 'outline' ); // phpcs:ignore
-					echo sol_button( array( 'url' => apply_filters( 'sol_client_portal_url', sol_app_url( '/client-portal' ) ), 'title' => 'Open Client Portal' ), 'outline' ); // phpcs:ignore
 					?>
 				</div>
 			</div>
@@ -66,9 +56,5 @@ $title = sol_get( $s, 'heading', get_the_title( $id ) . ': scope, process, timel
 				</div>
 			</div>
 		<?php endif; ?>
-		<div class="sol-inline-cta">
-			<div><h3>Ready to confirm the right package?</h3><p>Book a consultation before payment if you are unsure about scope, timeline, or inclusions.</p></div>
-			<?php echo sol_button( array( 'url' => '/book-consultation', 'title' => 'Book Consultation' ), 'primary' ); // phpcs:ignore ?>
-		</div>
 	</div>
 </section>
