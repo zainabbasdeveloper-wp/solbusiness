@@ -121,6 +121,9 @@ function sol_audit_fix_html( $html ) {
 		'Standard support is Monday-Friday 9 AM-5 PM AEST' => 'Standard support is Monday-Friday 8:30 AM-5:30 PM AEST',
 		'Standard support is Monday–Friday 9 AM–5 PM AEST' => 'Standard support is Monday–Friday 8:30 AM–5:30 PM AEST',
 	) );
+	if ( function_exists( 'sol_bundle_fix_html' ) ) {
+		$html = sol_bundle_fix_html( $html );
+	}
 	// Visible option text only; the option value stays as the form expects it.
 	$html = preg_replace( '#(<option value="Search Engine Optimization">\s*)Search Engine Optimization#', '$1Search Engine Optimisation', $html );
 	// WooCommerce HTML-escapes its structured data, so "Q&A" reaches Google as "Q&amp;A". Same characters, JSON-escaped.

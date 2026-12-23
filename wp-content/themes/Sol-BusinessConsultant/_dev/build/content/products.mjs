@@ -18,7 +18,7 @@ const pkg = (sku, name, price, category, short, features = []) => ({ sku, name, 
 
 export const products = [
   ...ndis,
-  pkg('SOL-SCT-INDIVIDUAL', 'Support Coordination Training — Individual Learner', 1200, 'Training Packages', 'Full 12-module online curriculum, self-paced (6 months access).'),
+  pkg('SOL-SCT-INDIVIDUAL', 'Support Coordination Training — Individual Learner', 997.2727, 'Training Packages', 'Full 12-module online curriculum, self-paced (6 months access).'),
   pkg('SOL-SCT-TEAM', 'Support Coordination Training — Team / Organisation (up to 10 staff)', 3800, 'Training Packages', 'Full curriculum for up to 10 staff, trainer guides and 2 live Q&A sessions.'),
   pkg('SOL-AUTO-STARTER', 'Automation Starter', 2500, 'Software & Automation', 'One automated process built, tested and handed over.'),
   pkg('SOL-AUTO-PRO', 'Automation Pro', 5500, 'Software & Automation', '2-4 automated processes, Easy Compliance setup and 30-day support.'),
